@@ -1,0 +1,3726 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IMPACTO EXATO · Resgate Balístico</title>
+<style>
+  :root {
+    --bg: #eef4fb;
+    --surface: #ffffff;
+    --surface-soft: #f7faff;
+    --border: #d9e4f2;
+    --border-strong: #c2d4ea;
+    --text: #16243b;
+    --text-muted: #526580;
+    --blue: #2563eb;
+    --blue-dark: #1d4ed8;
+    --blue-soft: #e8f0fe;
+    --orange: #f97316;
+    --orange-dark: #c2410c;
+    --orange-soft: #fff1e6;
+    --emerald: #10b981;
+    --emerald-dark: #059669;
+    --emerald-soft: #e6f9f1;
+    --rose: #ef4444;
+    --rose-dark: #dc2626;
+    --rose-soft: #feecec;
+    --amber: #f59e0b;
+    --amber-dark: #d97706;
+    --amber-soft: #fef6e0;
+    --purple: #7c3aed;
+    --purple-soft: #f3ecff;
+    --radius-lg: 18px;
+    --radius-md: 12px;
+    --radius-sm: 9px;
+    --shadow-sm: 0 2px 6px rgba(22, 36, 59, 0.06);
+    --shadow-md: 0 8px 24px rgba(22, 36, 59, 0.08);
+    --font-sans: 'Nunito', 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  html, body {
+    height: 100%;
+    font-family: var(--font-sans);
+    background: var(--bg);
+    color: var(--text);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  body {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* ===== TOP HEADER ===== */
+  .topbar {
+    background: var(--surface);
+    border-bottom: 2px solid var(--border);
+    padding: 10px 18px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    flex-wrap: wrap;
+    position: sticky;
+    top: 0;
+    z-index: 30;
+    box-shadow: var(--shadow-sm);
+  }
+
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+  }
+
+  .brand-icon {
+    width: 38px;
+    height: 38px;
+    border-radius: 12px;
+    background: linear-gradient(135deg, #2563eb, #10b981);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 3px 0 #1e40af;
+    flex-shrink: 0;
+  }
+
+  .brand-text {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.15;
+  }
+
+  .brand-title {
+    font-weight: 900;
+    font-size: 1.04rem;
+    letter-spacing: 0.02em;
+    color: var(--text);
+  }
+
+  .brand-sub {
+    font-size: 0.74rem;
+    font-weight: 700;
+    color: var(--text-muted);
+  }
+
+  /* Grade Pills */
+  .grade-pills {
+    display: flex;
+    align-items: center;
+    background: var(--bg);
+    padding: 4px;
+    border-radius: 14px;
+    border: 1.5px solid var(--border);
+    gap: 4px;
+  }
+
+  .grade-btn {
+    border: none;
+    background: transparent;
+    color: var(--text-muted);
+    font-family: inherit;
+    font-weight: 800;
+    font-size: 0.83rem;
+    padding: 7px 14px;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: all 0.16s ease;
+  }
+
+  .grade-btn:hover {
+    color: var(--text);
+    background: rgba(255, 255, 255, 0.7);
+  }
+
+  .grade-btn.active {
+    background: var(--blue);
+    color: #fff;
+    box-shadow: 0 3px 0 var(--blue-dark);
+  }
+
+  /* Phase Progress Bar */
+  .progress-wrap {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .phase-label {
+    font-size: 0.8rem;
+    font-weight: 800;
+    color: var(--text-muted);
+    white-space: nowrap;
+  }
+
+  .phase-dots {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+  }
+
+  .phase-dot {
+    width: 30px;
+    height: 30px;
+    border-radius: 10px;
+    border: 2px solid var(--border);
+    background: var(--surface-soft);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.72rem;
+    font-weight: 800;
+    color: var(--text-muted);
+    cursor: pointer;
+    transition: transform 0.12s ease, border-color 0.15s ease, background 0.15s ease;
+    position: relative;
+    line-height: 1;
+  }
+
+  .phase-dot:hover {
+    transform: translateY(-1px);
+    border-color: var(--blue);
+  }
+
+  .phase-dot.current {
+    border-color: var(--blue);
+    background: var(--blue-soft);
+    color: var(--blue-dark);
+    box-shadow: 0 2px 0 var(--blue);
+  }
+
+  .phase-dot.done {
+    border-color: var(--emerald);
+    background: var(--emerald-soft);
+    color: var(--emerald-dark);
+  }
+
+  .phase-dot .dot-stars {
+    font-size: 0.54rem;
+    letter-spacing: -1px;
+    color: var(--amber);
+    margin-top: 1px;
+  }
+
+  /* Right top controls */
+  .top-right {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .xp-badge {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    background: var(--amber-soft);
+    border: 1.5px solid #fcd34d;
+    color: #92400e;
+    font-weight: 900;
+    font-size: 0.84rem;
+    padding: 6px 12px;
+    border-radius: 999px;
+    font-family: var(--font-mono);
+    transition: transform 0.2s ease;
+  }
+
+  .xp-badge.pop {
+    transform: scale(1.12);
+  }
+
+  .icon-btn {
+    width: 38px;
+    height: 38px;
+    border-radius: 11px;
+    border: 1.5px solid var(--border);
+    background: var(--surface);
+    color: var(--text);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.14s ease;
+  }
+
+  .icon-btn:hover {
+    background: var(--surface-soft);
+    border-color: var(--border-strong);
+  }
+
+  .icon-btn.muted {
+    color: var(--text-muted);
+    background: var(--bg);
+  }
+
+  /* ===== MAIN SPLIT LAYOUT ===== */
+  .main-grid {
+    flex: 1;
+    display: grid;
+    grid-template-columns: minmax(0, 1.85fr) minmax(330px, 1fr);
+    gap: 14px;
+    padding: 14px 18px 18px;
+    max-width: 1580px;
+    width: 100%;
+    margin: 0 auto;
+    align-items: stretch;
+  }
+
+  /* LEFT STAGE PANEL */
+  .stage-card {
+    background: var(--surface);
+    border: 2px solid var(--border);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-md);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    position: relative;
+    min-height: 540px;
+  }
+
+  .stage-hud {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 9px 14px;
+    background: linear-gradient(180deg, #ffffff 0%, #f8fbff 100%);
+    border-bottom: 1.5px solid var(--border);
+    flex-wrap: wrap;
+  }
+
+  .hud-group {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    flex-wrap: wrap;
+  }
+
+  .pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-size: 0.76rem;
+    font-weight: 800;
+    border: 1.5px solid transparent;
+    white-space: nowrap;
+  }
+
+  .pill-g {
+    background: #eef2ff;
+    color: #3730a3;
+    border-color: #c7d2fe;
+    font-family: var(--font-mono);
+  }
+
+  .pill-mode-on {
+    background: var(--emerald-soft);
+    color: var(--emerald-dark);
+    border-color: #6ee7b7;
+  }
+
+  .pill-mode-off {
+    background: var(--rose-soft);
+    color: var(--rose-dark);
+    border-color: #fca5a5;
+  }
+
+  .pill-wind {
+    background: #ecfeff;
+    color: #0e7490;
+    border-color: #67e8f9;
+    font-family: var(--font-mono);
+  }
+
+  .pill-boat {
+    background: var(--purple-soft);
+    color: var(--purple);
+    border-color: #c4b5fd;
+    font-family: var(--font-mono);
+  }
+
+  .telemetry-bar {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-family: var(--font-mono);
+    font-size: 0.76rem;
+    font-weight: 700;
+  }
+
+  .tel-chip {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    padding: 3px 8px;
+    border-radius: 8px;
+    color: var(--text);
+  }
+
+  .tel-chip.vx {
+    background: var(--blue-soft);
+    border-color: #bfdbfe;
+    color: var(--blue-dark);
+  }
+
+  .tel-chip.vy {
+    background: var(--orange-soft);
+    border-color: #fed7aa;
+    color: var(--orange-dark);
+  }
+
+  .canvas-wrap {
+    position: relative;
+    flex: 1;
+    min-height: 390px;
+    background: #d9f0ff;
+    overflow: hidden;
+  }
+
+  #gameCanvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+
+  /* Quick canvas bottom legend & ENEM vy(t) footer */
+  .stage-footer {
+    border-top: 1.5px solid var(--border);
+    background: #fbfdff;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .vy-graph-panel {
+    display: none;
+    padding: 8px 14px 10px;
+    border-bottom: 1px solid var(--border);
+    background: #ffffff;
+  }
+
+  .vy-graph-panel.visible {
+    display: block;
+  }
+
+  .vy-graph-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 5px;
+    font-size: 0.74rem;
+    font-weight: 800;
+    color: var(--text-muted);
+  }
+
+  .vy-graph-header strong {
+    color: var(--orange-dark);
+  }
+
+  #vyGraphCanvas {
+    width: 100%;
+    height: 82px;
+    display: block;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    background: #fffdf9;
+  }
+
+  .legend-strip {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 7px 14px;
+    font-size: 0.74rem;
+    font-weight: 700;
+    color: var(--text-muted);
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+
+  .legend-items {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+
+  .legend-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+  }
+
+  .swatch {
+    width: 10px;
+    height: 10px;
+    border-radius: 3px;
+    display: inline-block;
+  }
+
+  .graph-toggle-btn {
+    border: 1.5px solid var(--border);
+    background: var(--surface);
+    color: var(--text-muted);
+    font-family: inherit;
+    font-size: 0.72rem;
+    font-weight: 800;
+    padding: 3px 9px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.14s ease;
+  }
+
+  .graph-toggle-btn:hover,
+  .graph-toggle-btn.active {
+    border-color: var(--orange);
+    color: var(--orange-dark);
+    background: var(--orange-soft);
+  }
+
+  /* ===== RIGHT SIDEBAR ===== */
+  .sidebar {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    min-width: 0;
+  }
+
+  .card {
+    background: var(--surface);
+    border: 2px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 14px 16px;
+    box-shadow: var(--shadow-sm);
+  }
+
+  /* Mission Card */
+  .mission-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 6px;
+  }
+
+  .mission-tag {
+    font-size: 0.71rem;
+    font-weight: 900;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--blue);
+    background: var(--blue-soft);
+    padding: 3px 9px;
+    border-radius: 999px;
+  }
+
+  .mission-title {
+    font-size: 1.05rem;
+    font-weight: 900;
+    color: var(--text);
+    margin-bottom: 4px;
+  }
+
+  .mission-desc {
+    font-size: 0.85rem;
+    line-height: 1.45;
+    color: var(--text-muted);
+    margin-bottom: 10px;
+  }
+
+  .mission-desc strong {
+    color: var(--text);
+  }
+
+  .data-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .data-chip {
+    background: var(--surface-soft);
+    border: 1.5px solid var(--border);
+    border-radius: 10px;
+    padding: 5px 9px;
+    font-size: 0.78rem;
+    font-weight: 800;
+    font-family: var(--font-mono);
+    color: var(--text);
+  }
+
+  .data-chip.target {
+    background: var(--emerald-soft);
+    border-color: #6ee7b7;
+    color: var(--emerald-dark);
+  }
+
+  .data-chip.wall {
+    background: #f3f4f6;
+    border-color: #cbd5e1;
+    color: #334155;
+  }
+
+  .data-chip.warn {
+    background: var(--amber-soft);
+    border-color: #fcd34d;
+    color: #92400e;
+  }
+
+  /* Controls Card */
+  .control-block {
+    margin-bottom: 13px;
+  }
+
+  .control-block:last-of-type {
+    margin-bottom: 10px;
+  }
+
+  .control-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 6px;
+  }
+
+  .control-label {
+    font-size: 0.82rem;
+    font-weight: 800;
+    color: var(--text);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .control-val {
+    font-family: var(--font-mono);
+    font-weight: 900;
+    font-size: 0.96rem;
+    color: var(--blue-dark);
+    background: var(--blue-soft);
+    padding: 3px 10px;
+    border-radius: 9px;
+    border: 1.5px solid #bfdbfe;
+  }
+
+  .control-val.orange {
+    color: var(--orange-dark);
+    background: var(--orange-soft);
+    border-color: #fed7aa;
+  }
+
+  .control-val.locked {
+    color: var(--text-muted);
+    background: var(--bg);
+    border-color: var(--border);
+    font-size: 0.8rem;
+  }
+
+  .slider-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .nudge-btn {
+    width: 32px;
+    height: 32px;
+    border-radius: 9px;
+    border: 1.5px solid var(--border);
+    background: var(--surface-soft);
+    color: var(--text);
+    font-weight: 900;
+    font-size: 1rem;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    transition: all 0.12s ease;
+  }
+
+  .nudge-btn:hover:not(:disabled) {
+    border-color: var(--blue);
+    background: var(--blue-soft);
+    color: var(--blue-dark);
+  }
+
+  .nudge-btn:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+  }
+
+  input[type="range"] {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 100%;
+    height: 9px;
+    border-radius: 999px;
+    background: #dde7f4;
+    outline: none;
+    cursor: pointer;
+  }
+
+  input[type="range"]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background: var(--blue);
+    border: 3px solid #ffffff;
+    box-shadow: 0 2px 6px rgba(37, 99, 235, 0.35);
+    cursor: pointer;
+    transition: transform 0.12s ease;
+  }
+
+  input[type="range"]::-webkit-slider-thumb:hover {
+    transform: scale(1.12);
+  }
+
+  input[type="range"].orange-slider::-webkit-slider-thumb {
+    background: var(--orange);
+    box-shadow: 0 2px 6px rgba(249, 115, 22, 0.35);
+  }
+
+  input[type="range"]:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+  }
+
+  .preset-row {
+    display: flex;
+    gap: 5px;
+    margin-top: 7px;
+    flex-wrap: wrap;
+  }
+
+  .preset-pill {
+    flex: 1;
+    min-width: 46px;
+    padding: 5px 6px;
+    border-radius: 8px;
+    border: 1.5px solid var(--border);
+    background: var(--surface-soft);
+    color: var(--text-muted);
+    font-family: var(--font-mono);
+    font-size: 0.76rem;
+    font-weight: 800;
+    cursor: pointer;
+    transition: all 0.12s ease;
+  }
+
+  .preset-pill:hover {
+    border-color: var(--orange);
+    color: var(--orange-dark);
+  }
+
+  .preset-pill.active {
+    background: var(--orange);
+    border-color: var(--orange-dark);
+    color: #fff;
+    box-shadow: 0 2px 0 var(--orange-dark);
+  }
+
+  /* Vector components summary */
+  .vec-summary {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+
+  .vec-box {
+    border-radius: 10px;
+    padding: 7px 10px;
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .vec-box.blue {
+    background: var(--blue-soft);
+    color: var(--blue-dark);
+    border: 1.5px solid #bfdbfe;
+  }
+
+  .vec-box.orange {
+    background: var(--orange-soft);
+    color: var(--orange-dark);
+    border: 1.5px solid #fed7aa;
+  }
+
+  /* Helper accordion */
+  .helper-row {
+    display: flex;
+    gap: 6px;
+    margin-bottom: 10px;
+  }
+
+  .helper-btn {
+    flex: 1;
+    border: 1.5px solid var(--border);
+    background: var(--surface-soft);
+    color: var(--text-muted);
+    font-family: inherit;
+    font-size: 0.75rem;
+    font-weight: 800;
+    padding: 6px 8px;
+    border-radius: 9px;
+    cursor: pointer;
+    transition: all 0.14s ease;
+  }
+
+  .helper-btn:hover,
+  .helper-btn.open {
+    border-color: var(--blue);
+    color: var(--blue-dark);
+    background: var(--blue-soft);
+  }
+
+  .helper-box {
+    display: none;
+    background: #f8fbff;
+    border: 1.5px dashed #93c5fd;
+    border-radius: 11px;
+    padding: 9px 11px;
+    margin-bottom: 11px;
+    font-size: 0.78rem;
+    line-height: 1.48;
+    color: var(--text);
+  }
+
+  .helper-box.open {
+    display: block;
+  }
+
+  .trig-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 4px;
+    margin-top: 6px;
+    font-family: var(--font-mono);
+    font-size: 0.71rem;
+    text-align: center;
+  }
+
+  .trig-cell {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    padding: 4px 2px;
+  }
+
+  .trig-cell strong {
+    display: block;
+    color: var(--orange-dark);
+  }
+
+  /* Tactile Action Buttons */
+  .btn-row {
+    display: flex;
+    gap: 8px;
+  }
+
+  .btn-primary {
+    flex: 1;
+    border: none;
+    background: linear-gradient(180deg, #10b981 0%, #059669 100%);
+    color: #fff;
+    font-family: inherit;
+    font-size: 0.94rem;
+    font-weight: 900;
+    letter-spacing: 0.02em;
+    padding: 12px 14px;
+    border-radius: 13px;
+    cursor: pointer;
+    box-shadow: 0 4px 0 #047857;
+    transition: transform 0.1s ease, box-shadow 0.1s ease, filter 0.14s ease;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+  }
+
+  .btn-primary:hover:not(:disabled) {
+    filter: brightness(1.05);
+  }
+
+  .btn-primary:active:not(:disabled) {
+    transform: translateY(3px);
+    box-shadow: 0 1px 0 #047857;
+  }
+
+  .btn-primary:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+  }
+
+  .btn-blue {
+    background: linear-gradient(180deg, #3b82f6 0%, #2563eb 100%);
+    box-shadow: 0 4px 0 #1d4ed8;
+  }
+
+  .btn-blue:active:not(:disabled) {
+    box-shadow: 0 1px 0 #1d4ed8;
+  }
+
+  .btn-secondary {
+    border: 2px solid var(--border);
+    background: var(--surface);
+    color: var(--text);
+    font-family: inherit;
+    font-size: 0.82rem;
+    font-weight: 800;
+    padding: 10px 12px;
+    border-radius: 13px;
+    cursor: pointer;
+    box-shadow: 0 3px 0 var(--border);
+    transition: all 0.12s ease;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    white-space: nowrap;
+  }
+
+  .btn-secondary:hover {
+    background: var(--surface-soft);
+    border-color: var(--border-strong);
+  }
+
+  .btn-secondary:active {
+    transform: translateY(2px);
+    box-shadow: 0 1px 0 var(--border);
+  }
+
+  /* ===== NOTEBOOK RESOLUTION CARD (3 PASSOS COLORIDOS) ===== */
+  .notebook-card {
+    display: none;
+    background: #fffef9;
+    border: 2px solid #e2d9c3;
+    border-left: 6px solid var(--emerald);
+    border-radius: var(--radius-lg);
+    padding: 14px 16px;
+    box-shadow: var(--shadow-md);
+    animation: slideUp 0.25s ease-out;
+    background-image: repeating-linear-gradient(
+      to bottom,
+      transparent 0px,
+      transparent 27px,
+      rgba(148, 163, 184, 0.14) 28px
+    );
+  }
+
+  .notebook-card.visible {
+    display: block;
+  }
+
+  .notebook-card.miss {
+    border-left-color: var(--rose);
+  }
+
+  @keyframes slideUp {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .nb-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+
+  .nb-status {
+    font-size: 0.94rem;
+    font-weight: 900;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .nb-status.hit { color: var(--emerald-dark); }
+  .nb-status.miss { color: var(--rose-dark); }
+
+  .nb-stars {
+    font-size: 1.05rem;
+    letter-spacing: 2px;
+    color: var(--amber);
+  }
+
+  .nb-step {
+    background: rgba(255, 255, 255, 0.92);
+    border: 1.5px solid #e5e7eb;
+    border-radius: 11px;
+    padding: 9px 11px;
+    margin-bottom: 8px;
+    font-size: 0.81rem;
+    line-height: 1.48;
+  }
+
+  .nb-step-title {
+    font-size: 0.72rem;
+    font-weight: 900;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin-bottom: 4px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .step-num {
+    width: 19px;
+    height: 19px;
+    border-radius: 6px;
+    color: #fff;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.7rem;
+    font-weight: 900;
+  }
+
+  .s1 .step-num { background: var(--blue); }
+  .s1 .nb-step-title { color: var(--blue-dark); }
+  .s2 .step-num { background: var(--orange); }
+  .s2 .nb-step-title { color: var(--orange-dark); }
+  .s3 .step-num { background: var(--emerald); }
+  .s3 .nb-step-title { color: var(--emerald-dark); }
+
+  .tok-b {
+    color: var(--blue-dark);
+    font-weight: 900;
+    font-family: var(--font-mono);
+    background: var(--blue-soft);
+    padding: 0 4px;
+    border-radius: 4px;
+  }
+
+  .tok-o {
+    color: var(--orange-dark);
+    font-weight: 900;
+    font-family: var(--font-mono);
+    background: var(--orange-soft);
+    padding: 0 4px;
+    border-radius: 4px;
+  }
+
+  .tok-g {
+    color: var(--emerald-dark);
+    font-weight: 900;
+    font-family: var(--font-mono);
+    background: var(--emerald-soft);
+    padding: 0 4px;
+    border-radius: 4px;
+  }
+
+  .formula-line {
+    font-family: var(--font-mono);
+    font-size: 0.79rem;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 7px;
+    padding: 5px 8px;
+    margin: 4px 0;
+    overflow-x: auto;
+  }
+
+  .nb-actions {
+    display: flex;
+    gap: 8px;
+    margin-top: 10px;
+    flex-wrap: wrap;
+  }
+
+  /* ===== VICTORY MODAL ===== */
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.55);
+    backdrop-filter: blur(4px);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 100;
+    padding: 18px;
+  }
+
+  .modal-backdrop.open {
+    display: flex;
+  }
+
+  .victory-card {
+    background: #fff;
+    border: 3px solid var(--emerald);
+    border-radius: 24px;
+    max-width: 500px;
+    width: 100%;
+    padding: 26px 24px;
+    text-align: center;
+    box-shadow: 0 24px 60px rgba(15, 23, 42, 0.25);
+    animation: popIn 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  @keyframes popIn {
+    from { opacity: 0; transform: scale(0.9); }
+    to { opacity: 1; transform: scale(1); }
+  }
+
+  .victory-badge {
+    width: 78px;
+    height: 78px;
+    margin: 0 auto 12px;
+    border-radius: 22px;
+    background: linear-gradient(135deg, #fef08a, #f59e0b);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 6px 0 #b45309;
+  }
+
+  .victory-title {
+    font-size: 1.45rem;
+    font-weight: 900;
+    color: var(--text);
+    margin-bottom: 4px;
+  }
+
+  .victory-sub {
+    font-size: 0.9rem;
+    color: var(--text-muted);
+    margin-bottom: 16px;
+  }
+
+  .victory-stats {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-bottom: 16px;
+  }
+
+  .vstat {
+    background: var(--surface-soft);
+    border: 1.5px solid var(--border);
+    border-radius: 14px;
+    padding: 10px;
+  }
+
+  .vstat-num {
+    font-size: 1.3rem;
+    font-weight: 900;
+    font-family: var(--font-mono);
+    color: var(--blue-dark);
+  }
+
+  .vstat-lbl {
+    font-size: 0.75rem;
+    font-weight: 800;
+    color: var(--text-muted);
+  }
+
+  .concepts-list {
+    text-align: left;
+    background: var(--emerald-soft);
+    border: 1.5px solid #a7f3d0;
+    border-radius: 14px;
+    padding: 12px 14px;
+    margin-bottom: 18px;
+  }
+
+  .concepts-list h4 {
+    font-size: 0.78rem;
+    font-weight: 900;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--emerald-dark);
+    margin-bottom: 6px;
+  }
+
+  .concepts-list ul {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    font-size: 0.83rem;
+    font-weight: 700;
+    color: #065f46;
+  }
+
+  .concepts-list li::before {
+    content: "✓ ";
+    font-weight: 900;
+    color: var(--emerald-dark);
+  }
+
+  /* ===== RESPONSIVE ===== */
+  @media (max-width: 980px) {
+    .main-grid {
+      grid-template-columns: 1fr;
+      padding: 12px;
+    }
+    .stage-card {
+      min-height: 430px;
+    }
+    .canvas-wrap {
+      min-height: 320px;
+    }
+    .topbar {
+      padding: 10px 12px;
+      gap: 10px;
+    }
+  }
+</style>
+</head>
+<body>
+
+  <!-- TOP HEADER -->
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-icon" aria-hidden="true">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+          <circle cx="12" cy="12" r="9" stroke="#fff" stroke-width="2.2" stroke-dasharray="3 2"/>
+          <circle cx="12" cy="12" r="4" fill="#fff"/>
+          <path d="M12 2v3M12 19v3M2 12h3M19 12h3" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <div class="brand-text">
+        <span class="brand-title">IMPACTO EXATO</span>
+        <span class="brand-sub">Resgate Balístico · Cinemática</span>
+      </div>
+    </div>
+
+    <nav class="grade-pills" aria-label="Selecionar série">
+      <button class="grade-btn active" data-grade="9ano">9º Ano</button>
+      <button class="grade-btn" data-grade="1em">1º EM</button>
+      <button class="grade-btn" data-grade="enem">ENEM</button>
+    </nav>
+
+    <div class="progress-wrap">
+      <span class="phase-label" id="phaseProgressLabel">Fase 1 de 6</span>
+      <div class="phase-dots" id="phaseDots"></div>
+    </div>
+
+    <div class="top-right">
+      <div class="xp-badge" id="xpBadge" title="Experiência acumulada">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="#f59e0b"><path d="M13 2L3 14h7l-1 8 10-12h-7l1-8z"/></svg>
+        <span id="xpVal">0 XP</span>
+      </div>
+      <button class="icon-btn" id="soundToggle" title="Ativar/Desativar Som" aria-label="Som">
+        <svg id="soundIconOn" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
+          <path d="M15.54 8.46a5 5 0 0 1 0 7.07"/>
+          <path d="M19.07 4.93a10 10 0 0 1 0 14.14"/>
+        </svg>
+        <svg id="soundIconOff" style="display:none" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
+          <line x1="23" y1="9" x2="17" y2="15"/>
+          <line x1="17" y1="9" x2="23" y2="15"/>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- MAIN SPLIT -->
+  <main class="main-grid">
+
+    <!-- LEFT: 60 FPS INTERACTIVE CANVAS -->
+    <section class="stage-card">
+      <div class="stage-hud">
+        <div class="hud-group">
+          <span class="pill pill-g">g = 10 m/s²</span>
+          <span class="pill pill-mode-on" id="modeBadge">Modo Intuição · Mira Ligada</span>
+          <span class="pill pill-wind" id="windBadge" style="display:none"></span>
+          <span class="pill pill-boat" id="boatBadge" style="display:none"></span>
+        </div>
+        <div class="telemetry-bar">
+          <span class="tel-chip" id="telT">t = 0,0 s</span>
+          <span class="tel-chip vx" id="telVx">vx = 0,0</span>
+          <span class="tel-chip vy" id="telVy">vy = 0,0</span>
+        </div>
+      </div>
+
+      <div class="canvas-wrap" id="canvasWrap">
+        <canvas id="gameCanvas"></canvas>
+      </div>
+
+      <div class="stage-footer">
+        <div class="vy-graph-panel" id="vyGraphPanel">
+          <div class="vy-graph-header">
+            <span>📈 Gráfico ao vivo: <strong>vy(t)</strong> — inclinação constante = −g (−10 m/s²)</span>
+            <span id="vyGraphReadout">vy = 0,0 m/s | t = 0,0 s</span>
+          </div>
+          <canvas id="vyGraphCanvas"></canvas>
+        </div>
+        <div class="legend-strip">
+          <div class="legend-items">
+            <span class="legend-item"><span class="swatch" style="background:#2563eb"></span>Vetor vx (horizontal)</span>
+            <span class="legend-item"><span class="swatch" style="background:#f97316"></span>Vetor vy (vertical)</span>
+            <span class="legend-item"><span class="swatch" style="background:#10b981"></span>Heliponto Alvo (±3,2 m)</span>
+          </div>
+          <button class="graph-toggle-btn" id="graphToggleBtn">📈 Gráfico vy(t)</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- RIGHT: CONTROLS & NOTEBOOK SIDEBAR -->
+    <aside class="sidebar">
+
+      <!-- MISSION BRIEF -->
+      <div class="card">
+        <div class="mission-top">
+          <span class="mission-tag" id="missionTag">9º Ano · Fase 1</span>
+          <span style="font-size:0.74rem;font-weight:800;color:var(--text-muted)" id="variantBadge">Cenário #1</span>
+        </div>
+        <h2 class="mission-title" id="missionTitle">Primeiro Salto do Penhasco</h2>
+        <p class="mission-desc" id="missionDesc"></p>
+        <div class="data-chips" id="dataChips"></div>
+      </div>
+
+      <!-- LAUNCH CONTROLS -->
+      <div class="card">
+        <div class="control-block">
+          <div class="control-header">
+            <span class="control-label">Velocidade Inicial (v₀)</span>
+            <span class="control-val" id="v0Readout">20 m/s</span>
+          </div>
+          <div class="slider-row">
+            <button class="nudge-btn" id="v0Minus" aria-label="Diminuir velocidade">−</button>
+            <input type="range" id="v0Slider" min="5" max="50" step="1" value="20">
+            <button class="nudge-btn" id="v0Plus" aria-label="Aumentar velocidade">+</button>
+          </div>
+        </div>
+
+        <div class="control-block" id="angleControlBlock">
+          <div class="control-header">
+            <span class="control-label">Ângulo de Lançamento (θ)</span>
+            <span class="control-val orange" id="angleReadout">0°</span>
+          </div>
+          <div class="slider-row">
+            <button class="nudge-btn" id="angMinus" aria-label="Diminuir ângulo">−</button>
+            <input type="range" class="orange-slider" id="angSlider" min="0" max="80" step="1" value="0">
+            <button class="nudge-btn" id="angPlus" aria-label="Aumentar ângulo">+</button>
+          </div>
+          <div class="preset-row" id="anglePresets">
+            <button class="preset-pill" data-ang="30">30°</button>
+            <button class="preset-pill" data-ang="37">37°</button>
+            <button class="preset-pill" data-ang="45">45°</button>
+            <button class="preset-pill" data-ang="53">53°</button>
+            <button class="preset-pill" data-ang="60">60°</button>
+          </div>
+        </div>
+
+        <div class="vec-summary">
+          <div class="vec-box blue"><span>vx</span><span id="vxPreview">20,0 m/s</span></div>
+          <div class="vec-box orange"><span>vy₀</span><span id="vyPreview">0,0 m/s</span></div>
+        </div>
+
+        <div class="helper-row">
+          <button class="helper-btn" id="formulaHelperBtn">📐 Fórmulas & Sen/Cos</button>
+          <button class="helper-btn" id="hintHelperBtn">💡 Dica Rápida</button>
+        </div>
+        <div class="helper-box" id="formulaHelperBox"></div>
+        <div class="helper-box" id="hintHelperBox"></div>
+
+        <div class="btn-row">
+          <button class="btn-primary" id="launchBtn">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+            <span id="launchBtnText">LANÇAR CÁPSULA</span>
+          </button>
+          <button class="btn-secondary" id="newScenarioBtn" title="Gerar novos números sem repetir">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
+            Novo Cenário
+          </button>
+        </div>
+      </div>
+
+      <!-- CADERNO DE RESOLUÇÃO IMEDIATA (3 PASSOS COLORIDOS) -->
+      <div class="notebook-card" id="notebookCard">
+        <div class="nb-header">
+          <div class="nb-status hit" id="nbStatus">✅ RESGATE CONCLUÍDO!</div>
+          <div class="nb-stars" id="nbStars">★★★</div>
+        </div>
+
+        <div class="nb-step s1">
+          <div class="nb-step-title"><span class="step-num">1</span> O que aconteceu no seu disparo</div>
+          <div id="nbStep1"></div>
+        </div>
+
+        <div class="nb-step s2">
+          <div class="nb-step-title"><span class="step-num">2</span> Fórmula + Substituição Colorida</div>
+          <div id="nbStep2"></div>
+        </div>
+
+        <div class="nb-step s3">
+          <div class="nb-step-title"><span class="step-num">3</span> Resposta Exata &amp; Dica de Ouro</div>
+          <div id="nbStep3"></div>
+        </div>
+
+        <div class="nb-actions" id="nbActions"></div>
+      </div>
+
+    </aside>
+  </main>
+
+  <!-- VICTORY MODAL -->
+  <div class="modal-backdrop" id="victoryModal">
+    <div class="victory-card">
+      <div class="victory-badge">
+        <svg width="42" height="42" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/>
+          <path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/>
+          <path d="M4 22h16"/>
+          <path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/>
+          <path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/>
+          <path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/>
+        </svg>
+      </div>
+      <h2 class="victory-title" id="victoryTitle">Trilha Concluída!</h2>
+      <p class="victory-sub" id="victorySub">Você dominou todos os resgates balísticos desta etapa.</p>
+
+      <div class="victory-stats">
+        <div class="vstat">
+          <div class="vstat-num" id="vStarsEarned">18 / 18 ★</div>
+          <div class="vstat-lbl">Estrelas na Trilha</div>
+        </div>
+        <div class="vstat">
+          <div class="vstat-num" id="vTotalXp">600 XP</div>
+          <div class="vstat-lbl">Pontuação Total</div>
+        </div>
+      </div>
+
+      <div class="concepts-list">
+        <h4>Conceitos Dominados</h4>
+        <ul id="vConceptsList"></ul>
+      </div>
+
+      <div class="btn-row" id="victoryButtons"></div>
+    </div>
+  </div>
+
+<script>
+(function () {
+  'use strict';
+
+  /* =========================================================
+     1. PHYSICS CONSTANTS & CLEAN BRAZILIAN EXAM TRIGONOMETRY
+     ========================================================= */
+  const G = 10; // m/s² (padrão escolar e ENEM)
+  const PAD_HALF_W = 3.2; // ±3,2 m (heliponto de 6,4 m de largura)
+  const WALL_HALF_W = 2.0; // muralha de 4 m de espessura
+
+  function getTrig(deg) {
+    // Valores clássicos de prova brasileira para ângulos notáveis (triângulo 3-4-5 em 37°/53°)
+    if (deg === 0) return { sin: 0, cos: 1, label: 'sen 0° = 0 | cos 0° = 1' };
+    if (deg === 30) return { sin: 0.5, cos: 0.8660254, label: 'sen 30° = 0,50 | cos 30° ≈ 0,87' };
+    if (deg === 37) return { sin: 0.6, cos: 0.8, label: 'sen 37° = 0,60 | cos 37° = 0,80 (3-4-5)' };
+    if (deg === 45) return { sin: Math.SQRT1_2, cos: Math.SQRT1_2, label: 'sen 45° ≈ 0,71 | cos 45° ≈ 0,71' };
+    if (deg === 53) return { sin: 0.8, cos: 0.6, label: 'sen 53° = 0,80 | cos 53° = 0,60 (3-4-5)' };
+    if (deg === 60) return { sin: 0.8660254, cos: 0.5, label: 'sen 60° ≈ 0,87 | cos 60° = 0,50' };
+    const rad = (deg * Math.PI) / 180;
+    const s = Math.sin(rad);
+    const c = Math.cos(rad);
+    return {
+      sin: s,
+      cos: c,
+      label: `sen ${deg}° = ${fmt(s, 2)} | cos ${deg}° = ${fmt(c, 2)}`
+    };
+  }
+
+  function fmt(num, dec = 1) {
+    if (Math.abs(num) < 1e-6) num = 0;
+    return Number(num).toFixed(dec).replace('.', ',');
+  }
+
+  function fmtClean(num) {
+    if (Math.abs(num - Math.round(num)) < 0.05) return String(Math.round(num));
+    return fmt(num, 1);
+  }
+
+  /* =========================================================
+     2. WEB AUDIO API PROCEDURAL SFX (ZERO EXTERNAL FILES)
+     ========================================================= */
+  const SFX = {
+    ctx: null,
+    muted: false,
+    ensure() {
+      if (this.muted) return null;
+      if (!this.ctx) {
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (AC) this.ctx = new AC();
+      }
+      if (this.ctx && this.ctx.state === 'suspended') {
+        this.ctx.resume().catch(() => {});
+      }
+      return this.ctx;
+    },
+    click() {
+      const c = this.ensure();
+      if (!c) return;
+      const o = c.createOscillator();
+      const g = c.createGain();
+      o.type = 'sine';
+      o.frequency.setValueAtTime(520, c.currentTime);
+      o.frequency.exponentialRampToValueAtTime(760, c.currentTime + 0.045);
+      g.gain.setValueAtTime(0.06, c.currentTime);
+      g.gain.exponentialRampToValueAtTime(0.001, c.currentTime + 0.05);
+      o.connect(g); g.connect(c.destination);
+      o.start(); o.stop(c.currentTime + 0.055);
+    },
+    launch() {
+      const c = this.ensure();
+      if (!c) return;
+      const now = c.currentTime;
+      const o = c.createOscillator();
+      const g = c.createGain();
+      o.type = 'triangle';
+      o.frequency.setValueAtTime(160, now);
+      o.frequency.exponentialRampToValueAtTime(540, now + 0.16);
+      o.frequency.exponentialRampToValueAtTime(220, now + 0.28);
+      g.gain.setValueAtTime(0.14, now);
+      g.gain.exponentialRampToValueAtTime(0.001, now + 0.3);
+      o.connect(g); g.connect(c.destination);
+      o.start(now); o.stop(now + 0.31);
+    },
+    hit(bullseye) {
+      const c = this.ensure();
+      if (!c) return;
+      const now = c.currentTime;
+      const notes = bullseye ? [523.25, 659.25, 783.99, 1046.5] : [440, 554.37, 659.25];
+      notes.forEach((freq, i) => {
+        const o = c.createOscillator();
+        const g = c.createGain();
+        o.type = 'sine';
+        const t0 = now + i * 0.07;
+        o.frequency.setValueAtTime(freq, t0);
+        g.gain.setValueAtTime(0.11, t0);
+        g.gain.exponentialRampToValueAtTime(0.001, t0 + 0.35);
+        o.connect(g); g.connect(c.destination);
+        o.start(t0); o.stop(t0 + 0.36);
+      });
+    },
+    miss(type) {
+      const c = this.ensure();
+      if (!c) return;
+      const now = c.currentTime;
+      if (type === 'water') {
+        // Filtered white noise splash
+        const bufSize = Math.floor(c.sampleRate * 0.28);
+        const buf = c.createBuffer(1, bufSize, c.sampleRate);
+        const data = buf.getChannelData(0);
+        for (let i = 0; i < bufSize; i++) data[i] = (Math.random() * 2 - 1) * (1 - i / bufSize);
+        const src = c.createBufferSource();
+        src.buffer = buf;
+        const filt = c.createBiquadFilter();
+        filt.type = 'bandpass';
+        filt.frequency.setValueAtTime(900, now);
+        filt.frequency.exponentialRampToValueAtTime(260, now + 0.26);
+        const g = c.createGain();
+        g.gain.setValueAtTime(0.14, now);
+        g.gain.exponentialRampToValueAtTime(0.001, now + 0.28);
+        src.connect(filt); filt.connect(g); g.connect(c.destination);
+        src.start(now);
+      } else {
+        // Rock thud
+        const o = c.createOscillator();
+        const g = c.createGain();
+        o.type = 'sawtooth';
+        o.frequency.setValueAtTime(140, now);
+        o.frequency.exponentialRampToValueAtTime(48, now + 0.22);
+        g.gain.setValueAtTime(0.12, now);
+        g.gain.exponentialRampToValueAtTime(0.001, now + 0.24);
+        o.connect(g); g.connect(c.destination);
+        o.start(now); o.stop(now + 0.25);
+      }
+    },
+    fanfare() {
+      const c = this.ensure();
+      if (!c) return;
+      const now = c.currentTime;
+      const chord = [523.25, 659.25, 783.99, 1046.5, 1318.5];
+      chord.forEach((f, idx) => {
+        const o = c.createOscillator();
+        const g = c.createGain();
+        o.type = 'triangle';
+        const t = now + idx * 0.08;
+        o.frequency.setValueAtTime(f, t);
+        g.gain.setValueAtTime(0.1, t);
+        g.gain.exponentialRampToValueAtTime(0.001, t + 0.65);
+        o.connect(g); g.connect(c.destination);
+        o.start(t); o.stop(t + 0.66);
+      });
+    }
+  };
+
+  /* =========================================================
+     3. CURRICULUM & PARAMETRIC ANTI-REPETITION SCENARIO BANK
+     ========================================================= */
+  const GRADE_META = {
+    '9ano': {
+      name: '9º Ano',
+      nextGrade: '1em',
+      nextLabel: 'Avançar para 1º EM →',
+      angleLocked: true,
+      concepts: [
+        'Queda livre e tempo de queda independente da velocidade horizontal',
+        'Cálculo exato do tempo de voo: t = √(2h / g)',
+        'Alcance horizontal uniforme: D = v₀ · t',
+        'Superação de obstáculos e queda entre alturas diferentes (Δh)'
+      ]
+    },
+    '1em': {
+      name: '1º EM',
+      nextGrade: 'enem',
+      nextLabel: 'Avançar para ENEM →',
+      angleLocked: false,
+      concepts: [
+        'Decomposição vetorial: vx = v₀·cos(θ) e vy₀ = v₀·sen(θ)',
+        'Alcance máximo em terreno plano com θ = 45° (A = v₀²/g)',
+        'Triângulo 3-4-5 (37° e 53°) e escolha de arco alto sobre muralhas',
+        'Lançamento oblíquo com desnível positivo e negativo'
+      ]
+    },
+    'enem': {
+      name: 'ENEM',
+      nextGrade: null,
+      nextLabel: 'Rejogar Desafio Aleatório',
+      angleLocked: false,
+      concepts: [
+        'Proporcionalidade quadrática: dobrar v₀ quadruplica o alcance (A ∝ v₀²)',
+        'Composição de movimentos com vento horizontal constante (ax ≠ 0)',
+        'Leitura ao vivo do gráfico linear vy(t) com inclinação −g',
+        'Interceptação cinemática de alvo móvel (barco em MRU)'
+      ]
+    }
+  };
+
+  const CURRICULUM = {
+    '9ano': [
+      {
+        id: 1,
+        title: 'Primeiro Salto do Penhasco',
+        concept: 'Lançamento Horizontal',
+        desc: 'No lançamento horizontal (θ = 0°), a cápsula cai como em queda livre enquanto avança com velocidade constante. Use a mira ligada para sentir a física!',
+        hint: 'Primeiro ache o tempo de queda com t = √(2h / g). Depois use v₀ = D / t!',
+        goldTip: 'Quanto maior a velocidade v₀, mais longe a cápsula chega — mas o tempo de queda depende SÓ da altura h!',
+        variants: [
+          { y0: 20, xTarget: 40, yPad: 0, solV0: 20, solAng: 0, initV0: 12 },
+          { y0: 20, xTarget: 50, yPad: 0, solV0: 25, solAng: 0, initV0: 14 },
+          { y0: 20, xTarget: 30, yPad: 0, solV0: 15, solAng: 0, initV0: 24 },
+          { y0: 20, xTarget: 60, yPad: 0, solV0: 30, solAng: 0, initV0: 18 }
+        ]
+      },
+      {
+        id: 2,
+        title: 'Penhasco Mais Alto, Mais Tempo',
+        concept: 'Tempo de Queda t = √(2h/g)',
+        desc: 'Agora o penhasco tem 45 m de altura! Observe como a cápsula passa 3 segundos inteiros no ar antes de tocar o heliponto.',
+        hint: 'Com h = 45 m e g = 10 m/s²: t = √(90 / 10) = √9 = 3 s. Divida a distância D por 3!',
+        goldTip: 'Aumentar a altura de 20 m para 45 m elevou o tempo de queda de 2 s para 3 s, ampliando o alcance para a mesma v₀.',
+        variants: [
+          { y0: 45, xTarget: 60, yPad: 0, solV0: 20, solAng: 0, initV0: 12 },
+          { y0: 45, xTarget: 75, yPad: 0, solV0: 25, solAng: 0, initV0: 15 },
+          { y0: 45, xTarget: 45, yPad: 0, solV0: 15, solAng: 0, initV0: 26 },
+          { y0: 45, xTarget: 90, yPad: 0, solV0: 30, solAng: 0, initV0: 18 }
+        ]
+      },
+      {
+        id: 3,
+        title: 'Modo 1 Tiro: Cálculo Sem Mira',
+        concept: 'Modo 1 Tiro · MRU + Queda Livre',
+        desc: 'A mira pontilhada foi DESLIGADA! Calcule o tempo de queda pela altura do penhasco e ajuste v₀ exatamente para o resgate de primeira.',
+        hint: 'Passo 1: t = √(2·h / 10). Passo 2: v₀ = D / t. Confira as contas antes de lançar!',
+        goldTip: 'Sem tentativa e erro: a Física prevê o ponto exato de impacto antes mesmo de apertar o botão!',
+        variants: [
+          { y0: 20, xTarget: 48, yPad: 0, solV0: 24, solAng: 0, initV0: 15 },
+          { y0: 20, xTarget: 36, yPad: 0, solV0: 18, solAng: 0, initV0: 28 },
+          { y0: 45, xTarget: 66, yPad: 0, solV0: 22, solAng: 0, initV0: 14 },
+          { y0: 45, xTarget: 84, yPad: 0, solV0: 28, solAng: 0, initV0: 16 }
+        ]
+      },
+      {
+        id: 4,
+        title: 'Penhasco Gigante (80 m)',
+        concept: 'Raiz Exata · 4 Segundos de Queda',
+        desc: 'Um desfiladeiro de 80 m exige cabeça fria. Descubra quantos segundos a cápsula leva para cair e acerte o heliponto no mar.',
+        hint: 't = √(2 × 80 / 10) = √16 = 4 s. Agora divida a distância do heliponto por 4!',
+        goldTip: 'Memorize as alturas clássicas de prova com g = 10 m/s²: 5 m (1 s), 20 m (2 s), 45 m (3 s) e 80 m (4 s)!',
+        variants: [
+          { y0: 80, xTarget: 80, yPad: 0, solV0: 20, solAng: 0, initV0: 12 },
+          { y0: 80, xTarget: 100, yPad: 0, solV0: 25, solAng: 0, initV0: 15 },
+          { y0: 80, xTarget: 120, yPad: 0, solV0: 30, solAng: 0, initV0: 18 },
+          { y0: 80, xTarget: 60, yPad: 0, solV0: 15, solAng: 0, initV0: 28 }
+        ]
+      },
+      {
+        id: 5,
+        title: 'Resgate Sobre o Recife',
+        concept: 'Obstáculo no Meio do Cânion',
+        desc: 'Há um paredão rochoso no caminho! Se lançar devagar demais, a cápsula bate na pedra. Calcule a v₀ exata para sobrevoar o recife e pousar no alvo.',
+        hint: 'O cálculo de alcance continua sendo t = √(2h/g) e v₀ = D / t — a velocidade exata já passa bem acima do recife!',
+        goldTip: 'Na metade do tempo de queda, a cápsula só caiu 1/4 da altura total (porque y cresce com t²)! Por isso ela passa alta pelo meio.',
+        variants: [
+          { y0: 80, xTarget: 80, yPad: 0, wall: { x: 40, h: 45 }, solV0: 20, solAng: 0, initV0: 11 },
+          { y0: 80, xTarget: 100, yPad: 0, wall: { x: 50, h: 45 }, solV0: 25, solAng: 0, initV0: 13 },
+          { y0: 45, xTarget: 75, yPad: 0, wall: { x: 38, h: 22 }, solV0: 25, solAng: 0, initV0: 13 },
+          { y0: 45, xTarget: 90, yPad: 0, wall: { x: 45, h: 22 }, solV0: 30, solAng: 0, initV0: 16 }
+        ]
+      },
+      {
+        id: 6,
+        title: 'Operação Ilha Elevada (Δh)',
+        concept: 'Desnível Relativo Δh',
+        desc: 'Desafio final do 9º Ano! O heliponto está no topo de uma ilha elevada. Atenção: use apenas a DIFERENÇA de altura Δh = h_penhasco − h_ilha!',
+        hint: 'Calcule Δh = y₀ − y_ilha. Depois faça t = √(2·Δh / 10) e v₀ = D / t.',
+        goldTip: 'O que importa na queda livre é sempre o desnível vertical Δh entre a saída e o ponto de pouso!',
+        variants: [
+          { y0: 65, xTarget: 60, yPad: 20, solV0: 20, solAng: 0, initV0: 13 },
+          { y0: 65, xTarget: 78, yPad: 20, solV0: 26, solAng: 0, initV0: 15 },
+          { y0: 100, xTarget: 88, yPad: 20, solV0: 22, solAng: 0, initV0: 14 },
+          { y0: 105, xTarget: 100, yPad: 25, solV0: 25, solAng: 0, initV0: 15 }
+        ]
+      }
+    ],
+
+    '1em': [
+      {
+        id: 1,
+        title: 'Alcance Máximo a 45°',
+        concept: 'Lançamento Oblíquo · Ângulo Ótimo',
+        desc: 'Ajuste v₀ e θ com a mira ligada! Teste diferentes ângulos e observe por que 45° gera o maior alcance possível no plano horizontal.',
+        hint: 'Com θ = 45°, sen(2θ) = 1, então a fórmula simplifica para A = v₀² / g → v₀ = √(10 · D).',
+        goldTip: 'Ângulos complementares (como 30° e 60°, ou 37° e 53°) têm o MESMO alcance no plano, mas 45° dá o alcance máximo!',
+        variants: [
+          { y0: 0, xTarget: 40, yPad: 0, solV0: 20, solAng: 45, initV0: 14, initAng: 30 },
+          { y0: 0, xTarget: 90, yPad: 0, solV0: 30, solAng: 45, initV0: 22, initAng: 30 },
+          { y0: 0, xTarget: 62.5, yPad: 0, solV0: 25, solAng: 45, initV0: 18, initAng: 60 },
+          { y0: 0, xTarget: 160, yPad: 0, solV0: 40, solAng: 45, initV0: 28, initAng: 37 }
+        ]
+      },
+      {
+        id: 2,
+        title: 'Saltando a Muralha',
+        concept: 'Altura Máxima vs Alcance',
+        desc: 'Uma muralha bloqueia o caminho! Um tiro rasante (37° ou 30°) bate na pedra — escolha um ângulo mais alto (53° ou 60°) para passar por cima e cair no alvo.',
+        hint: 'Experimente θ = 53° ou 60° nos botões rápidos e ajuste v₀ até o arco superar a muralha e tocar o heliponto.',
+        goldTip: 'Ângulos maiores aumentam vy₀ = v₀·sen(θ), elevando a altura máxima H = vy₀² / (2g) para vencer obstáculos!',
+        variants: [
+          { y0: 0, xTarget: 60, yPad: 0, wall: { x: 30, h: 14 }, solV0: 25, solAng: 53, initV0: 25, initAng: 37 },
+          { y0: 0, xTarget: 78, yPad: 0, wall: { x: 39, h: 22 }, solV0: 30, solAng: 60, initV0: 30, initAng: 30 },
+          { y0: 0, xTarget: 118, yPad: 0, wall: { x: 59, h: 26 }, solV0: 35, solAng: 53, initV0: 35, initAng: 37 },
+          { y0: 0, xTarget: 54, yPad: 0, wall: { x: 27, h: 16 }, solV0: 25, solAng: 60, initV0: 25, initAng: 30 }
+        ]
+      },
+      {
+        id: 3,
+        title: 'Modo 1 Tiro: Equação do Alcance',
+        concept: 'Modo 1 Tiro · A = v₀²·sen(2θ)/g',
+        desc: 'Mira DESLIGADA! Calcule a velocidade exata usando θ = 45° para resgatar a equipe sem errar o primeiro disparo.',
+        hint: 'Escolha θ = 45°! Como sen(90°) = 1, basta fazer v₀ = √(g · D) = √(10 · D).',
+        goldTip: 'Com θ = 45° e g = 10 m/s², lembre da regra de ouro: A = v₀² / 10 (ex: 20 m/s → 40 m; 30 m/s → 90 m).',
+        variants: [
+          { y0: 0, xTarget: 90, yPad: 0, solV0: 30, solAng: 45, initV0: 18, initAng: 30 },
+          { y0: 0, xTarget: 40, yPad: 0, solV0: 20, solAng: 45, initV0: 12, initAng: 60 },
+          { y0: 0, xTarget: 62.5, yPad: 0, solV0: 25, solAng: 45, initV0: 16, initAng: 37 },
+          { y0: 0, xTarget: 160, yPad: 0, solV0: 40, solAng: 45, initV0: 25, initAng: 53 }
+        ]
+      },
+      {
+        id: 4,
+        title: 'Triângulo 3-4-5 Sobre a Muralha',
+        concept: 'Decomposição com 53° (sen 0,8 | cos 0,6)',
+        desc: 'Sem mira e com muralha no centro! Use θ = 53° (sen = 0,8 e cos = 0,6) para calcular vx, vy₀, tempo de voo e altura máxima.',
+        hint: 'Em 53°, sen(2θ) = 2·0,8·0,6 = 0,96. Então A = 0,096 · v₀². Teste múltiplos de 5 m/s (20, 25, 30, 35)!',
+        goldTip: 'Com θ = 53°: vy₀ = 0,8·v₀ e vx = 0,6·v₀. Para v₀ = 25 m/s → vy₀ = 20, vx = 15, t = 4 s, H = 20 m e A = 60 m!',
+        variants: [
+          { y0: 0, xTarget: 60, yPad: 0, wall: { x: 30, h: 14 }, solV0: 25, solAng: 53, initV0: 18, initAng: 37 },
+          { y0: 0, xTarget: 86, yPad: 0, wall: { x: 43, h: 20 }, solV0: 30, solAng: 53, initV0: 20, initAng: 37 },
+          { y0: 0, xTarget: 118, yPad: 0, wall: { x: 59, h: 26 }, solV0: 35, solAng: 53, initV0: 22, initAng: 37 },
+          { y0: 0, xTarget: 38, yPad: 0, wall: { x: 19, h: 9 }, solV0: 20, solAng: 53, initV0: 14, initAng: 37 }
+        ]
+      },
+      {
+        id: 5,
+        title: 'Resgate no Platô Elevado',
+        concept: 'Equação Horária y(t) = vy₀·t − 5t²',
+        desc: 'O heliponto está no alto de um platô! A cápsula precisa cruzar o topo na descida. Encontre (v₀, θ) para pousar exatamente em (D, y_platô).',
+        hint: 'Teste ângulos 53° ou 37° com v₀ múltiplo de 5. Ache t = D / vx e verifique se vy₀·t − 5t² = y_platô!',
+        goldTip: 'Quando o alvo é mais alto que a saída, o tempo de voo é MENOR que 2·vy₀/g — o pouso ocorre na parte descendente da parábola.',
+        variants: [
+          { y0: 0, xTarget: 45, yPad: 15, solV0: 25, solAng: 53, initV0: 18, initAng: 45 },
+          { y0: 0, xTarget: 72, yPad: 16, solV0: 30, solAng: 53, initV0: 20, initAng: 45 },
+          { y0: 0, xTarget: 40, yPad: 10, solV0: 25, solAng: 37, initV0: 18, initAng: 53 },
+          { y0: 0, xTarget: 104, yPad: 15, solV0: 40, solAng: 30, initV0: 26, initAng: 45 }
+        ]
+      },
+      {
+        id: 6,
+        title: 'Desafio Mestre: Penhasco + Muralha',
+        concept: 'Oblíquo com Desnível Completo',
+        desc: 'Missão final do 1º EM! Você lança do alto de um penhasco, precisa vencer a muralha e acertar o heliponto no nível do mar.',
+        hint: 'Use y(t) = y₀ + vy₀·t − 5t² = 0 para achar o tempo total inteiro t, e confira D = vx · t!',
+        goldTip: 'Lançando de um penhasco y₀ > 0, o tempo total de voo é maior que o tempo simétrico 2·vy₀/g, aumentando muito o alcance!',
+        variants: [
+          { y0: 25, xTarget: 75, yPad: 0, wall: { x: 30, h: 32 }, solV0: 25, solAng: 53, initV0: 18, initAng: 37 },
+          { y0: 20, xTarget: 80, yPad: 0, wall: { x: 40, h: 20 }, solV0: 25, solAng: 37, initV0: 16, initAng: 45 },
+          { y0: 60, xTarget: 90, yPad: 0, wall: { x: 45, h: 54 }, solV0: 25, solAng: 53, initV0: 16, initAng: 37 },
+          { y0: 50, xTarget: 100, yPad: 0, wall: { x: 40, h: 44 }, solV0: 25, solAng: 37, initV0: 18, initAng: 53 }
+        ]
+      }
+    ],
+
+    'enem': [
+      {
+        id: 1,
+        title: 'Lei da Proporcionalidade (4×)',
+        concept: 'ENEM · Escala Quadrática A ∝ v₀²',
+        desc: 'O arco cinza mostra um tiro de referência a 45°. O heliponto está EXATAMENTE 4× mais longe! Qual nova velocidade v₀ multiplica o alcance por 4?',
+        hint: 'Como A = v₀²·sen(2θ)/g, o alcance varia com o QUADRADO da velocidade! Para 4× mais alcance, multiplique v_ref por √4 = 2!',
+        goldTip: 'Clássico do ENEM: dobrar v₀ (2×) quadruplica o alcance (4×) e quadruplica a altura máxima (4×)!',
+        variants: [
+          { y0: 0, xTarget: 40, yPad: 0, refShot: { v0: 10, ang: 45, range: 10, mult: 4 }, solV0: 20, solAng: 45, initV0: 10, initAng: 45 },
+          { y0: 0, xTarget: 90, yPad: 0, refShot: { v0: 15, ang: 45, range: 22.5, mult: 4 }, solV0: 30, solAng: 45, initV0: 15, initAng: 45 },
+          { y0: 0, xTarget: 160, yPad: 0, refShot: { v0: 20, ang: 45, range: 40, mult: 4 }, solV0: 40, solAng: 45, initV0: 20, initAng: 45 },
+          { y0: 0, xTarget: 57.6, yPad: 0, refShot: { v0: 12, ang: 45, range: 14.4, mult: 4 }, solV0: 24, solAng: 45, initV0: 12, initAng: 45 }
+        ]
+      },
+      {
+        id: 2,
+        title: 'Rajada de Vento Horizontal (ax)',
+        concept: 'ENEM · MUV nos Dois Eixos',
+        desc: 'Um vento constante acelera a cápsula na horizontal (ax ≠ 0)! Veja no gráfico vy(t) abaixo: o vento NÃO altera o tempo de voo vertical, só o alcance x(t)!',
+        hint: 'O tempo de voo ainda é t = 2·vy₀ / g. Mas o alcance vira x = vx·t + ½·ax·t²!',
+        goldTip: 'Independência dos movimentos (Galileu): vento puramente horizontal muda x(t), mas o gráfico vy(t) e o tempo de queda permanecem idênticos!',
+        variants: [
+          { y0: 0, xTarget: 44, yPad: 0, ax: -2, solV0: 25, solAng: 53, initV0: 20, initAng: 45 },
+          { y0: 0, xTarget: 76, yPad: 0, ax: 2, solV0: 25, solAng: 53, initV0: 20, initAng: 45 },
+          { y0: 0, xTarget: 51, yPad: 0, ax: -2, solV0: 25, solAng: 37, initV0: 20, initAng: 45 },
+          { y0: 0, xTarget: 69, yPad: 0, ax: 2, solV0: 25, solAng: 37, initV0: 20, initAng: 45 }
+        ]
+      },
+      {
+        id: 3,
+        title: 'Proporcionalidade Pura (Sem Mira)',
+        concept: 'Modo 1 Tiro · Razão Quadrática',
+        desc: 'Mira DESLIGADA! Sem fazer contas longas: use apenas a razão entre o alcance de referência (a 45°) e a distância do alvo para cravar v₀ de primeira.',
+        hint: 'Divida D_alvo por A_ref para achar o fator k (4×, 9× ou 16×). Multiplique v_ref por √k!',
+        goldTip: 'No ENEM, reconhecer k = D/A_ref e multiplicar v₀ por √k economiza 3 minutos de conta na prova!',
+        variants: [
+          { y0: 0, xTarget: 90, yPad: 0, refShot: { v0: 10, ang: 45, range: 10, mult: 9 }, solV0: 30, solAng: 45, initV0: 14, initAng: 45 },
+          { y0: 0, xTarget: 160, yPad: 0, refShot: { v0: 10, ang: 45, range: 10, mult: 16 }, solV0: 40, solAng: 45, initV0: 18, initAng: 45 },
+          { y0: 0, xTarget: 90, yPad: 0, refShot: { v0: 15, ang: 45, range: 22.5, mult: 4 }, solV0: 30, solAng: 45, initV0: 18, initAng: 45 },
+          { y0: 0, xTarget: 130, yPad: 0, refShot: { v0: 12, ang: 45, range: 14.4, mult: 9 }, solV0: 36, solAng: 45, initV0: 20, initAng: 45 }
+        ]
+      },
+      {
+        id: 4,
+        title: 'Penhasco Assimétrico & Gráfico vy(t)',
+        concept: 'ENEM · Área do Gráfico vy(t)',
+        desc: 'Lançamento de penhasco com muralha e mira desligada! Acompanhe no rodapé como |vy_final| supera vy₀ porque a descida é maior que a subida.',
+        hint: 'Resolva y₀ + vy₀·t − 5t² = 0 com 53° ou 37° (v₀ = 25 m/s) para achar o tempo inteiro t e validar D = vx·t!',
+        goldTip: 'No gráfico vy(t), a área positiva (acima de 0) é a altura subindo, e a área negativa é a queda total até o mar!',
+        variants: [
+          { y0: 25, xTarget: 75, yPad: 0, wall: { x: 30, h: 32 }, solV0: 25, solAng: 53, initV0: 18, initAng: 45 },
+          { y0: 20, xTarget: 80, yPad: 0, wall: { x: 40, h: 20 }, solV0: 25, solAng: 37, initV0: 18, initAng: 45 },
+          { y0: 60, xTarget: 90, yPad: 0, wall: { x: 45, h: 54 }, solV0: 25, solAng: 53, initV0: 18, initAng: 37 },
+          { y0: 50, xTarget: 100, yPad: 0, wall: { x: 40, h: 44 }, solV0: 25, solAng: 37, initV0: 18, initAng: 53 }
+        ]
+      },
+      {
+        id: 5,
+        title: 'Interceptação: Barco em Movimento!',
+        concept: 'ENEM · Alvo Móvel em MRU',
+        desc: 'O heliponto está num barco de resgate navegando com velocidade constante! Calcule onde o barco estará no instante exato t_voo do pouso.',
+        hint: 'Posição do barco: x_barco(t) = x₀ + v_barco·t. Igualando ao alcance da cápsula: vx·t = x₀ + v_barco·t!',
+        goldTip: 'A interceptação perfeita acontece quando x_cápsula(t_voo) = x_barco(t_voo) — você dispara para o FUTURO do barco!',
+        variants: [
+          { y0: 0, xTarget: 40, yPad: 0, vTarget: 5, solV0: 25, solAng: 53, initV0: 20, initAng: 45 },
+          { y0: 0, xTarget: 80, yPad: 0, vTarget: -5, solV0: 25, solAng: 53, initV0: 20, initAng: 45 },
+          { y0: 0, xTarget: 75, yPad: 0, vTarget: -5, solV0: 25, solAng: 37, initV0: 20, initAng: 45 },
+          { y0: 0, xTarget: 45, yPad: 0, vTarget: 5, solV0: 25, solAng: 37, initV0: 20, initAng: 45 }
+        ]
+      },
+      {
+        id: 6,
+        title: 'Tempestade ENEM: Desnível + Vento + Muralha',
+        concept: 'ENEM · Desafio Completo de Cinemática',
+        desc: 'A prova de fogo! Combine lançamento de penhasco, superação de muralha e aceleração do vento horizontal para salvar a expedição.',
+        hint: '1) Ache t pela vertical: y₀ + vy₀·t − 5t² = 0. 2) Calcule x(t) = vx·t + ½·ax·t². Teste v₀ = 25 m/s em 53° ou 37°!',
+        goldTip: 'Decompor um problema complexo em Eixo Y (define o tempo) e Eixo X (define a posição) resolve qualquer questão do ENEM!',
+        variants: [
+          { y0: 25, xTarget: 50, yPad: 0, ax: -2, wall: { x: 26, h: 30 }, solV0: 25, solAng: 53, initV0: 20, initAng: 45 },
+          { y0: 25, xTarget: 100, yPad: 0, ax: 2, wall: { x: 34, h: 30 }, solV0: 25, solAng: 53, initV0: 20, initAng: 45 },
+          { y0: 20, xTarget: 96, yPad: 0, ax: 2, wall: { x: 44, h: 20 }, solV0: 25, solAng: 37, initV0: 20, initAng: 45 },
+          { y0: 20, xTarget: 64, yPad: 0, ax: -2, wall: { x: 36, h: 20 }, solV0: 25, solAng: 37, initV0: 20, initAng: 45 }
+        ]
+      }
+    ]
+  };
+
+  /* =========================================================
+     4. APPLICATION STATE
+     ========================================================= */
+  const state = {
+    grade: '9ano',
+    phaseIdx: 0, // 0..5
+    variantIdx: 0,
+    lastVariantMap: {}, // key `${grade}_${phaseIdx}` -> last idx
+    progress: {
+      '9ano': [0, 0, 0, 0, 0, 0], // stars 0..3
+      '1em': [0, 0, 0, 0, 0, 0],
+      'enem': [0, 0, 0, 0, 0, 0]
+    },
+    xp: 0,
+    attempts: 0,
+    v0: 20,
+    angle: 0,
+    showVyGraphManual: false,
+    // Flight / simulation state
+    mode: 'aim', // 'aim' | 'flying' | 'result'
+    sim: null,
+    simT: 0,
+    lastGhostPoints: null,
+    particles: [],
+    confetti: [],
+    animClock: 0,
+    lastFrameTs: 0,
+    worldBounds: { xMin: -12, xMax: 105, yMin: -14, yMax: 56 }
+  };
+
+  /* =========================================================
+     5. EXACT ANALYTICAL + HIGH-RES COLLISION SIMULATOR
+     ========================================================= */
+  function getCurrentPhaseDef() {
+    return CURRICULUM[state.grade][state.phaseIdx];
+  }
+
+  function getCurrentScenario() {
+    return getCurrentPhaseDef().variants[state.variantIdx];
+  }
+
+  function isIntuitionMode() {
+    return state.phaseIdx <= 1; // Fases 1-2: Mira Ligada; Fases 3-6: Modo 1 Tiro
+  }
+
+  function simulateShot(v0, angleDeg, sc) {
+    const trig = getTrig(angleDeg);
+    const vx0 = v0 * trig.cos;
+    const vy0 = v0 * trig.sin;
+    const y0 = sc.y0 || 0;
+    const ax = sc.ax || 0;
+    const yPad = sc.yPad || 0;
+    const xTarget0 = sc.xTarget;
+    const vTarget = sc.vTarget || 0;
+    const wall = sc.wall || null;
+
+    const dt = 0.002;
+    const maxT = 16;
+    const points = [{ t: 0, x: 0, y: y0, vx: vx0, vy: vy0 }];
+
+    let outcome = 'water_miss';
+    let hitInfo = {
+      tEnd: 0,
+      xEnd: 0,
+      yEnd: y0,
+      xTargetEnd: xTarget0,
+      dx: 0,
+      dy: 0,
+      wallHeightAtHit: 0,
+      hMax: y0,
+      tPeak: vy0 > 0 ? vy0 / G : 0
+    };
+
+    const mesaLeft = yPad > 0 ? xTarget0 - PAD_HALF_W - 2.2 : Infinity;
+    const mesaRight = yPad > 0 ? xTarget0 + PAD_HALF_W + 6.0 : -Infinity;
+
+    let prevX = 0, prevY = y0;
+    let maxY = y0;
+
+    for (let step = 1; step <= Math.ceil(maxT / dt); step++) {
+      const t = step * dt;
+      const x = vx0 * t + 0.5 * ax * t * t;
+      const y = y0 + vy0 * t - 0.5 * G * t * t;
+      const vx = vx0 + ax * t;
+      const vy = vy0 - G * t;
+
+      if (y > maxY) maxY = y;
+
+      if (step % 15 === 0) {
+        points.push({ t, x, y, vx, vy });
+      }
+
+      // 1) Check obstacle stone wall collision
+      if (wall) {
+        const wLeft = wall.x - WALL_HALF_W;
+        const wRight = wall.x + WALL_HALF_W;
+        if (x >= wLeft && x <= wRight && y <= wall.h && y >= 0) {
+          outcome = 'wall_hit';
+          hitInfo.tEnd = t;
+          hitInfo.xEnd = x;
+          hitInfo.yEnd = y;
+          hitInfo.xTargetEnd = xTarget0 + vTarget * t;
+          hitInfo.wallHeightAtHit = y;
+          hitInfo.dy = wall.h - y;
+          hitInfo.hMax = maxY;
+          points.push({ t, x, y, vx, vy });
+          return { outcome, hitInfo, points, vx0, vy0 };
+        }
+      }
+
+      // 2) Check elevated plateau / island collision (yPad > 0)
+      if (yPad > 0) {
+        // Descending onto top of mesa
+        if (prevY >= yPad && y <= yPad && x >= mesaLeft && x <= mesaRight) {
+          const frac = (prevY - yPad) / Math.max(1e-6, prevY - y);
+          const tHit = (step - 1 + frac) * dt;
+          const xHit = vx0 * tHit + 0.5 * ax * tHit * tHit;
+          const vxHit = vx0 + ax * tHit;
+          const vyHit = vy0 - G * tHit;
+          const xTarg = xTarget0 + vTarget * tHit;
+          const dx = xHit - xTarg;
+
+          outcome = Math.abs(dx) <= PAD_HALF_W ? 'hit' : 'mesa_miss';
+          hitInfo.tEnd = tHit;
+          hitInfo.xEnd = xHit;
+          hitInfo.yEnd = yPad;
+          hitInfo.xTargetEnd = xTarg;
+          hitInfo.dx = dx;
+          hitInfo.hMax = maxY;
+          points.push({ t: tHit, x: xHit, y: yPad, vx: vxHit, vy: vyHit });
+          return { outcome, hitInfo, points, vx0, vy0 };
+        }
+        // Hitting vertical cliff side of mesa
+        if (y < yPad && y >= 0 && x >= mesaLeft && x <= mesaRight) {
+          outcome = 'mesa_side';
+          hitInfo.tEnd = t;
+          hitInfo.xEnd = mesaLeft;
+          hitInfo.yEnd = y;
+          hitInfo.xTargetEnd = xTarget0 + vTarget * t;
+          hitInfo.dy = yPad - y;
+          hitInfo.dx = x - hitInfo.xTargetEnd;
+          hitInfo.hMax = maxY;
+          points.push({ t, x: mesaLeft, y, vx, vy });
+          return { outcome, hitInfo, points, vx0, vy0 };
+        }
+      }
+
+      // 3) Check sea / ground level landing (y <= 0)
+      if (y <= 0 && t > 0.02) {
+        const frac = prevY / Math.max(1e-6, prevY - y);
+        const tHit = (step - 1 + frac) * dt;
+        const xHit = vx0 * tHit + 0.5 * ax * tHit * tHit;
+        const vxHit = vx0 + ax * tHit;
+        const vyHit = vy0 - G * tHit;
+        const xTarg = xTarget0 + vTarget * tHit;
+        const dx = xHit - xTarg;
+
+        if (yPad === 0 && Math.abs(dx) <= PAD_HALF_W) {
+          outcome = 'hit';
+        } else {
+          outcome = 'water_miss';
+        }
+        hitInfo.tEnd = tHit;
+        hitInfo.xEnd = xHit;
+        hitInfo.yEnd = 0;
+        hitInfo.xTargetEnd = xTarg;
+        hitInfo.dx = dx;
+        hitInfo.hMax = maxY;
+        points.push({ t: tHit, x: xHit, y: 0, vx: vxHit, vy: vyHit });
+        return { outcome, hitInfo, points, vx0, vy0 };
+      }
+
+      prevX = x;
+      prevY = y;
+    }
+
+    hitInfo.tEnd = maxT;
+    hitInfo.xEnd = prevX;
+    hitInfo.yEnd = Math.max(0, prevY);
+    hitInfo.xTargetEnd = xTarget0 + vTarget * maxT;
+    hitInfo.dx = prevX - hitInfo.xTargetEnd;
+    hitInfo.hMax = maxY;
+    return { outcome, hitInfo, points, vx0, vy0 };
+  }
+
+  function computeWorldBounds(sc) {
+    const solSim = simulateShot(sc.solV0, sc.solAng, sc);
+    let maxX = Math.max(sc.xTarget, solSim.hitInfo.xTargetEnd, solSim.hitInfo.xEnd, 55);
+    if (sc.wall) maxX = Math.max(maxX, sc.wall.x + 20);
+    if (sc.refShot) maxX = Math.max(maxX, sc.refShot.range + 15);
+    const maxY = Math.max(sc.y0 || 0, solSim.hitInfo.hMax, sc.wall ? sc.wall.h + 10 : 0, sc.yPad ? sc.yPad + 16 : 0, 32);
+
+    return {
+      xMin: -14,
+      xMax: maxX + 22,
+      yMin: -12,
+      yMax: maxY + 14
+    };
+  }
+
+  /* =========================================================
+     6. DOM REFERENCES
+     ========================================================= */
+  const el = {
+    canvas: document.getElementById('gameCanvas'),
+    canvasWrap: document.getElementById('canvasWrap'),
+    vyCanvas: document.getElementById('vyGraphCanvas'),
+    vyPanel: document.getElementById('vyGraphPanel'),
+    vyReadout: document.getElementById('vyGraphReadout'),
+    graphToggleBtn: document.getElementById('graphToggleBtn'),
+    gradeBtns: document.querySelectorAll('.grade-btn'),
+    phaseProgressLabel: document.getElementById('phaseProgressLabel'),
+    phaseDots: document.getElementById('phaseDots'),
+    xpBadge: document.getElementById('xpBadge'),
+    xpVal: document.getElementById('xpVal'),
+    soundToggle: document.getElementById('soundToggle'),
+    soundIconOn: document.getElementById('soundIconOn'),
+    soundIconOff: document.getElementById('soundIconOff'),
+    modeBadge: document.getElementById('modeBadge'),
+    windBadge: document.getElementById('windBadge'),
+    boatBadge: document.getElementById('boatBadge'),
+    telT: document.getElementById('telT'),
+    telVx: document.getElementById('telVx'),
+    telVy: document.getElementById('telVy'),
+    missionTag: document.getElementById('missionTag'),
+    variantBadge: document.getElementById('variantBadge'),
+    missionTitle: document.getElementById('missionTitle'),
+    missionDesc: document.getElementById('missionDesc'),
+    dataChips: document.getElementById('dataChips'),
+    v0Slider: document.getElementById('v0Slider'),
+    v0Readout: document.getElementById('v0Readout'),
+    v0Minus: document.getElementById('v0Minus'),
+    v0Plus: document.getElementById('v0Plus'),
+    angSlider: document.getElementById('angSlider'),
+    angleReadout: document.getElementById('angleReadout'),
+    angMinus: document.getElementById('angMinus'),
+    angPlus: document.getElementById('angPlus'),
+    anglePresets: document.getElementById('anglePresets'),
+    presetBtns: document.querySelectorAll('.preset-pill'),
+    vxPreview: document.getElementById('vxPreview'),
+    vyPreview: document.getElementById('vyPreview'),
+    formulaHelperBtn: document.getElementById('formulaHelperBtn'),
+    hintHelperBtn: document.getElementById('hintHelperBtn'),
+    formulaHelperBox: document.getElementById('formulaHelperBox'),
+    hintHelperBox: document.getElementById('hintHelperBox'),
+    launchBtn: document.getElementById('launchBtn'),
+    launchBtnText: document.getElementById('launchBtnText'),
+    newScenarioBtn: document.getElementById('newScenarioBtn'),
+    notebookCard: document.getElementById('notebookCard'),
+    nbStatus: document.getElementById('nbStatus'),
+    nbStars: document.getElementById('nbStars'),
+    nbStep1: document.getElementById('nbStep1'),
+    nbStep2: document.getElementById('nbStep2'),
+    nbStep3: document.getElementById('nbStep3'),
+    nbActions: document.getElementById('nbActions'),
+    victoryModal: document.getElementById('victoryModal'),
+    victoryTitle: document.getElementById('victoryTitle'),
+    victorySub: document.getElementById('victorySub'),
+    vStarsEarned: document.getElementById('vStarsEarned'),
+    vTotalXp: document.getElementById('vTotalXp'),
+    vConceptsList: document.getElementById('vConceptsList'),
+    victoryButtons: document.getElementById('victoryButtons')
+  };
+
+  const ctx = el.canvas.getContext('2d');
+  const vyCtx = el.vyCanvas.getContext('2d');
+
+  /* =========================================================
+     7. SCENARIO LOADING & ANTI-REPETITION ENGINE
+     ========================================================= */
+  function pickFreshVariant(grade, phaseIdx, forceDifferent) {
+    const variants = CURRICULUM[grade][phaseIdx].variants;
+    const key = `${grade}_${phaseIdx}`;
+    const last = state.lastVariantMap[key];
+    let idx = 0;
+    if (forceDifferent && variants.length > 1) {
+      const pool = [];
+      for (let i = 0; i < variants.length; i++) {
+        if (i !== last) pool.push(i);
+      }
+      idx = pool[Math.floor(Math.random() * pool.length)];
+    } else if (last !== undefined) {
+      idx = last;
+    } else {
+      idx = 0;
+    }
+    state.lastVariantMap[key] = idx;
+    return idx;
+  }
+
+  function loadPhase(grade, phaseIdx, forceNewVariant = false) {
+    state.grade = grade;
+    state.phaseIdx = phaseIdx;
+    state.variantIdx = pickFreshVariant(grade, phaseIdx, forceNewVariant);
+    state.attempts = 0;
+    state.mode = 'aim';
+    state.sim = null;
+    state.simT = 0;
+    state.lastGhostPoints = null;
+    state.particles = [];
+    state.confetti = [];
+
+    const sc = getCurrentScenario();
+    const meta = GRADE_META[grade];
+
+    state.v0 = sc.initV0;
+    state.angle = meta.angleLocked ? 0 : (sc.initAng !== undefined ? sc.initAng : 45);
+    state.worldBounds = computeWorldBounds(sc);
+
+    // Hide notebook on new phase/scenario
+    el.notebookCard.classList.remove('visible', 'miss');
+    el.victoryModal.classList.remove('open');
+
+    // Automatically show vy(t) graph in ENEM
+    updateVyGraphVisibility();
+    syncUI();
+  }
+
+  function updateVyGraphVisibility() {
+    const show = state.grade === 'enem' || state.showVyGraphManual;
+    el.vyPanel.classList.toggle('visible', show);
+    el.graphToggleBtn.classList.toggle('active', show);
+    resizeCanvases();
+  }
+
+  function syncUI() {
+    const phaseDef = getCurrentPhaseDef();
+    const sc = getCurrentScenario();
+    const meta = GRADE_META[state.grade];
+    const intuition = isIntuitionMode();
+
+    // Grade pills
+    el.gradeBtns.forEach(b => {
+      b.classList.toggle('active', b.dataset.grade === state.grade);
+    });
+
+    // Phase progress bar
+    el.phaseProgressLabel.textContent = `Fase ${state.phaseIdx + 1} de 6`;
+    el.phaseDots.innerHTML = '';
+    for (let i = 0; i < 6; i++) {
+      const stars = state.progress[state.grade][i];
+      const dot = document.createElement('button');
+      dot.className = 'phase-dot' + (i === state.phaseIdx ? ' current' : '') + (stars > 0 ? ' done' : '');
+      dot.title = `Fase ${i + 1}: ${CURRICULUM[state.grade][i].title}`;
+      dot.innerHTML = `<span>${i + 1}</span>` + (stars > 0 ? `<span class="dot-stars">${'★'.repeat(stars)}</span>` : '');
+      dot.addEventListener('click', () => {
+        SFX.click();
+        loadPhase(state.grade, i, false);
+      });
+      el.phaseDots.appendChild(dot);
+    }
+
+    el.xpVal.textContent = `${state.xp} XP`;
+
+    // Stage HUD badges
+    if (intuition) {
+      el.modeBadge.className = 'pill pill-mode-on';
+      el.modeBadge.textContent = '✨ Modo Intuição · Mira Ligada';
+    } else {
+      el.modeBadge.className = 'pill pill-mode-off';
+      el.modeBadge.textContent = '🎯 Modo 1 Tiro · Mira Desligada';
+    }
+
+    if (sc.ax) {
+      el.windBadge.style.display = 'inline-flex';
+      const dir = sc.ax > 0 ? '→ a favor' : '← contra';
+      el.windBadge.textContent = `💨 Vento ax = ${sc.ax > 0 ? '+' : ''}${sc.ax} m/s² (${dir})`;
+    } else {
+      el.windBadge.style.display = 'none';
+    }
+
+    if (sc.vTarget) {
+      el.boatBadge.style.display = 'inline-flex';
+      const dir = sc.vTarget > 0 ? '→ afastando' : '← aproximando';
+      el.boatBadge.textContent = `🚤 Barco v = ${sc.vTarget > 0 ? '+' : ''}${sc.vTarget} m/s (${dir})`;
+    } else {
+      el.boatBadge.style.display = 'none';
+    }
+
+    // Mission card
+    el.missionTag.textContent = `${meta.name} · Fase ${state.phaseIdx + 1} · ${phaseDef.concept}`;
+    el.variantBadge.textContent = `Cenário #${state.variantIdx + 1}`;
+    el.missionTitle.textContent = phaseDef.title;
+
+    let descHtml = phaseDef.desc;
+    if (sc.refShot) {
+      descHtml = `Referência a <strong>${sc.refShot.ang}°</strong>: com <strong>v₀ = ${sc.refShot.v0} m/s</strong>, o alcance é <strong>${fmtClean(sc.refShot.range)} m</strong>. O heliponto está <strong>${sc.refShot.mult}× mais longe (${fmtClean(sc.xTarget)} m)</strong>!`;
+    }
+    el.missionDesc.innerHTML = descHtml;
+
+    // Data chips
+    const chips = [];
+    if (sc.y0 > 0) chips.push(`<span class="data-chip">⛰️ h = ${sc.y0} m</span>`);
+    if (sc.yPad > 0) chips.push(`<span class="data-chip warn">🏔️ Platô = ${sc.yPad} m</span>`);
+    if (sc.y0 > 0 && sc.yPad > 0) chips.push(`<span class="data-chip warn">↕ Δh = ${sc.y0 - sc.yPad} m</span>`);
+    if (sc.vTarget) {
+      chips.push(`<span class="data-chip target">🚤 x₀ = ${sc.xTarget} m</span>`);
+      chips.push(`<span class="data-chip warn">v_barco = ${sc.vTarget > 0 ? '+' : ''}${sc.vTarget} m/s</span>`);
+    } else {
+      chips.push(`<span class="data-chip target">🎯 Alvo D = ${fmtClean(sc.xTarget)} m</span>`);
+    }
+    if (sc.wall) chips.push(`<span class="data-chip wall">🧱 Muralha: x=${sc.wall.x} m, H=${sc.wall.h} m</span>`);
+    if (sc.ax) chips.push(`<span class="data-chip warn">💨 ax = ${sc.ax > 0 ? '+' : ''}${sc.ax} m/s²</span>`);
+    el.dataChips.innerHTML = chips.join('');
+
+    // Sliders & controls
+    const isFlying = state.mode === 'flying';
+    el.v0Slider.value = state.v0;
+    el.v0Slider.disabled = isFlying;
+    el.v0Minus.disabled = isFlying;
+    el.v0Plus.disabled = isFlying;
+    el.v0Readout.textContent = `${state.v0} m/s`;
+
+    const locked = meta.angleLocked;
+    el.angSlider.value = state.angle;
+    el.angSlider.disabled = locked || isFlying;
+    el.angMinus.disabled = locked || isFlying;
+    el.angPlus.disabled = locked || isFlying;
+    el.anglePresets.style.display = locked ? 'none' : 'flex';
+
+    if (locked) {
+      el.angleReadout.textContent = '0° (Horizontal)';
+      el.angleReadout.className = 'control-val locked';
+    } else {
+      el.angleReadout.textContent = `${state.angle}°`;
+      el.angleReadout.className = 'control-val orange';
+    }
+
+    el.presetBtns.forEach(btn => {
+      btn.classList.toggle('active', Number(btn.dataset.ang) === state.angle);
+      btn.disabled = locked || isFlying;
+    });
+
+    // Vector preview
+    const trig = getTrig(state.angle);
+    const vx0 = state.v0 * trig.cos;
+    const vy0 = state.v0 * trig.sin;
+    el.vxPreview.textContent = `${fmt(vx0, 1)} m/s`;
+    el.vyPreview.textContent = `${fmt(vy0, 1)} m/s`;
+
+    if (state.mode === 'aim') {
+      el.telT.textContent = 't = 0,0 s';
+      el.telVx.textContent = `vx = ${fmt(vx0, 1)}`;
+      el.telVy.textContent = `vy = ${fmt(vy0, 1)}`;
+      el.launchBtn.disabled = false;
+      el.launchBtnText.textContent = 'LANÇAR CÁPSULA';
+    } else if (state.mode === 'flying') {
+      el.launchBtn.disabled = true;
+      el.launchBtnText.textContent = 'EM VOO...';
+    } else {
+      el.launchBtn.disabled = false;
+      el.launchBtnText.textContent = 'RELANÇAR AGORA';
+    }
+
+    // Helper boxes
+    updateHelperBoxes(phaseDef, trig);
+  }
+
+  function updateHelperBoxes(phaseDef, trig) {
+    if (state.grade === '9ano') {
+      el.formulaHelperBox.innerHTML = `
+        <strong>Fórmulas do 9º Ano (g = 10 m/s²):</strong>
+        <div class="formula-line">Tempo de queda: <strong>t = √(2 · Δh / g)</strong></div>
+        <div class="formula-line">Alcance horizontal: <strong>D = v₀ · t</strong> → <strong>v₀ = D / t</strong></div>
+        <div style="margin-top:4px;color:var(--text-muted)">Raízes clássicas: h=20m (2s) · h=45m (3s) · h=80m (4s)</div>
+      `;
+    } else {
+      el.formulaHelperBox.innerHTML = `
+        <strong>Fórmulas (g = 10 m/s²) · ${trig.label}</strong>
+        <div class="formula-line"><span class="tok-b">vx = v₀·cos θ</span> &nbsp;|&nbsp; <span class="tok-o">vy₀ = v₀·sen θ</span></div>
+        <div class="formula-line">Plano: <strong>t = 2·vy₀/g</strong> &nbsp;|&nbsp; <strong>A = v₀²·sen(2θ)/g</strong> &nbsp;|&nbsp; <strong>H = vy₀²/(2g)</strong></div>
+        <div class="formula-line">Geral: <strong>x(t) = vx·t + ½ax·t²</strong> &nbsp;|&nbsp; <strong>y(t) = y₀ + vy₀·t − 5t²</strong></div>
+        <div class="trig-grid">
+          <div class="trig-cell"><strong>30°</strong>s 0,50<br>c 0,87</div>
+          <div class="trig-cell"><strong>37°</strong>s 0,60<br>c 0,80</div>
+          <div class="trig-cell"><strong>45°</strong>s 0,71<br>c 0,71</div>
+          <div class="trig-cell"><strong>53°</strong>s 0,80<br>c 0,60</div>
+          <div class="trig-cell"><strong>60°</strong>s 0,87<br>c 0,50</div>
+        </div>
+      `;
+    }
+    el.hintHelperBox.innerHTML = `<strong>💡 Dica da Missão:</strong> ${phaseDef.hint}`;
+  }
+
+  /* =========================================================
+     8. LAUNCH, PARTICLES & 3-STEP COLORED NOTEBOOK REPORT
+     ========================================================= */
+  function launchCapsule() {
+    if (state.mode === 'flying') return;
+    const sc = getCurrentScenario();
+    SFX.launch();
+
+    state.attempts++;
+    state.sim = simulateShot(state.v0, state.angle, sc);
+    state.simT = 0;
+    state.mode = 'flying';
+    state.particles = [];
+    state.confetti = [];
+    el.notebookCard.classList.remove('visible', 'miss');
+
+    // Expand worldBounds slightly if player shot way farther/higher than solution
+    const baseB = computeWorldBounds(sc);
+    state.worldBounds = {
+      xMin: baseB.xMin,
+      xMax: Math.max(baseB.xMax, Math.min(state.sim.hitInfo.xEnd + 18, baseB.xMax * 1.45)),
+      yMin: baseB.yMin,
+      yMax: Math.max(baseB.yMax, Math.min(state.sim.hitInfo.hMax + 12, baseB.yMax * 1.45))
+    };
+
+    syncUI();
+  }
+
+  function finishFlight() {
+    state.mode = 'result';
+    const sc = getCurrentScenario();
+    const sim = state.sim;
+    const info = sim.hitInfo;
+    const isHit = sim.outcome === 'hit';
+
+    // Save ghost trail in case student adjusts same scenario
+    state.lastGhostPoints = sim.points.slice();
+
+    if (isHit) {
+      const bullseye = Math.abs(info.dx) <= 1.0;
+      SFX.hit(bullseye);
+      spawnConfetti(info.xEnd, info.yEnd);
+      spawnBurst(info.xEnd, info.yEnd, '#10b981', 26);
+
+      // Stars & XP calculation
+      const stars = state.attempts === 1 ? 3 : (state.attempts === 2 ? 2 : 1);
+      const prevStars = state.progress[state.grade][state.phaseIdx];
+      if (stars > prevStars) {
+        state.progress[state.grade][state.phaseIdx] = stars;
+      }
+      const gained = (stars === 3 ? 100 : stars === 2 ? 75 : 50) + (bullseye ? 25 : 0);
+      if (prevStars === 0) {
+        state.xp += gained;
+      } else {
+        state.xp += 25; // replay bonus
+      }
+      el.xpBadge.classList.add('pop');
+      setTimeout(() => el.xpBadge.classList.remove('pop'), 300);
+
+      renderNotebook(true, stars, bullseye);
+    } else {
+      const isWater = sim.outcome === 'water_miss';
+      SFX.miss(isWater ? 'water' : 'rock');
+      spawnBurst(info.xEnd, info.yEnd, isWater ? '#38bdf8' : '#94a3b8', 28);
+      renderNotebook(false, 0, false);
+    }
+
+    syncUI();
+  }
+
+  function renderNotebook(isHit, stars, bullseye) {
+    const phaseDef = getCurrentPhaseDef();
+    const sc = getCurrentScenario();
+    const sim = state.sim;
+    const info = sim.hitInfo;
+    const solTrig = getTrig(sc.solAng);
+    const solVx = sc.solV0 * solTrig.cos;
+    const solVy0 = sc.solV0 * solTrig.sin;
+    const solSim = simulateShot(sc.solV0, sc.solAng, sc);
+
+    el.notebookCard.classList.add('visible');
+    el.notebookCard.classList.toggle('miss', !isHit);
+
+    if (isHit) {
+      el.nbStatus.className = 'nb-status hit';
+      el.nbStatus.textContent = bullseye ? '🎯 NA MOSCA! RESGATE PERFEITO!' : '✅ RESGATE CONCLUÍDO!';
+      el.nbStars.textContent = '★'.repeat(stars) + '☆'.repeat(3 - stars);
+    } else {
+      el.nbStatus.className = 'nb-status miss';
+      el.nbStatus.textContent = '🔍 RAIO-X DO DISPARO (QUASE LÁ!)';
+      el.nbStars.textContent = '';
+    }
+
+    // PASSO 1: O que aconteceu no seu disparo
+    let diag = '';
+    if (sim.outcome === 'hit') {
+      diag = `Pouso seguro no heliponto a apenas <span class="tok-g">${fmt(Math.abs(info.dx), 1)} m</span> do centro!`;
+    } else if (sim.outcome === 'wall_hit') {
+      diag = `A cápsula <strong>colidiu com a muralha</strong> (x = ${sc.wall.x} m) a <span class="tok-o">${fmt(info.wallHeightAtHit, 1)} m</span> de altura — faltaram <strong>${fmt(sc.wall.h - info.wallHeightAtHit, 1)} m</strong> para passar por cima dos ${sc.wall.h} m!`;
+    } else if (sim.outcome === 'mesa_side') {
+      diag = `A cápsula bateu na <strong>lateral do platô</strong> a <span class="tok-o">${fmt(info.yEnd, 1)} m</span> (precisava superar ${sc.yPad} m de altura ao chegar lá).`;
+    } else if (sim.outcome === 'mesa_miss') {
+      const side = info.dx < 0 ? 'antes' : 'além';
+      diag = `Pousou no platô, mas <strong>${fmt(Math.abs(info.dx), 1)} m ${side}</strong> do heliponto.`;
+    } else {
+      const side = info.dx < 0 ? 'curto (antes do alvo)' : 'longo (passou do alvo)';
+      const alvoTxt = sc.vTarget ? `o barco estava em ${fmt(info.xTargetEnd, 1)} m` : `o alvo estava em ${fmtClean(sc.xTarget)} m`;
+      diag = `Caiu na água <strong>${fmt(Math.abs(info.dx), 1)} m ${side}</strong> (${alvoTxt}).`;
+    }
+
+    el.nbStep1.innerHTML = `
+      ${diag}
+      <div class="formula-line">
+        Seu tiro: <span class="tok-b">x = ${fmt(info.xEnd, 1)} m</span> ·
+        <span class="tok-o">H_máx = ${fmt(info.hMax, 1)} m</span> ·
+        <strong>t_voo = ${fmt(info.tEnd, 2)} s</strong>
+      </div>
+    `;
+
+    // PASSO 2: Fórmula + Substituição Colorida
+    let step2Html = '';
+    if (state.grade === '9ano') {
+      const dh = (sc.y0 || 0) - (sc.yPad || 0);
+      const tEx = Math.sqrt((2 * dh) / G);
+      step2Html = `
+        <div class="formula-line">1) Queda vertical: <span class="tok-o">t = √(2·Δh / g)</span> = √(2·${dh} / 10) = <span class="tok-o">${fmtClean(tEx)} s</span></div>
+        <div class="formula-line">2) Alcance horizontal: <span class="tok-b">v₀ = D / t</span> = ${fmtClean(sc.xTarget)} / ${fmtClean(tEx)} = <span class="tok-g">${sc.solV0} m/s</span></div>
+      `;
+    } else if (sc.refShot) {
+      const fatorV = Math.sqrt(sc.refShot.mult);
+      step2Html = `
+        <div class="formula-line">Proporcionalidade: <strong>A ∝ v₀²</strong> → Fator de distância = <span class="tok-g">${sc.refShot.mult}×</span></div>
+        <div class="formula-line">Fator na velocidade: <strong>√${sc.refShot.mult} = ${fmtClean(fatorV)}×</strong> → v₀ = ${sc.refShot.v0} × ${fmtClean(fatorV)} = <span class="tok-g">${sc.solV0} m/s</span> (a ${sc.solAng}°)</div>
+      `;
+    } else if (sc.vTarget) {
+      const tEx = solSim.hitInfo.tEnd;
+      const xMeet = sc.xTarget + sc.vTarget * tEx;
+      step2Html = `
+        <div class="formula-line">Com ${sc.solV0} m/s e ${sc.solAng}°: <span class="tok-b">vx = ${fmtClean(solVx)} m/s</span> · <span class="tok-o">vy₀ = ${fmtClean(solVy0)} m/s</span> → <strong>t = ${fmtClean(tEx)} s</strong></div>
+        <div class="formula-line">Barco: x(${fmtClean(tEx)}) = ${sc.xTarget} + (${sc.vTarget})·${fmtClean(tEx)} = <span class="tok-g">${fmtClean(xMeet)} m</span> = <span class="tok-b">${fmtClean(solVx)}·${fmtClean(tEx)}</span></div>
+      `;
+    } else if (sc.ax) {
+      const tEx = solSim.hitInfo.tEnd;
+      const windShift = 0.5 * sc.ax * tEx * tEx;
+      step2Html = `
+        <div class="formula-line">Eixo Y define tempo: <span class="tok-o">vy₀ = ${fmtClean(solVy0)} m/s</span> → <strong>t_voo = ${fmtClean(tEx)} s</strong></div>
+        <div class="formula-line">Eixo X com vento: <span class="tok-b">x = ${fmtClean(solVx)}·${fmtClean(tEx)}</span> + ½·(${sc.ax})·${fmtClean(tEx)}² = ${fmtClean(solVx * tEx)} ${windShift >= 0 ? '+' : '−'} ${fmtClean(Math.abs(windShift))} = <span class="tok-g">${fmtClean(sc.xTarget)} m</span></div>
+      `;
+    } else if (sc.y0 > 0) {
+      const tEx = solSim.hitInfo.tEnd;
+      step2Html = `
+        <div class="formula-line"><span class="tok-o">y(t) = ${sc.y0} + ${fmtClean(solVy0)}·t − 5t² = 0</span> → <strong>t = ${fmtClean(tEx)} s</strong></div>
+        <div class="formula-line"><span class="tok-b">D = vx · t</span> = ${fmtClean(solVx)} × ${fmtClean(tEx)} = <span class="tok-g">${fmtClean(sc.xTarget)} m</span></div>
+      `;
+    } else if (sc.yPad > 0) {
+      const tEx = solSim.hitInfo.tEnd;
+      step2Html = `
+        <div class="formula-line"><span class="tok-b">vx = ${fmtClean(solVx)} m/s</span> → t = ${fmtClean(sc.xTarget)} / ${fmtClean(solVx)} = <strong>${fmtClean(tEx)} s</strong></div>
+        <div class="formula-line"><span class="tok-o">y(${fmtClean(tEx)}) = ${fmtClean(solVy0)}·${fmtClean(tEx)} − 5·(${fmtClean(tEx)})² = ${sc.yPad} m</span> (altura exata do platô!)</div>
+      `;
+    } else if (sc.solAng === 45) {
+      step2Html = `
+        <div class="formula-line">Em θ = 45°: <strong>A = v₀² / g</strong> → v₀² = 10 × ${fmtClean(sc.xTarget)} = ${fmtClean(10 * sc.xTarget)}</div>
+        <div class="formula-line">Logo: <span class="tok-g">v₀ = √${fmtClean(10 * sc.xTarget)} = ${sc.solV0} m/s</span> (<span class="tok-b">vx</span> = <span class="tok-o">vy₀</span> = ${fmt(solVx, 1)} m/s)</div>
+      `;
+    } else {
+      const tEx = (2 * solVy0) / G;
+      const hEx = (solVy0 * solVy0) / (2 * G);
+      step2Html = `
+        <div class="formula-line"><span class="tok-b">vx = ${sc.solV0}·cos ${sc.solAng}° = ${fmt(solVx, 1)}</span> &nbsp;|&nbsp; <span class="tok-o">vy₀ = ${sc.solV0}·sen ${sc.solAng}° = ${fmt(solVy0, 1)}</span></div>
+        <div class="formula-line">t = 2·vy₀/10 = <strong>${fmt(tEx, 1)} s</strong> · <span class="tok-o">H_máx = ${fmt(hEx, 1)} m</span> · <span class="tok-g">A = ${fmt(solVx * tEx, 1)} m</span></div>
+      `;
+    }
+    el.nbStep2.innerHTML = step2Html;
+
+    // PASSO 3: Resposta Exata + Dica de Ouro
+    const solTxt = state.grade === '9ano'
+      ? `v₀ = ${sc.solV0} m/s (θ = 0°)`
+      : `v₀ = ${sc.solV0} m/s e θ = ${sc.solAng}°`;
+    el.nbStep3.innerHTML = `
+      <div><strong>Configuração exata:</strong> <span class="tok-g">${solTxt}</span></div>
+      <div style="margin-top:4px;color:var(--text-muted)">💡 <em>${phaseDef.goldTip}</em></div>
+    `;
+
+    // Action Buttons
+    el.nbActions.innerHTML = '';
+    if (isHit) {
+      const isLast = state.phaseIdx === 5;
+      const nextBtn = document.createElement('button');
+      nextBtn.className = 'btn-primary';
+      nextBtn.textContent = isLast ? '🏆 VER CONQUISTA FINAL' : 'PRÓXIMA FASE →';
+      nextBtn.addEventListener('click', () => {
+        SFX.click();
+        if (isLast) openVictoryModal();
+        else loadPhase(state.grade, state.phaseIdx + 1, false);
+      });
+      el.nbActions.appendChild(nextBtn);
+
+      const altBtn = document.createElement('button');
+      altBtn.className = 'btn-secondary';
+      altBtn.textContent = '🔄 Novo Cenário';
+      altBtn.addEventListener('click', () => {
+        SFX.click();
+        loadPhase(state.grade, state.phaseIdx, true);
+      });
+      el.nbActions.appendChild(altBtn);
+    } else {
+      const freshBtn = document.createElement('button');
+      freshBtn.className = 'btn-primary btn-blue';
+      freshBtn.textContent = '🔄 TENTAR NOVO CENÁRIO';
+      freshBtn.addEventListener('click', () => {
+        SFX.click();
+        loadPhase(state.grade, state.phaseIdx, true);
+      });
+      el.nbActions.appendChild(freshBtn);
+
+      const retryBtn = document.createElement('button');
+      retryBtn.className = 'btn-secondary';
+      retryBtn.textContent = 'Ajustar Este Mesmo';
+      retryBtn.addEventListener('click', () => {
+        SFX.click();
+        state.mode = 'aim';
+        state.sim = null;
+        state.simT = 0;
+        el.notebookCard.classList.remove('visible', 'miss');
+        syncUI();
+      });
+      el.nbActions.appendChild(retryBtn);
+    }
+
+    // Smoothly scroll notebook into view on smaller viewports
+    if (window.innerWidth <= 980) {
+      el.notebookCard.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
+  }
+
+  function openVictoryModal() {
+    SFX.fanfare();
+    const meta = GRADE_META[state.grade];
+    const totalStars = state.progress[state.grade].reduce((a, b) => a + b, 0);
+
+    el.victoryTitle.textContent = `Trilha ${meta.name} Dominada!`;
+    el.victorySub.textContent = 'Todas as 6 operações de resgate balístico concluídas com rigor físico.';
+    el.vStarsEarned.textContent = `${totalStars} / 18 ★`;
+    el.vTotalXp.textContent = `${state.xp} XP`;
+
+    el.vConceptsList.innerHTML = meta.concepts.map(c => `<li>${c}</li>`).join('');
+    el.victoryButtons.innerHTML = '';
+
+    const primary = document.createElement('button');
+    primary.className = 'btn-primary';
+    primary.textContent = meta.nextLabel;
+    primary.addEventListener('click', () => {
+      SFX.click();
+      el.victoryModal.classList.remove('open');
+      if (meta.nextGrade) {
+        loadPhase(meta.nextGrade, 0, false);
+      } else {
+        loadPhase('enem', Math.floor(Math.random() * 6), true);
+      }
+    });
+    el.victoryButtons.appendChild(primary);
+
+    const closeBtn = document.createElement('button');
+    closeBtn.className = 'btn-secondary';
+    closeBtn.textContent = 'Continuar Aqui';
+    closeBtn.addEventListener('click', () => {
+      SFX.click();
+      el.victoryModal.classList.remove('open');
+    });
+    el.victoryButtons.appendChild(closeBtn);
+
+    el.victoryModal.classList.add('open');
+  }
+
+  /* =========================================================
+     9. PARTICLES & CONFETTI
+     ========================================================= */
+  function spawnBurst(wx, wy, color, count) {
+    for (let i = 0; i < count; i++) {
+      const ang = Math.random() * Math.PI * 1.15 - 0.08;
+      const spd = 4 + Math.random() * 14;
+      state.particles.push({
+        x: wx,
+        y: wy,
+        vx: Math.cos(ang) * spd * (Math.random() < 0.5 ? 1 : -1) * 0.7,
+        vy: Math.sin(ang) * spd,
+        r: 2.5 + Math.random() * 4,
+        color,
+        life: 0.7 + Math.random() * 0.6,
+        maxLife: 1.3
+      });
+    }
+  }
+
+  function spawnConfetti(wx, wy) {
+    const colors = ['#10b981', '#2563eb', '#f59e0b', '#f97316', '#ec4899', '#8b5cf6'];
+    for (let i = 0; i < 60; i++) {
+      const ang = Math.PI * 0.15 + Math.random() * Math.PI * 0.7;
+      const spd = 8 + Math.random() * 18;
+      state.confetti.push({
+        x: wx + (Math.random() - 0.5) * 3,
+        y: wy + 1,
+        vx: Math.cos(ang) * spd * (Math.random() < 0.5 ? 1 : -1) * 0.85,
+        vy: Math.sin(ang) * spd,
+        w: 5 + Math.random() * 5,
+        h: 3 + Math.random() * 3,
+        rot: Math.random() * Math.PI * 2,
+        vrot: (Math.random() - 0.5) * 10,
+        color: colors[i % colors.length],
+        life: 1.8 + Math.random() * 1.1
+      });
+    }
+  }
+
+  function updateParticles(dt) {
+    for (let i = state.particles.length - 1; i >= 0; i--) {
+      const p = state.particles[i];
+      p.x += p.vx * dt;
+      p.y += p.vy * dt;
+      p.vy -= 18 * dt;
+      p.life -= dt;
+      if (p.life <= 0) state.particles.splice(i, 1);
+    }
+    for (let i = state.confetti.length - 1; i >= 0; i--) {
+      const c = state.confetti[i];
+      c.x += c.vx * dt;
+      c.y += c.vy * dt;
+      c.vy -= 14 * dt;
+      c.vx *= 0.99;
+      c.rot += c.vrot * dt;
+      c.life -= dt;
+      if (c.life <= 0) state.confetti.splice(i, 1);
+    }
+  }
+
+  /* =========================================================
+     10. CANVAS RENDERING (60 FPS, ISOTROPIC 1:1 METER SCALE)
+     ========================================================= */
+  let canvasW = 800, canvasH = 440;
+  let vyW = 600, vyH = 82;
+
+  function resizeCanvases() {
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const rect = el.canvasWrap.getBoundingClientRect();
+    canvasW = Math.max(300, Math.floor(rect.width));
+    canvasH = Math.max(280, Math.floor(rect.height));
+    el.canvas.width = Math.floor(canvasW * dpr);
+    el.canvas.height = Math.floor(canvasH * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+    if (el.vyPanel.classList.contains('visible')) {
+      const vRect = el.vyCanvas.getBoundingClientRect();
+      vyW = Math.max(240, Math.floor(vRect.width));
+      vyH = 82;
+      el.vyCanvas.width = Math.floor(vyW * dpr);
+      el.vyCanvas.height = Math.floor(vyH * dpr);
+      vyCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+  }
+
+  function makeProjection() {
+    const b = state.worldBounds;
+    const padL = 24, padR = 24, padT = 22, padB = 18;
+    const availW = canvasW - padL - padR;
+    const availH = canvasH - padT - padB;
+    const spanX = b.xMax - b.xMin;
+    const spanY = b.yMax - b.yMin;
+    // Strict 1:1 isotropic scale so 45° looks truly 45°!
+    const scale = Math.min(availW / spanX, availH / spanY);
+    const usedW = spanX * scale;
+    const offsetX = padL + (availW - usedW) * 0.5;
+    const baseSeaY = canvasH - padB + b.yMin * scale; // screen Y for world y = 0
+
+    return {
+      scale,
+      toX: (wx) => offsetX + (wx - b.xMin) * scale,
+      toY: (wy) => baseSeaY - wy * scale
+    };
+  }
+
+  function drawArrow(c, x1, y1, x2, y2, color, width, label, labelOffset) {
+    const dx = x2 - x1;
+    const dy = y2 - y1;
+    const len = Math.hypot(dx, dy);
+    if (len < 3) return;
+    const ang = Math.atan2(dy, dx);
+    const head = Math.min(10, Math.max(6, len * 0.28));
+
+    c.save();
+    c.strokeStyle = color;
+    c.fillStyle = color;
+    c.lineWidth = width;
+    c.lineCap = 'round';
+    c.beginPath();
+    c.moveTo(x1, y1);
+    c.lineTo(x2, y2);
+    c.stroke();
+
+    c.beginPath();
+    c.moveTo(x2, y2);
+    c.lineTo(x2 - head * Math.cos(ang - 0.48), y2 - head * Math.sin(ang - 0.48));
+    c.lineTo(x2 - head * Math.cos(ang + 0.48), y2 - head * Math.sin(ang + 0.48));
+    c.closePath();
+    c.fill();
+
+    if (label) {
+      c.font = '800 11px ui-monospace, Menlo, monospace';
+      const lx = x2 + (labelOffset ? labelOffset.x : 6);
+      const ly = y2 + (labelOffset ? labelOffset.y : -4);
+      const tw = c.measureText(label).width;
+      c.fillStyle = 'rgba(255,255,255,0.9)';
+      roundRect(c, lx - 4, ly - 10, tw + 8, 15, 5);
+      c.fill();
+      c.fillStyle = color;
+      c.fillText(label, lx, ly + 1);
+    }
+    c.restore();
+  }
+
+  function roundRect(c, x, y, w, h, r) {
+    c.beginPath();
+    c.moveTo(x + r, y);
+    c.arcTo(x + w, y, x + w, y + h, r);
+    c.arcTo(x + w, y + h, x, y + h, r);
+    c.arcTo(x, y + h, x, y, r);
+    c.arcTo(x, y, x + w, y, r);
+    c.closePath();
+  }
+
+  function drawDimensionLine(c, x1, y1, x2, y2, text, color = '#1e293b') {
+    c.save();
+    c.strokeStyle = color;
+    c.fillStyle = color;
+    c.lineWidth = 1.5;
+    c.setLineDash([4, 3]);
+    c.beginPath();
+    c.moveTo(x1, y1);
+    c.lineTo(x2, y2);
+    c.stroke();
+    c.setLineDash([]);
+
+    // End ticks
+    const ang = Math.atan2(y2 - y1, x2 - x1);
+    const perpX = -Math.sin(ang) * 5;
+    const perpY = Math.cos(ang) * 5;
+    c.beginPath();
+    c.moveTo(x1 - perpX, y1 - perpY); c.lineTo(x1 + perpX, y1 + perpY);
+    c.moveTo(x2 - perpX, y2 - perpY); c.lineTo(x2 + perpX, y2 + perpY);
+    c.stroke();
+
+    // Label pill
+    const mx = (x1 + x2) / 2;
+    const my = (y1 + y2) / 2;
+    c.font = '800 11px ui-monospace, Menlo, monospace';
+    const tw = c.measureText(text).width;
+    c.fillStyle = 'rgba(255,255,255,0.94)';
+    c.strokeStyle = '#cbd5e1';
+    c.lineWidth = 1.2;
+    roundRect(c, mx - tw / 2 - 6, my - 9, tw + 12, 18, 6);
+    c.fill();
+    c.stroke();
+    c.fillStyle = color;
+    c.textAlign = 'center';
+    c.textBaseline = 'middle';
+    c.fillText(text, mx, my + 0.5);
+    c.restore();
+  }
+
+  function drawScene() {
+    const sc = getCurrentScenario();
+    const p = makeProjection();
+    const tClock = state.animClock;
+    const seaY = p.toY(0);
+
+    // 1. Daylight sky gradient
+    const sky = ctx.createLinearGradient(0, 0, 0, seaY);
+    sky.addColorStop(0, '#bae6fd');
+    sky.addColorStop(0.55, '#e0f2fe');
+    sky.addColorStop(1, '#f8fcff');
+    ctx.fillStyle = sky;
+    ctx.fillRect(0, 0, canvasW, canvasH);
+
+    // Sun glow
+    const sunX = canvasW - 72;
+    const sunY = 54;
+    const sunGrad = ctx.createRadialGradient(sunX, sunY, 8, sunX, sunY, 56);
+    sunGrad.addColorStop(0, 'rgba(254, 240, 138, 0.95)');
+    sunGrad.addColorStop(0.45, 'rgba(253, 224, 71, 0.45)');
+    sunGrad.addColorStop(1, 'rgba(253, 224, 71, 0)');
+    ctx.fillStyle = sunGrad;
+    ctx.beginPath();
+    ctx.arc(sunX, sunY, 56, 0, Math.PI * 2);
+    ctx.fill();
+
+    // Soft drifting clouds
+    ctx.fillStyle = 'rgba(255,255,255,0.84)';
+    const cloudOffset = (tClock * 9) % (canvasW + 240);
+    [
+      { x: 90, y: 58, s: 1.0 },
+      { x: 340, y: 42, s: 0.8 },
+      { x: 590, y: 72, s: 1.1 }
+    ].forEach(cl => {
+      const cx = ((cl.x + cloudOffset) % (canvasW + 200)) - 100;
+      ctx.beginPath();
+      ctx.arc(cx, cl.y, 18 * cl.s, 0, Math.PI * 2);
+      ctx.arc(cx + 18 * cl.s, cl.y - 6 * cl.s, 22 * cl.s, 0, Math.PI * 2);
+      ctx.arc(cx + 40 * cl.s, cl.y, 17 * cl.s, 0, Math.PI * 2);
+      ctx.fill();
+    });
+
+    // Distant pastel canyon/mountains
+    ctx.fillStyle = '#cfe4f7';
+    ctx.beginPath();
+    ctx.moveTo(0, seaY);
+    ctx.lineTo(canvasW * 0.14, seaY - 70);
+    ctx.lineTo(canvasW * 0.28, seaY - 35);
+    ctx.lineTo(canvasW * 0.46, seaY - 92);
+    ctx.lineTo(canvasW * 0.65, seaY - 40);
+    ctx.lineTo(canvasW * 0.82, seaY - 76);
+    ctx.lineTo(canvasW, seaY - 28);
+    ctx.lineTo(canvasW, seaY);
+    ctx.closePath();
+    ctx.fill();
+
+    // Subtle metric grid every 10 m or 20 m
+    const gridStep = (state.worldBounds.xMax > 110) ? 20 : 10;
+    ctx.save();
+    ctx.strokeStyle = 'rgba(37, 99, 235, 0.08)';
+    ctx.lineWidth = 1;
+    for (let gx = 0; gx <= state.worldBounds.xMax; gx += gridStep) {
+      const sx = p.toX(gx);
+      ctx.beginPath(); ctx.moveTo(sx, 0); ctx.lineTo(sx, seaY); ctx.stroke();
+    }
+    for (let gy = gridStep; gy <= state.worldBounds.yMax; gy += gridStep) {
+      const sy = p.toY(gy);
+      ctx.beginPath(); ctx.moveTo(0, sy); ctx.lineTo(canvasW, sy); ctx.stroke();
+    }
+    ctx.restore();
+
+    // Wind streaks if ax !== 0
+    if (sc.ax) {
+      ctx.save();
+      ctx.strokeStyle = 'rgba(14, 116, 144, 0.32)';
+      ctx.lineWidth = 2;
+      ctx.lineCap = 'round';
+      const dir = sc.ax > 0 ? 1 : -1;
+      for (let i = 0; i < 9; i++) {
+        const wy = 40 + (i * 38) % Math.max(120, seaY - 60);
+        const speed = 75 + (i % 3) * 28;
+        let wx = ((i * 130 + tClock * speed * dir) % (canvasW + 120) + (canvasW + 120)) % (canvasW + 120) - 60;
+        ctx.beginPath();
+        ctx.moveTo(wx, wy);
+        ctx.lineTo(wx + 32 * dir, wy);
+        ctx.stroke();
+      }
+      ctx.restore();
+    }
+
+    // 2. Ocean water with animated wave highlights
+    const waterGrad = ctx.createLinearGradient(0, seaY, 0, canvasH);
+    waterGrad.addColorStop(0, '#0ea5e9');
+    waterGrad.addColorStop(0.5, '#0284c7');
+    waterGrad.addColorStop(1, '#0369a1');
+    ctx.fillStyle = waterGrad;
+    ctx.fillRect(0, seaY, canvasW, canvasH - seaY);
+
+    // Animated wave crest line
+    ctx.save();
+    ctx.strokeStyle = 'rgba(255,255,255,0.48)';
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    for (let sx = 0; sx <= canvasW; sx += 14) {
+      const wy = seaY + Math.sin(sx * 0.04 + tClock * 3.2) * 2.2 + 2;
+      if (sx === 0) ctx.moveTo(sx, wy);
+      else ctx.lineTo(sx, wy);
+    }
+    ctx.stroke();
+    ctx.restore();
+
+    // 3. Left Cliff / Launch Platform
+    const launchX = p.toX(0);
+    const launchY = p.toY(sc.y0 || 0);
+    const cliffRight = launchX + 12;
+    ctx.save();
+    // Cliff body
+    ctx.fillStyle = '#8b6f56';
+    ctx.beginPath();
+    ctx.moveTo(0, launchY + 4);
+    ctx.lineTo(cliffRight, launchY + 4);
+    ctx.lineTo(cliffRight + 10, seaY + 18);
+    ctx.lineTo(0, seaY + 18);
+    ctx.closePath();
+    ctx.fill();
+
+    // Rocky highlight facet
+    ctx.fillStyle = '#a38569';
+    ctx.beginPath();
+    ctx.moveTo(0, launchY + 4);
+    ctx.lineTo(cliffRight - 4, launchY + 4);
+    ctx.lineTo(cliffRight - 14, seaY + 18);
+    ctx.lineTo(0, seaY + 18);
+    ctx.closePath();
+    ctx.fill();
+
+    // Grass / concrete launch pad top
+    ctx.fillStyle = '#22c55e';
+    roundRect(ctx, 0, launchY - 2, cliffRight + 2, 9, 4);
+    ctx.fill();
+    ctx.fillStyle = '#475569';
+    roundRect(ctx, launchX - 18, launchY - 5, 30, 8, 3);
+    ctx.fill();
+    ctx.restore();
+
+    // Cliff height dimension arrow if y0 > 0
+    if (sc.y0 > 0) {
+      drawDimensionLine(ctx, cliffRight + 20, launchY, cliffRight + 20, seaY, `h = ${sc.y0} m`, '#475569');
+    }
+
+    // 4. Elevated Plateau / Mesa if yPad > 0
+    if (sc.yPad > 0) {
+      const mLeft = p.toX(sc.xTarget - PAD_HALF_W - 2.2);
+      const mRight = p.toX(sc.xTarget + PAD_HALF_W + 6.0);
+      const mTop = p.toY(sc.yPad);
+      ctx.save();
+      ctx.fillStyle = '#7c634d';
+      ctx.beginPath();
+      ctx.moveTo(mLeft, mTop + 4);
+      ctx.lineTo(mRight, mTop + 4);
+      ctx.lineTo(mRight + 12, seaY + 18);
+      ctx.lineTo(mLeft - 8, seaY + 18);
+      ctx.closePath();
+      ctx.fill();
+      ctx.fillStyle = '#22c55e';
+      roundRect(ctx, mLeft - 2, mTop - 2, (mRight - mLeft) + 4, 8, 4);
+      ctx.fill();
+      ctx.restore();
+      drawDimensionLine(ctx, mRight + 16, mTop, mRight + 16, seaY, `${sc.yPad} m`, '#92400e');
+    }
+
+    // 5. Stone Obstacle Wall (with crisp brick texture & height arrow)
+    if (sc.wall) {
+      const wxL = p.toX(sc.wall.x - WALL_HALF_W);
+      const wxR = p.toX(sc.wall.x + WALL_HALF_W);
+      const wyTop = p.toY(sc.wall.h);
+      const ww = Math.max(12, wxR - wxL);
+      const wh = seaY - wyTop;
+
+      ctx.save();
+      // Wall shadow
+      ctx.fillStyle = 'rgba(15, 23, 42, 0.16)';
+      roundRect(ctx, wxL + 4, wyTop + 3, ww, wh, 4);
+      ctx.fill();
+
+      // Main stone column
+      const stoneGrad = ctx.createLinearGradient(wxL, wyTop, wxL + ww, wyTop);
+      stoneGrad.addColorStop(0, '#64748b');
+      stoneGrad.addColorStop(0.5, '#94a3b8');
+      stoneGrad.addColorStop(1, '#475569');
+      ctx.fillStyle = stoneGrad;
+      roundRect(ctx, wxL, wyTop, ww, wh + 4, 4);
+      ctx.fill();
+
+      // Brick courses
+      ctx.strokeStyle = 'rgba(30, 41, 59, 0.35)';
+      ctx.lineWidth = 1;
+      for (let by = wyTop + 10; by < seaY; by += 11) {
+        ctx.beginPath();
+        ctx.moveTo(wxL + 1, by);
+        ctx.lineTo(wxL + ww - 1, by);
+        ctx.stroke();
+      }
+
+      // Mossy cap
+      ctx.fillStyle = '#16a34a';
+      roundRect(ctx, wxL - 1, wyTop - 2, ww + 2, 6, 3);
+      ctx.fill();
+      ctx.restore();
+
+      // Wall height dimension arrow
+      drawDimensionLine(ctx, wxL - 14, wyTop, wxL - 14, seaY, `${sc.wall.h} m`, '#334155');
+      // Wall distance label at base
+      ctx.save();
+      ctx.font = '800 10px ui-monospace, Menlo, monospace';
+      ctx.fillStyle = '#ffffff';
+      ctx.textAlign = 'center';
+      ctx.fillText(`x=${sc.wall.x}m`, (wxL + wxR) / 2, seaY + 13);
+      ctx.restore();
+    }
+
+    // 6. Glowing Emerald Helipad Target (or Moving Rescue Boat!)
+    const curT = state.mode === 'flying' ? state.simT : (state.mode === 'result' && state.sim ? state.sim.hitInfo.tEnd : 0);
+    const curTargetX = sc.xTarget + (sc.vTarget || 0) * curT;
+    const padCenterX = p.toX(curTargetX);
+    const padY = p.toY(sc.yPad || 0);
+    const padHalfPx = Math.max(18, PAD_HALF_W * p.scale);
+
+    // Distance dimension line along sea floor
+    if (sc.vTarget) {
+      const startBoatX = p.toX(sc.xTarget);
+      drawDimensionLine(ctx, launchX, seaY + 22, startBoatX, seaY + 22, `x₀ = ${sc.xTarget} m`, '#065f46');
+    } else {
+      drawDimensionLine(ctx, launchX, seaY + 22, p.toX(sc.xTarget), seaY + 22, `D = ${fmtClean(sc.xTarget)} m`, '#065f46');
+    }
+
+    // Pulsing emerald halo
+    const pulse = 0.5 + 0.5 * Math.sin(tClock * 4.2);
+    ctx.save();
+    ctx.strokeStyle = `rgba(16, 185, 129, ${0.25 + 0.45 * pulse})`;
+    ctx.lineWidth = 3;
+    ctx.beginPath();
+    ctx.ellipse(padCenterX, padY, padHalfPx + 5 + pulse * 6, 7 + pulse * 2.5, 0, 0, Math.PI * 2);
+    ctx.stroke();
+
+    if (sc.vTarget) {
+      // Sleek rescue boat hull
+      ctx.fillStyle = '#1e293b';
+      ctx.beginPath();
+      ctx.moveTo(padCenterX - padHalfPx - 6, padY);
+      ctx.lineTo(padCenterX + padHalfPx + 8, padY);
+      ctx.lineTo(padCenterX + padHalfPx + 2, padY + 11);
+      ctx.lineTo(padCenterX - padHalfPx - 2, padY + 11);
+      ctx.closePath();
+      ctx.fill();
+
+      // Boat direction velocity arrow
+      const bDir = sc.vTarget > 0 ? 1 : -1;
+      drawArrow(ctx, padCenterX, padY - 22, padCenterX + bDir * 36, padY - 22, '#7c3aed', 2.4, `v=${sc.vTarget > 0 ? '+' : ''}${sc.vTarget}`, { x: bDir > 0 ? 4 : -44, y: -6 });
+    }
+
+    // Helipad deck
+    ctx.fillStyle = '#059669';
+    roundRect(ctx, padCenterX - padHalfPx, padY - 5, padHalfPx * 2, 9, 4);
+    ctx.fill();
+    ctx.fillStyle = '#34d399';
+    roundRect(ctx, padCenterX - padHalfPx + 3, padY - 4, padHalfPx * 2 - 6, 4, 2);
+    ctx.fill();
+
+    // H emblem badge above pad
+    ctx.fillStyle = '#ffffff';
+    ctx.font = '900 10px system-ui, sans-serif';
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillText('H', padCenterX, padY + 1);
+
+    // Beacon lights on edges
+    const blink = Math.sin(tClock * 7) > 0;
+    ctx.fillStyle = blink ? '#fde047' : '#10b981';
+    ctx.beginPath();
+    ctx.arc(padCenterX - padHalfPx + 2, padY - 5, 2.6, 0, Math.PI * 2);
+    ctx.arc(padCenterX + padHalfPx - 2, padY - 5, 2.6, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.restore();
+
+    // 7. Reference shot arc for ENEM Proportionality phases
+    if (sc.refShot) {
+      const refSim = simulateShot(sc.refShot.v0, sc.refShot.ang, { y0: 0, xTarget: sc.refShot.range, yPad: 0 });
+      ctx.save();
+      ctx.strokeStyle = 'rgba(100, 116, 139, 0.55)';
+      ctx.lineWidth = 2;
+      ctx.setLineDash([5, 5]);
+      ctx.beginPath();
+      refSim.points.forEach((pt, idx) => {
+        const sx = p.toX(pt.x), sy = p.toY(pt.y);
+        if (idx === 0) ctx.moveTo(sx, sy); else ctx.lineTo(sx, sy);
+      });
+      ctx.stroke();
+      ctx.setLineDash([]);
+      const refEndX = p.toX(sc.refShot.range);
+      ctx.fillStyle = '#475569';
+      ctx.font = '800 10px ui-monospace, Menlo, monospace';
+      ctx.textAlign = 'center';
+      ctx.fillText(`Ref: ${fmtClean(sc.refShot.range)}m (v₀=${sc.refShot.v0})`, refEndX, seaY - 12);
+      ctx.restore();
+    }
+
+    // 8. Previous attempt faint ghost (if adjusting same scenario)
+    if (state.lastGhostPoints && state.mode === 'aim') {
+      ctx.save();
+      ctx.strokeStyle = 'rgba(239, 68, 68, 0.25)';
+      ctx.lineWidth = 2;
+      ctx.setLineDash([4, 5]);
+      ctx.beginPath();
+      state.lastGhostPoints.forEach((pt, i) => {
+        const sx = p.toX(pt.x), sy = p.toY(pt.y);
+        if (i === 0) ctx.moveTo(sx, sy); else ctx.lineTo(sx, sy);
+      });
+      ctx.stroke();
+      ctx.restore();
+    }
+
+    // 9. Live dotted preview arc (ONLY in Modo Intuição — Fases 1-2!)
+    if (state.mode === 'aim' && isIntuitionMode()) {
+      const prevSim = simulateShot(state.v0, state.angle, sc);
+      ctx.save();
+      ctx.strokeStyle = 'rgba(37, 99, 235, 0.58)';
+      ctx.lineWidth = 2.6;
+      ctx.setLineDash([6, 6]);
+      ctx.beginPath();
+      prevSim.points.forEach((pt, i) => {
+        const sx = p.toX(pt.x), sy = p.toY(pt.y);
+        if (i === 0) ctx.moveTo(sx, sy); else ctx.lineTo(sx, sy);
+      });
+      ctx.stroke();
+      ctx.setLineDash([]);
+      // Subtle preview impact dot
+      const endPt = prevSim.points[prevSim.points.length - 1];
+      ctx.fillStyle = prevSim.outcome === 'hit' ? '#10b981' : '#f97316';
+      ctx.beginPath();
+      ctx.arc(p.toX(endPt.x), p.toY(endPt.y), 4.5, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.restore();
+    }
+
+    // 10. Animated Hovering Rescue Drone near launcher
+    const droneBob = Math.sin(tClock * 4.5) * 4;
+    const droneX = launchX - 24;
+    const droneY = launchY - 38 + droneBob;
+    drawDrone(ctx, droneX, droneY, tClock);
+
+    // 11. Launcher Rail / Barrel rotated to exact launch angle
+    ctx.save();
+    ctx.translate(launchX, launchY - 4);
+    ctx.rotate(-(state.angle * Math.PI) / 180);
+    ctx.fillStyle = '#334155';
+    roundRect(ctx, -4, -5, 26, 10, 4);
+    ctx.fill();
+    ctx.fillStyle = '#f97316';
+    roundRect(ctx, 14, -4, 6, 8, 2);
+    ctx.fill();
+    ctx.restore();
+
+    // Base pivot wheel
+    ctx.fillStyle = '#1e293b';
+    ctx.beginPath();
+    ctx.arc(launchX, launchY - 3, 6.5, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.fillStyle = '#94a3b8';
+    ctx.beginPath();
+    ctx.arc(launchX, launchY - 3, 2.8, 0, Math.PI * 2);
+    ctx.fill();
+
+    // Angle arc indicator when aiming & angle > 0
+    if (state.mode === 'aim' && state.angle > 0) {
+      ctx.save();
+      ctx.strokeStyle = 'rgba(249, 115, 22, 0.7)';
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.arc(launchX, launchY - 4, 28, -(state.angle * Math.PI) / 180, 0);
+      ctx.stroke();
+      ctx.fillStyle = '#c2410c';
+      ctx.font = '800 11px ui-monospace, Menlo, monospace';
+      ctx.fillText(`${state.angle}°`, launchX + 32, launchY - 8);
+      ctx.restore();
+    }
+
+    // 12. Active Trajectory Trail + Capsule + Real-Time Vectors (vx blue, vy orange!)
+    let capX = 0, capY = sc.y0 || 0;
+    const trigInit = getTrig(state.angle);
+    let capVx = state.v0 * trigInit.cos;
+    let capVy = state.v0 * trigInit.sin;
+
+    if (state.sim && (state.mode === 'flying' || state.mode === 'result')) {
+      const tCur = state.mode === 'flying' ? state.simT : state.sim.hitInfo.tEnd;
+      const ax = sc.ax || 0;
+      capX = state.sim.vx0 * tCur + 0.5 * ax * tCur * tCur;
+      capY = (sc.y0 || 0) + state.sim.vy0 * tCur - 0.5 * G * tCur * tCur;
+      capVx = state.sim.vx0 + ax * tCur;
+      capVy = state.sim.vy0 - G * tCur;
+
+      if (state.mode === 'result') {
+        capX = state.sim.hitInfo.xEnd;
+        capY = state.sim.hitInfo.yEnd;
+      }
+
+      // Draw actual flight trail up to tCur
+      ctx.save();
+      ctx.strokeStyle = state.mode === 'result' && state.sim.outcome === 'hit' ? '#10b981' : '#2563eb';
+      ctx.lineWidth = 3;
+      ctx.beginPath();
+      let started = false;
+      for (const pt of state.sim.points) {
+        if (pt.t <= tCur + 0.001) {
+          const sx = p.toX(pt.x), sy = p.toY(pt.y);
+          if (!started) { ctx.moveTo(sx, sy); started = true; }
+          else ctx.lineTo(sx, sy);
+        }
+      }
+      ctx.lineTo(p.toX(capX), p.toY(capY));
+      ctx.stroke();
+      ctx.restore();
+    }
+
+    const capSX = p.toX(capX);
+    const capSY = p.toY(capY);
+
+    // Draw real-time velocity vectors (vx blue, vy orange accurately UP while rising and DOWN while falling!)
+    const vecScale = 1.9;
+    if (state.mode === 'aim' || state.mode === 'flying') {
+      // Blue vx horizontal arrow
+      if (Math.abs(capVx) > 0.2) {
+        drawArrow(
+          ctx,
+          capSX, capSY,
+          capSX + capVx * vecScale, capSY,
+          '#2563eb', 2.8,
+          `vx=${fmt(capVx, 1)}`,
+          { x: 5, y: 12 }
+        );
+      }
+      // Orange vy vertical arrow (positive vy -> UP on screen, negative vy -> DOWN on screen!)
+      if (Math.abs(capVy) > 0.4) {
+        const vyScreenEnd = capSY - capVy * vecScale;
+        drawArrow(
+          ctx,
+          capSX, capSY,
+          capSX, vyScreenEnd,
+          '#f97316', 2.8,
+          `vy=${fmt(capVy, 1)}`,
+          { x: 7, y: capVy > 0 ? -4 : 12 }
+        );
+      }
+    }
+
+    // Draw Red-Cross Supply Capsule rotated smoothly along its real tangent velocity vector
+    const tangentAngle = Math.atan2(-capVy, Math.max(0.01, capVx));
+    drawSupplyCapsule(ctx, capSX, capSY, tangentAngle);
+
+    // 13. Particles & Confetti
+    state.particles.forEach(pt => {
+      const alpha = Math.max(0, pt.life / pt.maxLife);
+      ctx.save();
+      ctx.globalAlpha = alpha;
+      ctx.fillStyle = pt.color;
+      ctx.beginPath();
+      ctx.arc(p.toX(pt.x), p.toY(pt.y), pt.r, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.restore();
+    });
+
+    state.confetti.forEach(cf => {
+      ctx.save();
+      ctx.translate(p.toX(cf.x), p.toY(cf.y));
+      ctx.rotate(cf.rot);
+      ctx.fillStyle = cf.color;
+      ctx.fillRect(-cf.w / 2, -cf.h / 2, cf.w, cf.h);
+      ctx.restore();
+    });
+
+    // 14. X-Ray Magnifying Glass Freeze-Frame on MISS!
+    if (state.mode === 'result' && state.sim && state.sim.outcome !== 'hit') {
+      drawXRayLens(ctx, p, state.sim, sc);
+    }
+
+    // 15. Hit Celebration Banner Badge on Canvas
+    if (state.mode === 'result' && state.sim && state.sim.outcome === 'hit') {
+      ctx.save();
+      const bx = Math.min(Math.max(capSX, 95), canvasW - 95);
+      const by = Math.max(46, capSY - 44);
+      const label = Math.abs(state.sim.hitInfo.dx) <= 1.0 ? '🎯 NA MOSCA!' : '✅ RESGATADO!';
+      ctx.font = '900 13px system-ui, sans-serif';
+      const tw = ctx.measureText(label).width;
+      ctx.fillStyle = '#059669';
+      roundRect(ctx, bx - tw / 2 - 12, by - 14, tw + 24, 28, 12);
+      ctx.fill();
+      ctx.fillStyle = '#ffffff';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText(label, bx, by);
+      ctx.restore();
+    }
+  }
+
+  function drawDrone(c, x, y, t) {
+    c.save();
+    c.translate(x, y);
+    // Arms
+    c.strokeStyle = '#334155';
+    c.lineWidth = 2.5;
+    c.beginPath();
+    c.moveTo(-14, -2); c.lineTo(14, -2);
+    c.stroke();
+    // Spinning rotors
+    const rLen = 7 + Math.sin(t * 45) * 3;
+    c.strokeStyle = '#64748b';
+    c.lineWidth = 2;
+    c.beginPath();
+    c.moveTo(-14 - rLen, -6); c.lineTo(-14 + rLen, -6);
+    c.moveTo(14 - rLen, -6); c.lineTo(14 + rLen, -6);
+    c.stroke();
+    // Body
+    c.fillStyle = '#2563eb';
+    roundRect(c, -9, -5, 18, 9, 4);
+    c.fill();
+    // Camera eye
+    c.fillStyle = '#38bdf8';
+    c.beginPath();
+    c.arc(4, 0, 2.3, 0, Math.PI * 2);
+    c.fill();
+    c.restore();
+  }
+
+  function drawSupplyCapsule(c, sx, sy, angleRad) {
+    c.save();
+    c.translate(sx, sy);
+    c.rotate(angleRad);
+
+    // Subtle glow
+    c.fillStyle = 'rgba(255, 255, 255, 0.45)';
+    c.beginPath();
+    c.ellipse(0, 0, 15, 10, 0, 0, Math.PI * 2);
+    c.fill();
+
+    // Capsule body
+    c.fillStyle = '#ffffff';
+    c.strokeStyle = '#1e293b';
+    c.lineWidth = 2;
+    roundRect(c, -11, -7, 22, 14, 6);
+    c.fill();
+    c.stroke();
+
+    // Orange nose cone
+    c.fillStyle = '#f97316';
+    c.beginPath();
+    c.moveTo(6, -6);
+    c.lineTo(12, 0);
+    c.lineTo(6, 6);
+    c.closePath();
+    c.fill();
+
+    // Red rescue cross (+)
+    c.fillStyle = '#ef4444';
+    c.fillRect(-5, -1.6, 8, 3.2);
+    c.fillRect(-2.6, -4, 3.2, 8);
+
+    c.restore();
+  }
+
+  function drawXRayLens(c, p, sim, sc) {
+    const info = sim.hitInfo;
+    const ix = p.toX(info.xEnd);
+    const iy = p.toY(info.yEnd);
+    const lensR = 38;
+    const lx = Math.min(Math.max(ix, lensR + 14), canvasW - lensR - 14);
+    const ly = Math.min(Math.max(iy - 42, lensR + 14), canvasH - lensR - 24);
+
+    c.save();
+    // Magnifier handle
+    c.strokeStyle = '#1e293b';
+    c.lineWidth = 6;
+    c.lineCap = 'round';
+    c.beginPath();
+    c.moveTo(lx + lensR * 0.72, ly + lensR * 0.72);
+    c.lineTo(lx + lensR * 1.15, ly + lensR * 1.15);
+    c.stroke();
+
+    // Connector dashed line to actual impact
+    c.strokeStyle = '#ef4444';
+    c.lineWidth = 1.6;
+    c.setLineDash([3, 3]);
+    c.beginPath();
+    c.moveTo(ix, iy);
+    c.lineTo(lx, ly + lensR);
+    c.stroke();
+    c.setLineDash([]);
+
+    // X-ray dark blueprint circle
+    c.fillStyle = 'rgba(15, 23, 42, 0.9)';
+    c.strokeStyle = '#ef4444';
+    c.lineWidth = 3;
+    c.beginPath();
+    c.arc(lx, ly, lensR, 0, Math.PI * 2);
+    c.fill();
+    c.stroke();
+
+    // Crosshair inside lens
+    c.strokeStyle = 'rgba(248, 113, 113, 0.55)';
+    c.lineWidth = 1;
+    c.beginPath();
+    c.moveTo(lx - lensR + 6, ly); c.lineTo(lx + lensR - 6, ly);
+    c.moveTo(lx, ly - lensR + 6); c.lineTo(lx, ly + lensR - 6);
+    c.stroke();
+
+    // X-ray label text
+    c.fillStyle = '#fca5a5';
+    c.font = '800 9px ui-monospace, Menlo, monospace';
+    c.textAlign = 'center';
+    c.fillText('RAIO-X', lx, ly - 17);
+
+    c.fillStyle = '#ffffff';
+    c.font = '900 11px ui-monospace, Menlo, monospace';
+    if (sim.outcome === 'wall_hit') {
+      c.fillText(`y = ${fmt(info.wallHeightAtHit, 1)}m`, lx, ly - 2);
+      c.fillStyle = '#fbbf24';
+      c.font = '800 9.5px ui-monospace, Menlo, monospace';
+      c.fillText(`Faltou ${fmt(sc.wall.h - info.wallHeightAtHit, 1)}m`, lx, ly + 13);
+    } else if (sim.outcome === 'mesa_side') {
+      c.fillText(`y = ${fmt(info.yEnd, 1)}m`, lx, ly - 2);
+      c.fillStyle = '#fbbf24';
+      c.font = '800 9.5px ui-monospace, Menlo, monospace';
+      c.fillText(`Platô ${sc.yPad}m`, lx, ly + 13);
+    } else {
+      const sign = info.dx > 0 ? '+' : '−';
+      c.fillText(`Δx ${sign}${fmt(Math.abs(info.dx), 1)}m`, lx, ly - 2);
+      c.fillStyle = '#38bdf8';
+      c.font = '800 9.5px ui-monospace, Menlo, monospace';
+      c.fillText(info.dx < 0 ? 'Ficou curto' : 'Passou!', lx, ly + 13);
+    }
+    c.restore();
+  }
+
+  /* =========================================================
+     11. LIVE MINI GRAPH vy(t) AT CANVAS FOOTER (ENEM / TOGGLE)
+     ========================================================= */
+  function drawVyGraph() {
+    if (!el.vyPanel.classList.contains('visible')) return;
+    const sc = getCurrentScenario();
+    const trig = getTrig(state.angle);
+    const vy0 = state.sim ? state.sim.vy0 : state.v0 * trig.sin;
+    const tMax = Math.max(5.5, state.sim ? state.sim.hitInfo.tEnd + 0.6 : 6.0);
+    const vyMin = Math.min(-35, vy0 - G * tMax - 5);
+    const vyMax = Math.max(30, vy0 + 8);
+
+    const padL = 38, padR = 14, padT = 10, padB = 18;
+    const gw = vyW - padL - padR;
+    const gh = vyH - padT - padB;
+
+    const toGX = (t) => padL + (t / tMax) * gw;
+    const toGY = (v) => padT + ((vyMax - v) / (vyMax - vyMin)) * gh;
+    const zeroY = toGY(0);
+
+    vyCtx.clearRect(0, 0, vyW, vyH);
+    vyCtx.fillStyle = '#fffdf9';
+    vyCtx.fillRect(0, 0, vyW, vyH);
+
+    // Axes
+    vyCtx.strokeStyle = '#cbd5e1';
+    vyCtx.lineWidth = 1.2;
+    vyCtx.beginPath();
+    vyCtx.moveTo(padL, padT); vyCtx.lineTo(padL, vyH - padB);
+    vyCtx.moveTo(padL, zeroY); vyCtx.lineTo(vyW - padR, zeroY);
+    vyCtx.stroke();
+
+    // Axis labels
+    vyCtx.fillStyle = '#64748b';
+    vyCtx.font = '700 9.5px ui-monospace, Menlo, monospace';
+    vyCtx.textAlign = 'right';
+    vyCtx.fillText('0', padL - 5, zeroY + 3);
+    vyCtx.fillText(`+${Math.round(vyMax)}`, padL - 5, padT + 7);
+    vyCtx.fillText(`${Math.round(vyMin)}`, padL - 5, vyH - padB);
+    vyCtx.textAlign = 'center';
+    for (let ts = 1; ts <= Math.floor(tMax); ts++) {
+      const sx = toGX(ts);
+      vyCtx.fillText(`${ts}s`, sx, vyH - 5);
+    }
+
+    // Current time progress
+    const curT = state.mode === 'flying' ? state.simT : (state.mode === 'result' && state.sim ? state.sim.hitInfo.tEnd : 0);
+    const curVy = vy0 - G * curT;
+
+    // Preview dashed line if intuition mode or result
+    if (isIntuitionMode() || state.mode === 'result') {
+      const endT = state.sim ? state.sim.hitInfo.tEnd : Math.max(0.5, (vy0 + Math.sqrt(vy0 * vy0 + 2 * G * (sc.y0 || 0))) / G);
+      vyCtx.save();
+      vyCtx.strokeStyle = 'rgba(249, 115, 22, 0.35)';
+      vyCtx.setLineDash([4, 4]);
+      vyCtx.lineWidth = 1.8;
+      vyCtx.beginPath();
+      vyCtx.moveTo(toGX(0), toGY(vy0));
+      vyCtx.lineTo(toGX(endT), toGY(vy0 - G * endT));
+      vyCtx.stroke();
+      vyCtx.restore();
+    }
+
+    // Live plotted orange line + shaded area
+    if (curT > 0.001) {
+      // Shaded displacement area between curve and vy=0
+      vyCtx.save();
+      vyCtx.fillStyle = 'rgba(249, 115, 22, 0.14)';
+      vyCtx.beginPath();
+      vyCtx.moveTo(toGX(0), zeroY);
+      vyCtx.lineTo(toGX(0), toGY(vy0));
+      vyCtx.lineTo(toGX(curT), toGY(curVy));
+      vyCtx.lineTo(toGX(curT), zeroY);
+      vyCtx.closePath();
+      vyCtx.fill();
+      vyCtx.restore();
+
+      // Solid orange line
+      vyCtx.strokeStyle = '#f97316';
+      vyCtx.lineWidth = 2.6;
+      vyCtx.beginPath();
+      vyCtx.moveTo(toGX(0), toGY(vy0));
+      vyCtx.lineTo(toGX(curT), toGY(curVy));
+      vyCtx.stroke();
+
+      // Peak crossing marker (vy = 0)
+      if (vy0 > 0 && curT >= vy0 / G) {
+        const tPeak = vy0 / G;
+        vyCtx.fillStyle = '#059669';
+        vyCtx.beginPath();
+        vyCtx.arc(toGX(tPeak), zeroY, 3.5, 0, Math.PI * 2);
+        vyCtx.fill();
+      }
+    }
+
+    // Current dot
+    vyCtx.fillStyle = '#ea580c';
+    vyCtx.beginPath();
+    vyCtx.arc(toGX(curT), toGY(curVy), 4.2, 0, Math.PI * 2);
+    vyCtx.fill();
+    vyCtx.strokeStyle = '#fff';
+    vyCtx.lineWidth = 1.5;
+    vyCtx.stroke();
+
+    el.vyReadout.textContent = `vy = ${fmt(curVy, 1)} m/s | t = ${fmt(curT, 1)} s`;
+  }
+
+  /* =========================================================
+     12. MAIN 60 FPS ANIMATION LOOP
+     ========================================================= */
+  function tick(ts) {
+    if (!state.lastFrameTs) state.lastFrameTs = ts;
+    const rawDt = Math.min(0.05, (ts - state.lastFrameTs) / 1000);
+    state.lastFrameTs = ts;
+    state.animClock += rawDt;
+
+    if (state.mode === 'flying' && state.sim) {
+      // Smooth slight speed-up (1.15x real-time) for snappy arcade feel while keeping exact SI readout
+      state.simT += rawDt * 1.15;
+      const sc = getCurrentScenario();
+      const ax = sc.ax || 0;
+
+      if (state.simT >= state.sim.hitInfo.tEnd) {
+        state.simT = state.sim.hitInfo.tEnd;
+        const tEnd = state.simT;
+        el.telT.textContent = `t = ${fmt(tEnd, 2)} s`;
+        el.telVx.textContent = `vx = ${fmt(state.sim.vx0 + ax * tEnd, 1)}`;
+        el.telVy.textContent = `vy = ${fmt(state.sim.vy0 - G * tEnd, 1)}`;
+        finishFlight();
+      } else {
+        el.telT.textContent = `t = ${fmt(state.simT, 1)} s`;
+        el.telVx.textContent = `vx = ${fmt(state.sim.vx0 + ax * state.simT, 1)}`;
+        el.telVy.textContent = `vy = ${fmt(state.sim.vy0 - G * state.simT, 1)}`;
+      }
+    }
+
+    updateParticles(rawDt);
+    drawScene();
+    drawVyGraph();
+
+    requestAnimationFrame(tick);
+  }
+
+  /* =========================================================
+     13. EVENT LISTENERS & KEYBOARD CONTROLS
+     ========================================================= */
+  el.gradeBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      SFX.click();
+      loadPhase(btn.dataset.grade, 0, false);
+    });
+  });
+
+  function setV0(val) {
+    state.v0 = Math.max(5, Math.min(50, Math.round(val)));
+    if (state.mode === 'result') {
+      state.mode = 'aim';
+      state.sim = null;
+      state.simT = 0;
+    }
+    syncUI();
+  }
+
+  function setAngle(val) {
+    if (GRADE_META[state.grade].angleLocked) return;
+    state.angle = Math.max(0, Math.min(80, Math.round(val)));
+    if (state.mode === 'result') {
+      state.mode = 'aim';
+      state.sim = null;
+      state.simT = 0;
+    }
+    syncUI();
+  }
+
+  el.v0Slider.addEventListener('input', (e) => setV0(Number(e.target.value)));
+  el.v0Minus.addEventListener('click', () => { SFX.click(); setV0(state.v0 - 1); });
+  el.v0Plus.addEventListener('click', () => { SFX.click(); setV0(state.v0 + 1); });
+
+  el.angSlider.addEventListener('input', (e) => setAngle(Number(e.target.value)));
+  el.angMinus.addEventListener('click', () => { SFX.click(); setAngle(state.angle - 1); });
+  el.angPlus.addEventListener('click', () => { SFX.click(); setAngle(state.angle + 1); });
+
+  el.presetBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      SFX.click();
+      setAngle(Number(btn.dataset.ang));
+    });
+  });
+
+  el.launchBtn.addEventListener('click', launchCapsule);
+
+  el.newScenarioBtn.addEventListener('click', () => {
+    SFX.click();
+    loadPhase(state.grade, state.phaseIdx, true);
+  });
+
+  el.soundToggle.addEventListener('click', () => {
+    SFX.muted = !SFX.muted;
+    el.soundToggle.classList.toggle('muted', SFX.muted);
+    el.soundIconOn.style.display = SFX.muted ? 'none' : 'block';
+    el.soundIconOff.style.display = SFX.muted ? 'block' : 'none';
+    if (!SFX.muted) SFX.click();
+  });
+
+  el.graphToggleBtn.addEventListener('click', () => {
+    SFX.click();
+    if (state.grade === 'enem') {
+      state.showVyGraphManual = !el.vyPanel.classList.contains('visible');
+      el.vyPanel.classList.toggle('visible', state.showVyGraphManual);
+      el.graphToggleBtn.classList.toggle('active', state.showVyGraphManual);
+      resizeCanvases();
+    } else {
+      state.showVyGraphManual = !state.showVyGraphManual;
+      updateVyGraphVisibility();
+    }
+  });
+
+  el.formulaHelperBtn.addEventListener('click', () => {
+    SFX.click();
+    const isOpen = el.formulaHelperBox.classList.toggle('open');
+    el.formulaHelperBtn.classList.toggle('open', isOpen);
+  });
+
+  el.hintHelperBtn.addEventListener('click', () => {
+    SFX.click();
+    const isOpen = el.hintHelperBox.classList.toggle('open');
+    el.hintHelperBtn.classList.toggle('open', isOpen);
+  });
+
+  window.addEventListener('keydown', (e) => {
+    if (el.victoryModal.classList.contains('open')) return;
+    if (e.target && (e.target.tagName === 'INPUT' || e.target.tagName === 'BUTTON')) return;
+    if (e.code === 'Space') {
+      e.preventDefault();
+      launchCapsule();
+    } else if (e.code === 'ArrowRight') {
+      setV0(state.v0 + 1);
+    } else if (e.code === 'ArrowLeft') {
+      setV0(state.v0 - 1);
+    } else if (e.code === 'ArrowUp') {
+      setAngle(state.angle + 1);
+    } else if (e.code === 'ArrowDown') {
+      setAngle(state.angle - 1);
+    }
+  });
+
+  window.addEventListener('resize', resizeCanvases);
+
+  // Boot!
+  loadPhase('9ano', 0, false);
+  resizeCanvases();
+  requestAnimationFrame(tick);
+})();
+</script>
+</body>
+</html>

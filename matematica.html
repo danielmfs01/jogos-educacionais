@@ -1,0 +1,4910 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>EQUAÇÃO VIVA: Código da Balança</title>
+<style>
+  :root {
+    --bg: #F4F7FB;
+    --bg-dot: #DCE5F2;
+    --surface: #FFFFFF;
+    --surface-soft: #F8FAFC;
+    --border: #E2E8F0;
+    --border-strong: #CBD5E1;
+    --ink: #0F172A;
+    --ink-2: #334155;
+    --ink-muted: #64748B;
+
+    /* Math semantic palette */
+    --x-blue: #2563EB;
+    --x-blue-dark: #1D4ED8;
+    --x-blue-soft: #DBEAFE;
+    --x-blue-glow: #60A5FA;
+
+    --c-green: #059669;
+    --c-green-dark: #047857;
+    --c-green-soft: #D1FAE5;
+    --c-green-glow: #34D399;
+
+    --neg-rose: #E11D48;
+    --neg-rose-soft: #FFE4E6;
+
+    --gold: #D97706;
+    --gold-bright: #F59E0B;
+    --gold-soft: #FEF3C7;
+
+    --violet: #7C3AED;
+    --violet-soft: #EDE9FE;
+
+    --radius-lg: 18px;
+    --radius-md: 12px;
+    --radius-sm: 8px;
+    --shadow-sm: 0 2px 6px rgba(15, 23, 42, 0.05);
+    --shadow-md: 0 8px 24px rgba(15, 23, 42, 0.07);
+    --shadow-lg: 0 18px 40px rgba(15, 23, 42, 0.12);
+
+    --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    --font-math: Georgia, "Times New Roman", serif;
+    --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  html, body {
+    min-height: 100%;
+    font-family: var(--font-sans);
+    color: var(--ink);
+    background-color: var(--bg);
+    background-image: radial-gradient(var(--bg-dot) 1.2px, transparent 1.2px);
+    background-size: 22px 22px;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  button, input {
+    font-family: inherit;
+  }
+
+  /* ==================== TOP HEADER ==================== */
+  .topbar {
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    background: rgba(255, 255, 255, 0.94);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--border);
+    box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+  }
+
+  .topbar-inner {
+    max-width: 1380px;
+    margin: 0 auto;
+    padding: 10px 18px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+    color: var(--ink);
+  }
+
+  .brand-icon {
+    width: 38px;
+    height: 38px;
+    border-radius: 11px;
+    background: linear-gradient(135deg, #FEF3C7, #FDE68A);
+    border: 1.5px solid #F59E0B;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 3px 10px rgba(245, 158, 11, 0.22);
+    flex-shrink: 0;
+  }
+
+  .brand-title {
+    font-size: 15px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    line-height: 1.1;
+  }
+
+  .brand-sub {
+    font-size: 11.5px;
+    font-weight: 600;
+    color: var(--gold);
+    letter-spacing: 0.01em;
+  }
+
+  /* Grade Pills */
+  .grade-pills {
+    display: inline-flex;
+    background: #F1F5F9;
+    padding: 4px;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+    gap: 3px;
+  }
+
+  .grade-pill {
+    border: none;
+    background: transparent;
+    color: var(--ink-2);
+    font-size: 13px;
+    font-weight: 700;
+    padding: 7px 14px;
+    border-radius: 999px;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    transition: all 0.18s ease;
+  }
+
+  .grade-pill:hover {
+    color: var(--ink);
+    background: rgba(255, 255, 255, 0.7);
+  }
+
+  .grade-pill.active {
+    background: var(--ink);
+    color: #FFFFFF;
+    box-shadow: 0 2px 8px rgba(15, 23, 42, 0.18);
+  }
+
+  .grade-pill[data-grade="grade9"].active { background: var(--x-blue); }
+  .grade-pill[data-grade="em1"].active { background: var(--violet); }
+  .grade-pill[data-grade="enem"].active { background: var(--c-green); }
+
+  .grade-badge-done {
+    font-size: 11px;
+    background: rgba(255, 255, 255, 0.25);
+    padding: 1px 5px;
+    border-radius: 999px;
+  }
+
+  /* Phase Progress */
+  .phase-progress {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: var(--surface-soft);
+    border: 1px solid var(--border);
+    padding: 5px 12px;
+    border-radius: 999px;
+  }
+
+  .phase-label {
+    font-size: 12.5px;
+    font-weight: 800;
+    color: var(--ink-2);
+    white-space: nowrap;
+  }
+
+  .phase-dots {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+  }
+
+  .phase-dot {
+    width: 24px;
+    height: 24px;
+    border-radius: 999px;
+    border: 2px solid var(--border-strong);
+    background: #FFFFFF;
+    color: var(--ink-muted);
+    font-size: 11px;
+    font-weight: 800;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.18s ease;
+  }
+
+  .phase-dot:hover {
+    border-color: var(--x-blue);
+    transform: translateY(-1px);
+  }
+
+  .phase-dot.current {
+    border-color: var(--x-blue);
+    background: var(--x-blue);
+    color: #FFFFFF;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.2);
+  }
+
+  .phase-dot.done {
+    border-color: var(--gold-bright);
+    background: var(--gold-soft);
+    color: var(--gold);
+  }
+
+  .phase-dot.done.current {
+    background: var(--gold-bright);
+    color: #FFFFFF;
+    box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.25);
+  }
+
+  /* Right HUD */
+  .hud-right {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .hud-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 6px 11px;
+    border-radius: 999px;
+    font-size: 12.5px;
+    font-weight: 800;
+    border: 1px solid var(--border);
+    background: #FFFFFF;
+    color: var(--ink);
+  }
+
+  .hud-xp {
+    background: #FFFBEB;
+    border-color: #FDE68A;
+    color: #B45309;
+  }
+
+  .hud-xp.pop {
+    animation: popScale 0.35s ease;
+  }
+
+  @keyframes popScale {
+    0% { transform: scale(1); }
+    45% { transform: scale(1.18); }
+    100% { transform: scale(1); }
+  }
+
+  .icon-btn {
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    background: #FFFFFF;
+    color: var(--ink-2);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.15s ease;
+    font-size: 16px;
+  }
+
+  .icon-btn:hover {
+    background: var(--surface-soft);
+    border-color: var(--border-strong);
+    color: var(--ink);
+  }
+
+  /* ==================== MAIN SPLIT LAYOUT ==================== */
+  .main-wrap {
+    max-width: 1380px;
+    margin: 0 auto;
+    padding: 18px;
+    display: grid;
+    grid-template-columns: minmax(0, 1.85fr) minmax(320px, 1fr);
+    gap: 18px;
+    align-items: start;
+  }
+
+  @media (max-width: 980px) {
+    .main-wrap {
+      grid-template-columns: 1fr;
+      padding: 12px;
+      gap: 14px;
+    }
+    .topbar-inner {
+      padding: 8px 12px;
+    }
+  }
+
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-md);
+    overflow: hidden;
+  }
+
+  .stage-card {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .stage-header {
+    padding: 14px 18px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    background: linear-gradient(180deg, #FFFFFF 0%, #FAFBFD 100%);
+  }
+
+  .stage-title-group {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .stage-tag {
+    font-size: 11px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    padding: 4px 9px;
+    border-radius: 6px;
+    background: var(--x-blue-soft);
+    color: var(--x-blue-dark);
+  }
+
+  .stage-tag.em1 { background: var(--violet-soft); color: var(--violet); }
+  .stage-tag.enem { background: var(--c-green-soft); color: var(--c-green-dark); }
+  .stage-tag.boss { background: var(--gold-soft); color: #B45309; }
+
+  .stage-heading {
+    font-size: 16.5px;
+    font-weight: 800;
+    color: var(--ink);
+    letter-spacing: -0.015em;
+  }
+
+  .btn-ghost {
+    border: 1px solid var(--border-strong);
+    background: #FFFFFF;
+    color: var(--ink-2);
+    font-size: 12.5px;
+    font-weight: 700;
+    padding: 6px 12px;
+    border-radius: 9px;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    transition: all 0.15s ease;
+  }
+
+  .btn-ghost:hover {
+    background: #F1F5F9;
+    color: var(--ink);
+  }
+
+  /* ==================== CANVAS WRAPPER ==================== */
+  .canvas-box {
+    position: relative;
+    width: 100%;
+    background: linear-gradient(180deg, #FCFDFE 0%, #F4F7FB 100%);
+    border-bottom: 1px solid var(--border);
+    overflow: hidden;
+  }
+
+  .canvas-box canvas {
+    display: block;
+    width: 100%;
+    height: 330px;
+    touch-action: manipulation;
+  }
+
+  .canvas-box.tall canvas {
+    height: 390px;
+  }
+
+  @media (max-width: 640px) {
+    .canvas-box canvas { height: 270px; }
+    .canvas-box.tall canvas { height: 320px; }
+  }
+
+  /* Floating Golden Rule Alert Banner over Scale */
+  .scale-banner {
+    position: absolute;
+    top: 12px;
+    left: 50%;
+    transform: translateX(-50%) translateY(-16px);
+    opacity: 0;
+    pointer-events: none;
+    background: #FFFBEB;
+    border: 2px solid #F59E0B;
+    color: #92400E;
+    padding: 9px 16px;
+    border-radius: 12px;
+    font-size: 13px;
+    font-weight: 800;
+    box-shadow: 0 10px 25px rgba(217, 119, 6, 0.25);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    max-width: 92%;
+    text-align: center;
+    transition: all 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+    z-index: 10;
+  }
+
+  .scale-banner.show {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
+
+  .scale-banner.success {
+    background: #ECFDF5;
+    border-color: #10B981;
+    color: #065F46;
+    box-shadow: 0 10px 25px rgba(16, 185, 129, 0.22);
+  }
+
+  /* ==================== OPERATION CHIPS (9º ANO) ==================== */
+  .controls-area {
+    padding: 16px 18px;
+    background: #FFFFFF;
+  }
+
+  .controls-label {
+    font-size: 12px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--ink-muted);
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  .chips-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .op-chip {
+    border: 2px solid var(--border-strong);
+    background: #FFFFFF;
+    color: var(--ink);
+    font-size: 14px;
+    font-weight: 800;
+    padding: 11px 16px;
+    border-radius: 13px;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    box-shadow: 0 3px 0 #CBD5E1;
+    transition: transform 0.12s ease, box-shadow 0.12s ease, border-color 0.15s ease, background 0.15s ease;
+    min-height: 46px;
+  }
+
+  .op-chip:hover:not(:disabled) {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 0 #CBD5E1;
+    border-color: var(--x-blue);
+    background: #F8FAFF;
+  }
+
+  .op-chip:active:not(:disabled) {
+    transform: translateY(1px);
+    box-shadow: 0 1px 0 #CBD5E1;
+  }
+
+  .op-chip:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+  }
+
+  .op-chip .chip-op {
+    font-family: var(--font-mono);
+    font-size: 15px;
+    padding: 2px 7px;
+    border-radius: 7px;
+    background: var(--c-green-soft);
+    color: var(--c-green-dark);
+  }
+
+  .op-chip.op-x .chip-op {
+    background: var(--x-blue-soft);
+    color: var(--x-blue-dark);
+  }
+
+  .op-chip.op-div .chip-op {
+    background: var(--violet-soft);
+    color: var(--violet);
+  }
+
+  .op-chip.shake-err {
+    animation: shakeX 0.4s ease;
+    border-color: var(--neg-rose);
+    background: var(--neg-rose-soft);
+  }
+
+  @keyframes shakeX {
+    0%, 100% { transform: translateX(0); }
+    20% { transform: translateX(-7px); }
+    40% { transform: translateX(7px); }
+    60% { transform: translateX(-5px); }
+    80% { transform: translateX(5px); }
+  }
+
+  /* ==================== ESPELHO VIVO DO CADERNO (LOWER STAGE) ==================== */
+  .espelho-wrap {
+    border-top: 1px solid var(--border);
+    background: linear-gradient(180deg, #F8FAFC 0%, #FFFFFF 100%);
+    padding: 15px 18px 18px;
+  }
+
+  .espelho-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 10px;
+  }
+
+  .espelho-title {
+    font-size: 12px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--ink-2);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .notebook-paper {
+    background: #FFFFFF;
+    border: 1.5px solid #DCE5F2;
+    border-left: 4px solid var(--x-blue);
+    border-radius: 12px;
+    padding: 14px 18px;
+    background-image: repeating-linear-gradient(
+      to bottom,
+      transparent 0px,
+      transparent 35px,
+      rgba(226, 232, 240, 0.55) 36px
+    );
+    box-shadow: inset 0 1px 4px rgba(15, 23, 42, 0.03);
+  }
+
+  .eq-step-row {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    min-height: 36px;
+    animation: fadeSlideIn 0.28s ease;
+  }
+
+  @keyframes fadeSlideIn {
+    from { opacity: 0; transform: translateY(6px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .eq-math {
+    font-family: var(--font-math);
+    font-size: 22px;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    color: var(--ink);
+  }
+
+  .eq-math .tok-x {
+    color: var(--x-blue);
+    background: rgba(37, 99, 235, 0.08);
+    padding: 1px 6px;
+    border-radius: 6px;
+  }
+
+  .eq-math .tok-c {
+    color: var(--c-green-dark);
+    background: rgba(5, 150, 105, 0.09);
+    padding: 1px 6px;
+    border-radius: 6px;
+  }
+
+  .eq-math .tok-neg {
+    color: var(--neg-rose);
+    background: rgba(225, 29, 72, 0.09);
+    padding: 1px 6px;
+    border-radius: 6px;
+  }
+
+  .eq-math .tok-eq {
+    color: var(--gold);
+    margin: 0 6px;
+  }
+
+  .eq-arrow-row {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    height: 30px;
+    color: var(--ink-muted);
+    font-size: 12px;
+    font-weight: 800;
+  }
+
+  .eq-arrow-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    background: #EFF6FF;
+    color: var(--x-blue-dark);
+    border: 1px solid #BFDBFE;
+    padding: 2px 10px;
+    border-radius: 999px;
+    font-size: 11.5px;
+    font-weight: 800;
+  }
+
+  .eq-done-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    background: var(--c-green-soft);
+    color: var(--c-green-dark);
+    font-family: var(--font-sans);
+    font-size: 12px;
+    font-weight: 800;
+    padding: 3px 10px;
+    border-radius: 999px;
+  }
+
+  /* ==================== WORD PROBLEM BUILDER (9º ANO FASES 4-5) ==================== */
+  .translator-box {
+    padding: 22px 20px;
+    background: linear-gradient(180deg, #F8FAFF 0%, #FFFFFF 100%);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .story-highlight {
+    background: #FFFFFF;
+    border: 1.5px solid #BFDBFE;
+    border-radius: 14px;
+    padding: 16px 18px;
+    font-size: 16px;
+    line-height: 1.55;
+    color: var(--ink);
+    margin-bottom: 18px;
+    box-shadow: var(--shadow-sm);
+  }
+
+  .story-highlight strong {
+    color: var(--x-blue-dark);
+  }
+
+  .slots-row {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 18px;
+    font-family: var(--font-math);
+    font-size: 26px;
+    font-weight: 700;
+  }
+
+  .eq-slot {
+    min-width: 64px;
+    height: 52px;
+    padding: 0 12px;
+    border: 2.5px dashed var(--border-strong);
+    border-radius: 12px;
+    background: #F8FAFC;
+    color: var(--ink-muted);
+    font-family: var(--font-mono);
+    font-size: 20px;
+    font-weight: 800;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.16s ease;
+  }
+
+  .eq-slot.active {
+    border-color: var(--x-blue);
+    background: #EFF6FF;
+    box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.14);
+    color: var(--x-blue);
+  }
+
+  .eq-slot.filled {
+    border-style: solid;
+    border-color: var(--x-blue);
+    background: var(--x-blue-soft);
+    color: var(--x-blue-dark);
+  }
+
+  .eq-slot.slot-c.filled {
+    border-color: var(--c-green);
+    background: var(--c-green-soft);
+    color: var(--c-green-dark);
+  }
+
+  .eq-slot.slot-neg.filled {
+    border-color: var(--neg-rose);
+    background: var(--neg-rose-soft);
+    color: var(--neg-rose);
+  }
+
+  .slot-caption {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+  }
+
+  .slot-hint {
+    font-family: var(--font-sans);
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--ink-muted);
+  }
+
+  .token-tray {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+    margin-bottom: 16px;
+  }
+
+  .token-btn {
+    border: 2px solid var(--border-strong);
+    background: #FFFFFF;
+    color: var(--ink);
+    font-family: var(--font-mono);
+    font-size: 17px;
+    font-weight: 800;
+    padding: 10px 18px;
+    border-radius: 12px;
+    cursor: pointer;
+    box-shadow: 0 3px 0 #CBD5E1;
+    transition: all 0.15s ease;
+  }
+
+  .token-btn:hover {
+    transform: translateY(-2px);
+    border-color: var(--x-blue);
+    color: var(--x-blue-dark);
+  }
+
+  /* ==================== SLIDERS & FUNCTION CONTROLS (1º EM & BOSS) ==================== */
+  .fn-formula-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    padding: 12px 16px;
+    background: #F8FAFC;
+    border: 1.5px solid var(--border);
+    border-radius: 14px;
+    margin-bottom: 14px;
+  }
+
+  .fn-live-eq {
+    font-family: var(--font-math);
+    font-size: 21px;
+    font-weight: 700;
+    color: var(--ink);
+  }
+
+  .param-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+    gap: 12px;
+    margin-bottom: 14px;
+  }
+
+  .param-card {
+    background: #F8FAFC;
+    border: 1.5px solid var(--border);
+    border-radius: 13px;
+    padding: 10px 13px;
+  }
+
+  .param-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 8px;
+  }
+
+  .param-name {
+    font-size: 12.5px;
+    font-weight: 800;
+    color: var(--ink-2);
+  }
+
+  .param-val {
+    font-family: var(--font-mono);
+    font-size: 15px;
+    font-weight: 800;
+    padding: 2px 9px;
+    border-radius: 7px;
+    background: var(--x-blue-soft);
+    color: var(--x-blue-dark);
+  }
+
+  .param-val.val-b { background: var(--c-green-soft); color: var(--c-green-dark); }
+  .param-val.val-c { background: var(--gold-soft); color: #B45309; }
+  .param-val.val-v { background: var(--violet-soft); color: var(--violet); }
+
+  .param-ctrl {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .step-btn {
+    width: 32px;
+    height: 32px;
+    border-radius: 8px;
+    border: 1.5px solid var(--border-strong);
+    background: #FFFFFF;
+    color: var(--ink);
+    font-size: 17px;
+    font-weight: 800;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    transition: all 0.12s ease;
+  }
+
+  .step-btn:hover {
+    border-color: var(--x-blue);
+    color: var(--x-blue);
+    background: #EFF6FF;
+  }
+
+  input[type="range"] {
+    width: 100%;
+    accent-color: var(--x-blue);
+    cursor: pointer;
+    height: 6px;
+  }
+
+  /* ==================== PRIMARY ACTION BUTTONS ==================== */
+  .btn-primary {
+    border: none;
+    background: linear-gradient(135deg, #2563EB, #1D4ED8);
+    color: #FFFFFF;
+    font-size: 14.5px;
+    font-weight: 800;
+    padding: 12px 22px;
+    border-radius: 13px;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    box-shadow: 0 4px 14px rgba(37, 99, 235, 0.3);
+    transition: all 0.16s ease;
+    min-height: 46px;
+  }
+
+  .btn-primary:hover:not(:disabled) {
+    transform: translateY(-1px);
+    box-shadow: 0 6px 18px rgba(37, 99, 235, 0.38);
+  }
+
+  .btn-primary:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+  }
+
+  .btn-emerald {
+    background: linear-gradient(135deg, #059669, #047857);
+    box-shadow: 0 4px 14px rgba(5, 150, 105, 0.3);
+  }
+
+  .btn-emerald:hover:not(:disabled) {
+    box-shadow: 0 6px 18px rgba(5, 150, 105, 0.38);
+  }
+
+  .btn-violet {
+    background: linear-gradient(135deg, #7C3AED, #6D28D9);
+    box-shadow: 0 4px 14px rgba(124, 58, 237, 0.3);
+  }
+
+  .btn-gold {
+    background: linear-gradient(135deg, #F59E0B, #D97706);
+    box-shadow: 0 4px 14px rgba(217, 119, 6, 0.3);
+  }
+
+  .action-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  /* ==================== ENEM INPUT & PROBE CONTROLS ==================== */
+  .enem-answer-row {
+    display: flex;
+    align-items: flex-end;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 10px;
+  }
+
+  .input-group {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    flex: 1;
+    min-width: 150px;
+  }
+
+  .input-group label {
+    font-size: 12px;
+    font-weight: 800;
+    color: var(--ink-2);
+  }
+
+  .math-input {
+    height: 46px;
+    border: 2px solid var(--border-strong);
+    border-radius: 12px;
+    padding: 0 14px;
+    font-family: var(--font-mono);
+    font-size: 18px;
+    font-weight: 800;
+    color: var(--ink);
+    background: #FFFFFF;
+    outline: none;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+  }
+
+  .math-input:focus {
+    border-color: var(--c-green);
+    box-shadow: 0 0 0 4px rgba(5, 150, 105, 0.14);
+  }
+
+  /* ==================== RIGHT PANEL (MISSION + CADERNO) ==================== */
+  .side-col {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .mission-card {
+    padding: 16px 18px;
+  }
+
+  .mission-eyebrow {
+    font-size: 11px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.07em;
+    color: var(--x-blue);
+    margin-bottom: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .mission-title {
+    font-size: 17px;
+    font-weight: 800;
+    color: var(--ink);
+    margin-bottom: 8px;
+    line-height: 1.25;
+  }
+
+  .mission-text {
+    font-size: 14px;
+    line-height: 1.55;
+    color: var(--ink-2);
+  }
+
+  .mission-formula-pill {
+    margin-top: 12px;
+    padding: 10px 13px;
+    background: #F8FAFC;
+    border: 1px solid var(--border);
+    border-radius: 11px;
+    font-family: var(--font-math);
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--ink);
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .mission-formula-pill small {
+    font-family: var(--font-sans);
+    font-size: 11.5px;
+    font-weight: 700;
+    color: var(--ink-muted);
+  }
+
+  /* Diagnosis & Feedback Card */
+  .diag-card {
+    padding: 15px 17px;
+    border-radius: var(--radius-lg);
+    border: 2px solid var(--border);
+    background: #FFFFFF;
+    box-shadow: var(--shadow-sm);
+    animation: fadeSlideIn 0.25s ease;
+  }
+
+  .diag-card.is-error {
+    border-color: #FDA4AF;
+    background: #FFF1F2;
+  }
+
+  .diag-card.is-warn {
+    border-color: #FCD34D;
+    background: #FFFBEB;
+  }
+
+  .diag-card.is-success {
+    border-color: #6EE7B7;
+    background: #ECFDF5;
+  }
+
+  .diag-head {
+    font-size: 13.5px;
+    font-weight: 800;
+    margin-bottom: 7px;
+    display: flex;
+    align-items: center;
+    gap: 7px;
+  }
+
+  .diag-card.is-error .diag-head { color: #BE123C; }
+  .diag-card.is-warn .diag-head { color: #B45309; }
+  .diag-card.is-success .diag-head { color: #047857; }
+
+  .diag-body {
+    font-size: 13.5px;
+    line-height: 1.5;
+    color: var(--ink-2);
+  }
+
+  .diag-compare {
+    margin-top: 10px;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 7px;
+  }
+
+  .diag-row {
+    padding: 8px 11px;
+    border-radius: 9px;
+    font-size: 12.5px;
+    font-weight: 700;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .diag-row.wrong {
+    background: rgba(225, 29, 72, 0.09);
+    color: #9F1239;
+    border-left: 3px solid var(--neg-rose);
+  }
+
+  .diag-row.right {
+    background: rgba(5, 150, 105, 0.11);
+    color: #065F46;
+    border-left: 3px solid var(--c-green);
+  }
+
+  /* Caderno Panel (Right side live metrics / 3-step solution) */
+  .caderno-card {
+    padding: 16px 18px;
+  }
+
+  .caderno-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 10px;
+  }
+
+  .caderno-title {
+    font-size: 13px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--ink-2);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .caderno-steps {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .c-step {
+    background: #F8FAFC;
+    border: 1px solid var(--border);
+    border-left: 3.5px solid var(--x-blue);
+    border-radius: 10px;
+    padding: 9px 12px;
+    font-size: 13px;
+    line-height: 1.45;
+  }
+
+  .c-step.step-green { border-left-color: var(--c-green); }
+  .c-step.step-violet { border-left-color: var(--violet); }
+  .c-step.step-gold { border-left-color: var(--gold-bright); }
+
+  .c-step-num {
+    font-size: 11px;
+    font-weight: 800;
+    text-transform: uppercase;
+    color: var(--ink-muted);
+    margin-bottom: 2px;
+  }
+
+  .c-step-math {
+    font-family: var(--font-math);
+    font-size: 15.5px;
+    font-weight: 700;
+    color: var(--ink);
+  }
+
+  /* Soma & Produto Meters (9º Ano Phase 6) */
+  .sp-meters {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+
+  .sp-meter {
+    padding: 10px 13px;
+    border-radius: 12px;
+    border: 1.5px solid var(--border);
+    background: #F8FAFC;
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+  }
+
+  .sp-meter.ok {
+    border-color: #10B981;
+    background: #ECFDF5;
+  }
+
+  .sp-meter-label {
+    font-size: 11.5px;
+    font-weight: 800;
+    color: var(--ink-muted);
+  }
+
+  .sp-meter-val {
+    font-family: var(--font-mono);
+    font-size: 15px;
+    font-weight: 800;
+    color: var(--ink);
+  }
+
+  /* Next Phase Banner inside Right Panel */
+  .next-cta-wrap {
+    margin-top: 12px;
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  /* ==================== VICTORY MODAL ==================== */
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.56);
+    backdrop-filter: blur(5px);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 100;
+    padding: 16px;
+  }
+
+  .modal-backdrop.open {
+    display: flex;
+    animation: fadeIn 0.22s ease;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+
+  .modal-card {
+    background: #FFFFFF;
+    border-radius: 24px;
+    max-width: 560px;
+    width: 100%;
+    padding: 28px 26px;
+    box-shadow: var(--shadow-lg);
+    text-align: center;
+    border: 2px solid #FDE68A;
+    animation: popModal 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  @keyframes popModal {
+    from { opacity: 0; transform: scale(0.92) translateY(12px); }
+    to { opacity: 1; transform: scale(1) translateY(0); }
+  }
+
+  .victory-trophy {
+    width: 72px;
+    height: 72px;
+    margin: 0 auto 14px;
+    border-radius: 22px;
+    background: linear-gradient(135deg, #FEF3C7, #FDE68A);
+    border: 2px solid #F59E0B;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 36px;
+    box-shadow: 0 10px 25px rgba(245, 158, 11, 0.25);
+  }
+
+  .modal-title {
+    font-size: 24px;
+    font-weight: 900;
+    color: var(--ink);
+    margin-bottom: 6px;
+    letter-spacing: -0.02em;
+  }
+
+  .modal-sub {
+    font-size: 14.5px;
+    color: var(--ink-2);
+    margin-bottom: 18px;
+  }
+
+  .skills-unlocked {
+    text-align: left;
+    background: #F8FAFC;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 14px 16px;
+    margin-bottom: 20px;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+
+  .skill-row {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    font-size: 13.5px;
+    font-weight: 700;
+    color: var(--ink);
+  }
+
+  .skill-check {
+    width: 22px;
+    height: 22px;
+    border-radius: 999px;
+    background: var(--c-green-soft);
+    color: var(--c-green-dark);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    flex-shrink: 0;
+  }
+
+  .modal-actions {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+
+  .hint-toggle-btn {
+    border: none;
+    background: transparent;
+    color: var(--x-blue);
+    font-size: 12.5px;
+    font-weight: 800;
+    cursor: pointer;
+    padding: 4px 0;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+  }
+
+  .hint-toggle-btn:hover {
+    text-decoration: underline;
+  }
+
+  .hint-box {
+    margin-top: 8px;
+    padding: 10px 12px;
+    border-radius: 10px;
+    background: #EFF6FF;
+    border: 1px solid #BFDBFE;
+    font-size: 13px;
+    color: #1E3A8A;
+    line-height: 1.45;
+  }
+
+  .hidden { display: none !important; }
+</style>
+</head>
+<body>
+
+<!-- ==================== TOP HEADER ==================== -->
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand">
+      <div class="brand-icon" aria-hidden="true">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+          <path d="M12 3V19M7 20H17M4 8L20 6" stroke="#B45309" stroke-width="2.2" stroke-linecap="round"/>
+          <path d="M4 8L2 14H6L4 8Z" fill="#2563EB" stroke="#1D4ED8" stroke-width="1.3" stroke-linejoin="round"/>
+          <path d="M20 6L18 12H22L20 6Z" fill="#059669" stroke="#047857" stroke-width="1.3" stroke-linejoin="round"/>
+          <circle cx="12" cy="7" r="2.2" fill="#F59E0B" stroke="#92400E" stroke-width="1.4"/>
+        </svg>
+      </div>
+      <div>
+        <div class="brand-title">EQUAÇÃO VIVA</div>
+        <div class="brand-sub">Código da Balança</div>
+      </div>
+    </div>
+
+    <nav class="grade-pills" aria-label="Selecionar trilha">
+      <button class="grade-pill active" data-grade="grade9" id="pill-grade9">9º Ano</button>
+      <button class="grade-pill" data-grade="em1" id="pill-em1">1º EM</button>
+      <button class="grade-pill" data-grade="enem" id="pill-enem">ENEM</button>
+    </nav>
+
+    <div class="phase-progress">
+      <span class="phase-label" id="phase-label">Fase 1 de 6</span>
+      <div class="phase-dots" id="phase-dots"></div>
+    </div>
+
+    <div class="hud-right">
+      <div class="hud-chip hud-xp" id="hud-xp">⚡ 0 XP</div>
+      <button class="icon-btn" id="btn-refresh" title="Gerar novos números (R)" aria-label="Gerar novos números">↻</button>
+      <button class="icon-btn" id="btn-sound" title="Ativar/silenciar som" aria-label="Som">🔊</button>
+    </div>
+  </div>
+</header>
+
+<!-- ==================== MAIN SPLIT LAYOUT ==================== -->
+<main class="main-wrap">
+  <!-- LEFT 65%: INTERACTIVE STAGE -->
+  <section class="card stage-card">
+    <div class="stage-header">
+      <div class="stage-title-group">
+        <span class="stage-tag" id="stage-tag">9º ANO · BALANÇA</span>
+        <h1 class="stage-heading" id="stage-heading">Equilíbrio Básico</h1>
+      </div>
+      <button class="btn-ghost" id="btn-new-problem">🎲 Novos Números</button>
+    </div>
+
+    <!-- Translator Builder Step (only shown in 9º Ano Phases 4-5 Step A) -->
+    <div class="translator-box hidden" id="translator-box"></div>
+
+    <!-- Main Interactive Canvas (Balance Scale / Marbleslides / Parabola / ENEM Graph) -->
+    <div class="canvas-box" id="canvas-box">
+      <div class="scale-banner" id="scale-banner"></div>
+      <canvas id="stage-canvas"></canvas>
+    </div>
+
+    <!-- Interactive Controls (Chips / Function Sliders / ENEM Inputs / Boss Controls) -->
+    <div class="controls-area" id="controls-area"></div>
+
+    <!-- Lower Stage: Espelho Vivo do Caderno (Shown during balance & step equations) -->
+    <div class="espelho-wrap" id="espelho-wrap">
+      <div class="espelho-head">
+        <div class="espelho-title">📓 Espelho Vivo do Caderno</div>
+        <span style="font-size:11.5px;font-weight:700;color:var(--ink-muted)" id="espelho-subtitle">Cada ação na balança escreve a álgebra real</span>
+      </div>
+      <div class="notebook-paper" id="espelho-paper"></div>
+    </div>
+  </section>
+
+  <!-- RIGHT 35%: MISSION + DIAGNOSIS + INSTANT NOTEBOOK -->
+  <aside class="side-col">
+    <div class="card mission-card">
+      <div class="mission-eyebrow">
+        <span id="mission-eyebrow">MISSÃO ATUAL</span>
+        <span id="mission-stars-info">⭐ +100 XP</span>
+      </div>
+      <h2 class="mission-title" id="mission-title">Isole o cristal x</h2>
+      <p class="mission-text" id="mission-text"></p>
+      <div class="mission-formula-pill hidden" id="mission-formula-pill"></div>
+      <div style="margin-top:10px;">
+        <button class="hint-toggle-btn" id="btn-hint">💡 Ver dica estratégica</button>
+        <div class="hint-box hidden" id="hint-box"></div>
+      </div>
+    </div>
+
+    <!-- Specific Diagnostic / Feedback Card -->
+    <div class="diag-card hidden" id="diag-card">
+      <div class="diag-head" id="diag-head"></div>
+      <div class="diag-body" id="diag-body"></div>
+      <div class="diag-compare hidden" id="diag-compare"></div>
+      <div class="next-cta-wrap hidden" id="next-cta-wrap"></div>
+    </div>
+
+    <!-- Caderno Inteligente (Live formulas, vertex, 3-step ENEM resolution) -->
+    <div class="card caderno-card">
+      <div class="caderno-head">
+        <div class="caderno-title" id="caderno-side-title">📐 Caderno Inteligente</div>
+      </div>
+      <div class="caderno-steps" id="caderno-side-body"></div>
+    </div>
+  </aside>
+</main>
+
+<!-- ==================== VICTORY MODAL ==================== -->
+<div class="modal-backdrop" id="victory-modal" role="dialog" aria-modal="true" aria-labelledby="victory-title">
+  <div class="modal-card">
+    <div class="victory-trophy" id="victory-trophy">🏆</div>
+    <h2 class="modal-title" id="victory-title">Trilha Dominada!</h2>
+    <p class="modal-sub" id="victory-sub"></p>
+    <div class="skills-unlocked" id="skills-unlocked"></div>
+    <div class="modal-actions" id="victory-actions"></div>
+  </div>
+</div>
+
+<script>
+(() => {
+  'use strict';
+
+  /* ============================================================
+     1. WEB AUDIO API SYNTHESIZER (100% OFFLINE, SUBTLE & CRISP)
+     ============================================================ */
+  const Sound = (() => {
+    let ctx = null;
+    let enabled = true;
+
+    function ensure() {
+      if (!enabled) return null;
+      if (!ctx) {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtx) return null;
+        ctx = new AudioCtx();
+      }
+      if (ctx.state === 'suspended') {
+        ctx.resume().catch(() => {});
+      }
+      return ctx;
+    }
+
+    function tone(freq, dur, type = 'sine', gainVal = 0.09, delay = 0) {
+      const c = ensure();
+      if (!c) return;
+      const t = c.currentTime + delay;
+      const osc = c.createOscillator();
+      const g = c.createGain();
+      osc.type = type;
+      osc.frequency.setValueAtTime(freq, t);
+      g.gain.setValueAtTime(0.0001, t);
+      g.gain.exponentialRampToValueAtTime(gainVal, t + 0.015);
+      g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+      osc.connect(g);
+      g.connect(c.destination);
+      osc.start(t);
+      osc.stop(t + dur + 0.02);
+    }
+
+    return {
+      isEnabled: () => enabled,
+      toggle: () => {
+        enabled = !enabled;
+        if (enabled) tone(587.33, 0.12, 'triangle', 0.08);
+        return enabled;
+      },
+      clink: () => {
+        tone(880, 0.11, 'sine', 0.07);
+        tone(1318.5, 0.09, 'triangle', 0.04, 0.03);
+      },
+      balanceOk: () => {
+        tone(523.25, 0.18, 'triangle', 0.08, 0);
+        tone(659.25, 0.22, 'triangle', 0.08, 0.07);
+      },
+      trapTilt: () => {
+        tone(190, 0.22, 'sawtooth', 0.07, 0);
+        tone(145, 0.26, 'sawtooth', 0.07, 0.11);
+      },
+      error: () => {
+        tone(310, 0.15, 'triangle', 0.07, 0);
+        tone(250, 0.2, 'triangle', 0.07, 0.09);
+      },
+      launch: () => {
+        tone(392, 0.12, 'sine', 0.06, 0);
+        tone(523.25, 0.14, 'sine', 0.06, 0.05);
+      },
+      star: (idx) => {
+        const scale = [523.25, 587.33, 659.25, 783.99, 880, 1046.5];
+        const f = scale[idx % scale.length];
+        tone(f, 0.22, 'triangle', 0.09, 0);
+        tone(f * 1.5, 0.14, 'sine', 0.04, 0.03);
+      },
+      victory: () => {
+        [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => {
+          tone(f, 0.28, 'triangle', 0.09, i * 0.085);
+        });
+      }
+    };
+  })();
+
+  /* ============================================================
+     2. MATH & FORMATTING HELPERS + ANTI-REPETITION ENGINE
+     ============================================================ */
+  const usedSignatures = {};
+  function randInt(min, max) {
+    return Math.floor(Math.random() * (max - min + 1)) + min;
+  }
+  function pick(arr) {
+    return arr[Math.floor(Math.random() * arr.length)];
+  }
+  function shuffle(arr) {
+    const a = arr.slice();
+    for (let i = a.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [a[i], a[j]] = [a[j], a[i]];
+    }
+    return a;
+  }
+  function fmtNum(n) {
+    if (Math.abs(n) < 1e-9) return '0';
+    const r = Math.round(n * 100) / 100;
+    return String(r).replace('.', ',');
+  }
+  function fmtSignTerm(val, isFirst = false, suffix = '') {
+    if (Math.abs(val) < 1e-9) return '';
+    const absV = Math.abs(val);
+    const numStr = (suffix && absV === 1) ? '' : fmtNum(absV);
+    if (isFirst) {
+      return (val < 0 ? '−' : '') + numStr + suffix;
+    }
+    return (val < 0 ? ' − ' : ' + ') + numStr + suffix;
+  }
+  function generateUnique(key, generatorFn, sigFn) {
+    if (!usedSignatures[key]) usedSignatures[key] = new Set();
+    const seen = usedSignatures[key];
+    let candidate = null;
+    for (let attempt = 0; attempt < 45; attempt++) {
+      candidate = generatorFn();
+      const sig = sigFn(candidate);
+      if (!seen.has(sig)) {
+        seen.add(sig);
+        return candidate;
+      }
+    }
+    seen.clear();
+    seen.add(sigFn(candidate));
+    return candidate;
+  }
+
+  /* Format linear equation side with semantic colors: ax + b */
+  function formatSideHTML(a, b) {
+    const parts = [];
+    if (a !== 0) {
+      const aStr = a === 1 ? 'x' : a === -1 ? '−x' : `${a}x`;
+      parts.push(`<span class="tok-x">${aStr}</span>`);
+    }
+    if (b !== 0 || parts.length === 0) {
+      if (parts.length === 0) {
+        parts.push(`<span class="${b < 0 ? 'tok-neg' : 'tok-c'}">${b < 0 ? '−' + Math.abs(b) : b}</span>`);
+      } else {
+        const sign = b > 0 ? ' + ' : ' − ';
+        const cls = b > 0 ? 'tok-c' : 'tok-neg';
+        parts.push(`${sign}<span class="${cls}">${Math.abs(b)}</span>`);
+      }
+    }
+    return parts.join('');
+  }
+
+  function formatEquationHTML(lx, lc, rx, rc) {
+    return `${formatSideHTML(lx, lc)}<span class="tok-eq">=</span>${formatSideHTML(rx, rc)}`;
+  }
+
+  /* ============================================================
+     3. CURRICULUM METADATA & PARAMETRIC GENERATORS (18 PHASES)
+     ============================================================ */
+  const GRADE_META = {
+    grade9: {
+      name: '9º Ano',
+      next: 'em1',
+      tagClass: '',
+      skills: [
+        'Regra de Ouro da Balança (operações equivalentes nos 2 lados)',
+        'Resolução de equações de 2 passos (ax + b = c)',
+        'Incógnita nos dois lados da igualdade (ax + b = dx + e)',
+        'Tradutor de Problemas reais em linguagem algébrica',
+        'Equação do 2º Grau com Soma, Produto, Bhaskara e parábola'
+      ]
+    },
+    em1: {
+      name: '1º EM',
+      next: 'enem',
+      tagClass: 'em1',
+      skills: [
+        'Função Afim f(x) = ax + b: inclinação (a) e intercepto Y (b)',
+        'Funções crescentes (a > 0) e decrescentes (a < 0)',
+        'Determinação de reta a partir de 2 pontos (a = Δy / Δx)',
+        'Função Quadrática: concavidade (a) e translação vertical (c)',
+        'Domínio do vértice (xᵥ, yᵥ) e portais das raízes da parábola'
+      ]
+    },
+    enem: {
+      name: 'ENEM',
+      next: null,
+      tagClass: 'enem',
+      skills: [
+        'Comparação de planos e ponto de interseção de funções',
+        'Otimização de lucro máximo usando xᵥ = −b / (2a)',
+        'Problemas geométricos de área máxima com yᵥ',
+        'Ponto de equilíbrio financeiro (Receita = Custo)',
+        'Taxa de variação linear e leitura avançada de gráficos',
+        'Trajetórias parabólicas: altura máxima e alcance total'
+      ]
+    }
+  };
+
+  /* -------------------- 9º ANO GENERATORS -------------------- */
+  function buildGrade9Phase(phaseIdx) {
+    const key = `g9_p${phaseIdx}`;
+    if (phaseIdx === 0) {
+      // Phase 1: x + b = c or x - b = c
+      const p = generateUnique(key, () => {
+        const x = randInt(3, 13);
+        const sign = pick([1, 1, -1]);
+        const b = randInt(2, 9);
+        const c = x + sign * b;
+        if (c < 2 || c > 22) return { x: 7, b: 4, sign: 1, c: 11 };
+        return { x, b: sign * b, c };
+      }, d => `${d.x}_${d.b}`);
+      return {
+        mode: 'balance',
+        tag: '9º ANO · FASE 1',
+        heading: 'Equilíbrio Básico na Balança',
+        missionTitle: 'Descubra quanto pesa o cristal azul x',
+        missionText: 'A balança está perfeitamente equilibrada. Escolha uma operação nos dois pratos para deixar o cristal x sozinho!',
+        hint: p.b > 0
+          ? `Como há +${p.b} junto do x, retire ${p.b} dos dois lados (−${p.b} nos 2 lados).`
+          : `Como há −${Math.abs(p.b)} junto do x, some ${Math.abs(p.b)} nos dois lados (+${Math.abs(p.b)} nos 2 lados).`,
+        init: { lx: 1, lc: p.b, rx: 0, rc: p.c },
+        solutionX: p.x
+      };
+    }
+
+    if (phaseIdx === 1) {
+      // Phase 2: ax + b = c or ax - b = c
+      const p = generateUnique(key, () => {
+        const a = randInt(2, 5);
+        const x = randInt(2, 8);
+        const sign = pick([1, -1]);
+        const bMag = randInt(2, 10);
+        const b = sign * bMag;
+        const c = a * x + b;
+        if (c < 3 || c > 40) return { a: 3, b: 4, c: 19, x: 5 };
+        return { a, b, c, x };
+      }, d => `${d.a}_${d.b}_${d.x}`);
+      return {
+        mode: 'balance',
+        tag: '9º ANO · FASE 2',
+        heading: 'Equação em Dois Passos',
+        missionTitle: 'Isole x em duas jogadas limpas',
+        missionText: 'Primeiro remova o peso solto que acompanha os cristais x. Depois, divida os dois pratos igualmente!',
+        hint: `Passo 1: aplique ${p.b > 0 ? '−' + p.b : '+' + Math.abs(p.b)} nos 2 lados. Passo 2: divida os 2 lados por ${p.a}.`,
+        init: { lx: p.a, lc: p.b, rx: 0, rc: p.c },
+        solutionX: p.x
+      };
+    }
+
+    if (phaseIdx === 2) {
+      // Phase 3: ax + b = dx + e
+      const p = generateUnique(key, () => {
+        const d = randInt(1, 3);
+        const diff = randInt(2, 4);
+        const a = d + diff;
+        const x = randInt(2, 7);
+        const b = randInt(2, 9);
+        const e = diff * x + b;
+        return { a, b, d, e, x };
+      }, d => `${d.a}_${d.b}_${d.d}_${d.x}`);
+      return {
+        mode: 'balance',
+        tag: '9º ANO · FASE 3',
+        heading: 'Cristais x nos Dois Pratos',
+        missionTitle: 'Junte todos os cristais x no prato esquerdo',
+        missionText: 'Agora existem cristais x dos dois lados! Retire a mesma quantidade de cristais x dos dois pratos primeiro.',
+        hint: `Comece aplicando −${p.d}x nos 2 lados para eliminar o ${p.d}x da direita.`,
+        init: { lx: p.a, lc: p.b, rx: p.d, rc: p.e },
+        solutionX: p.x
+      };
+    }
+
+    if (phaseIdx === 3) {
+      // Phase 4: Tradutor de Problemas I (ax + b = c)
+      const templates = [
+        (a, b, c) => ({
+          story: `Um app de entregas cobra <strong>R$ ${b} de taxa fixa</strong> mais <strong>R$ ${a} por quilômetro</strong> rodado. A corrida fechou em <strong>R$ ${c}</strong>. Quantos quilômetros (<strong>x</strong>) foram percorridos?`,
+          unit: 'km',
+          labelA: 'Valor por km',
+          labelB: 'Taxa fixa',
+          labelC: 'Total pago'
+        }),
+        (a, b, c) => ({
+          story: `Uma gráfica cobra <strong>R$ ${b} pela arte</strong> mais <strong>R$ ${a} por camiseta</strong> estampada. A turma pagou <strong>R$ ${c}</strong> no total. Quantas camisetas (<strong>x</strong>) foram feitas?`,
+          unit: 'camisetas',
+          labelA: 'Preço/camiseta',
+          labelB: 'Custo fixo',
+          labelC: 'Total pago'
+        }),
+        (a, b, c) => ({
+          story: `Um estacionamento no centro cobra <strong>R$ ${b} de entrada</strong> mais <strong>R$ ${a} por hora</strong>. Ao sair, Carla pagou <strong>R$ ${c}</strong>. Quantas horas (<strong>x</strong>) o carro ficou lá?`,
+          unit: 'horas',
+          labelA: 'Valor/hora',
+          labelB: 'Entrada fixa',
+          labelC: 'Total pago'
+        })
+      ];
+      const p = generateUnique(key, () => {
+        const a = randInt(3, 6);
+        const x = randInt(3, 8);
+        let b = randInt(4, 12);
+        while (b === a) b = randInt(4, 12);
+        const c = a * x + b;
+        const tplIdx = randInt(0, templates.length - 1);
+        return { a, b, c, x, tplIdx };
+      }, d => `${d.a}_${d.b}_${d.x}_${d.tplIdx}`);
+      const tpl = templates[p.tplIdx](p.a, p.b, p.c);
+      let distractor4 = p.a + p.b;
+      if (distractor4 === p.c) distractor4 = p.c + p.a;
+      return {
+        mode: 'translator',
+        sign: '+',
+        tag: '9º ANO · FASE 4',
+        heading: 'Tradutor de Problemas I',
+        missionTitle: 'Traduza o problema e resolva na balança',
+        missionText: 'Etapa 1: encaixe os valores corretos nos espaços da equação. Etapa 2: resolva a equação na balança viva!',
+        hint: `O número que se repete a cada unidade (${p.a}) multiplica o x. O valor fixo (${p.b}) soma sozinho, e o total (${p.c}) fica depois do =.`,
+        story: tpl.story,
+        unit: tpl.unit,
+        labels: [tpl.labelA, tpl.labelB, tpl.labelC],
+        targetSlots: [p.a, p.b, p.c],
+        distractor: distractor4,
+        init: { lx: p.a, lc: p.b, rx: 0, rc: p.c },
+        solutionX: p.x
+      };
+    }
+
+    if (phaseIdx === 4) {
+      // Phase 5: Tradutor de Problemas II (ax - b = c)
+      const templates = [
+        (a, b, c) => ({
+          story: `Você comprou <strong>${a} ingressos iguais</strong> de cinema, aplicou um <strong>cupom de R$ ${b} de desconto</strong> e pagou <strong>R$ ${c}</strong> no caixa. Qual era o preço original (<strong>x</strong>) de cada ingresso?`,
+          unit: 'reais',
+          labelA: 'Qtd. ingressos',
+          labelB: 'Desconto (−)',
+          labelC: 'Total pago'
+        }),
+        (a, b, c) => ({
+          story: `Lucas guardou a mesma quantia (<strong>x</strong>) durante <strong>${a} semanas</strong>, gastou <strong>R$ ${b}</strong> em um lanche e ainda ficou com <strong>R$ ${c}</strong>. Quanto ele guardou por semana?`,
+          unit: 'reais',
+          labelA: 'Nº de semanas',
+          labelB: 'Gasto (−)',
+          labelC: 'Saldo final'
+        }),
+        (a, b, c) => ({
+          story: `Uma padaria produziu <strong>${a} fornadas iguais</strong> com <strong>x</strong> pães cada. Separou <strong>${b} pães</strong> para doação e vendeu os <strong>${c} pães</strong> restantes. Quantos pães havia em cada fornada?`,
+          unit: 'pães',
+          labelA: 'Fornadas',
+          labelB: 'Retirados (−)',
+          labelC: 'Restantes'
+        })
+      ];
+      const p = generateUnique(key, () => {
+        for (let tries = 0; tries < 20; tries++) {
+          const a = randInt(2, 5);
+          const x = randInt(5, 10);
+          const b = randInt(3, 10);
+          const c = a * x - b;
+          if (b !== a && c >= 6 && c !== b && c !== a) {
+            return { a, b, c, x, tplIdx: randInt(0, templates.length - 1) };
+          }
+        }
+        return { a: 3, b: 5, c: 19, x: 8, tplIdx: 0 };
+      }, d => `${d.a}_${d.b}_${d.x}_${d.tplIdx}`);
+      const tpl = templates[p.tplIdx](p.a, p.b, p.c);
+      let distractor5 = p.a + p.b;
+      if (distractor5 === p.c) distractor5 = p.c + p.b;
+      return {
+        mode: 'translator',
+        sign: '-',
+        tag: '9º ANO · FASE 5',
+        heading: 'Tradutor de Problemas II',
+        missionTitle: 'Monte a equação com desconto/retirada',
+        missionText: 'Atenção ao sinal de menos! Monte a equação nos espaços e depois neutralize o bloco negativo na balança.',
+        hint: `Quantas vezes x se repete vai antes do x (${p.a}). O desconto/retirada (${p.b}) vai depois do sinal de −.`,
+        story: tpl.story,
+        unit: tpl.unit,
+        labels: [tpl.labelA, tpl.labelB, tpl.labelC],
+        targetSlots: [p.a, p.b, p.c],
+        distractor: distractor5,
+        init: { lx: p.a, lc: -p.b, rx: 0, rc: p.c },
+        solutionX: p.x
+      };
+    }
+
+    // Phase 6: Chefão 9º Ano — Equação do 2º Grau Visual (x² + bx + c = 0)
+    const p = generateUnique(key, () => {
+      const pairs = [
+        [1, 4], [1, 5], [2, 3], [2, 4], [2, 5], [3, 4], [3, 5],
+        [-2, 3], [-3, 4], [-2, 5], [-4, 2], [-3, 2], [-4, -1], [-3, -2], [-5, 1]
+      ];
+      const [r1, r2] = pick(pairs);
+      const b = -(r1 + r2);
+      const c = r1 * r2;
+      return { r1, r2, b, c };
+    }, d => `${d.r1}_${d.r2}`);
+    const eqTxt = `x²${fmtSignTerm(p.b, false, 'x')}${fmtSignTerm(p.c, false)} = 0`;
+    return {
+      mode: 'quad9',
+      tag: '9º ANO · CHEFÃO',
+      isBoss: true,
+      heading: 'Chefão: Equação do 2º Grau Visual',
+      missionTitle: `Encontre as duas raízes de ${eqTxt}`,
+      missionText: 'Ajuste x₁ e x₂ até que os dois pontos iluminem onde a parábola corta o eixo X (onde y = 0). Use Soma e Produto ou Bhaskara!',
+      hint: `Procure dois números cuja SOMA seja −b = ${-p.b} e cujo PRODUTO seja c = ${p.c}. O discriminante é Δ = (${p.b})² − 4·1·(${p.c}) = ${p.b * p.b - 4 * p.c}.`,
+      r1: p.r1,
+      r2: p.r2,
+      b: p.b,
+      c: p.c,
+      eqTxt
+    };
+  }
+
+  /* -------------------- 1º EM GENERATORS (MARBLESLIDES) -------------------- */
+  function buildEm1Phase(phaseIdx) {
+    const key = `em1_p${phaseIdx}`;
+
+    if (phaseIdx === 0) {
+      // Phase 1: f(x) = ax + b (crescente, a > 0)
+      const p = generateUnique(key, () => {
+        const a = pick([1, 2, 0.5]);
+        const b = pick([-3, -2, -1, 1, 2, 3]);
+        return { a, b };
+      }, d => `${d.a}_${d.b}`);
+      const xs = p.a === 2 ? [-2, 0, 2] : [-4, 0, 4];
+      const stars = xs
+        .map(x => ({ x, y: p.a * x + p.b }))
+        .filter(pt => Math.abs(pt.y) <= 6);
+      if (stars.length < 3) {
+        stars.length = 0;
+        [-2, 0, 1].forEach(x => stars.push({ x, y: p.a * x + p.b }));
+      }
+      return {
+        mode: 'marbles',
+        fnType: 'linear',
+        tag: '1º EM · FASE 1',
+        heading: 'Trilho Linear: Inclinação e Altura',
+        missionTitle: 'Ajuste a e b para coletar todas as estrelas',
+        missionText: 'Na função afim f(x) = a·x + b, o coeficiente a controla a inclinação da rampa e b define onde a reta corta o eixo Y.',
+        hint: `Olhe onde a estrela do meio cruza o eixo Y (x = 0): esse é o valor de b = ${fmtNum(p.b)}. Depois ajuste a inclinação a = ${fmtNum(p.a)}!`,
+        target: { a: p.a, b: p.b, c: 0 },
+        startParams: { a: 1, b: p.b === 0 ? 2 : 0, c: 0 },
+        ranges: {
+          a: { min: -3, max: 3, step: 0.5 },
+          b: { min: -5, max: 5, step: 1 }
+        },
+        stars,
+        showCoords: false
+      };
+    }
+
+    if (phaseIdx === 1) {
+      // Phase 2: f(x) = ax + b (decrescente, a < 0)
+      const p = generateUnique(key, () => {
+        const a = pick([-1, -2, -0.5]);
+        const b = pick([-2, -1, 1, 2, 3, 4]);
+        return { a, b };
+      }, d => `${d.a}_${d.b}`);
+      const xs = p.a === -2 ? [-1, 0, 2] : [-4, 0, 4];
+      const stars = xs.map(x => ({ x, y: p.a * x + p.b }));
+      return {
+        mode: 'marbles',
+        fnType: 'linear',
+        tag: '1º EM · FASE 2',
+        heading: 'Função Decrescente (a < 0)',
+        missionTitle: 'Inverta a inclinação para descer o trilho',
+        missionText: 'As estrelas descem da esquerda para a direita! Quando a é negativo, a função afim é decrescente.',
+        hint: `A reta corta o eixo Y em y = ${fmtNum(p.b)} (logo b = ${fmtNum(p.b)}). Para cada +1 em x, y varia ${fmtNum(p.a)}, então a = ${fmtNum(p.a)}.`,
+        target: { a: p.a, b: p.b, c: 0 },
+        startParams: { a: 1, b: 0, c: 0 },
+        ranges: {
+          a: { min: -3, max: 3, step: 0.5 },
+          b: { min: -5, max: 5, step: 1 }
+        },
+        stars,
+        showCoords: false
+      };
+    }
+
+    if (phaseIdx === 2) {
+      // Phase 3: Reta por 2 Pontos
+      const p = generateUnique(key, () => {
+        const a = pick([-2, -1, 1, 2]);
+        const b = pick([-3, -2, -1, 1, 2, 3]);
+        const x1 = pick([-2, -1, 1]);
+        const dx = 2;
+        const x2 = x1 + dx;
+        const y1 = a * x1 + b;
+        const y2 = a * x2 + b;
+        if (Math.abs(y1) > 6 || Math.abs(y2) > 6) {
+          return { a: 2, b: -1, x1: -1, y1: -3, x2: 2, y2: 3 };
+        }
+        return { a, b, x1, y1, x2, y2 };
+      }, d => `${d.a}_${d.b}_${d.x1}`);
+      const x3 = (p.x1 + p.x2) / 2;
+      const stars = [
+        { x: p.x1, y: p.y1, label: `A(${p.x1}, ${p.y1})` },
+        { x: x3, y: p.a * x3 + p.b },
+        { x: p.x2, y: p.y2, label: `B(${p.x2}, ${p.y2})` }
+      ];
+      return {
+        mode: 'marbles',
+        fnType: 'linear',
+        tag: '1º EM · FASE 3',
+        heading: 'Reta Passando por 2 Pontos',
+        missionTitle: `Ligue A(${p.x1}, ${p.y1}) até B(${p.x2}, ${p.y2})`,
+        missionText: `Calcule a taxa de variação a = (y₂ − y₁) / (x₂ − x₁) e descubra o coeficiente linear b para a esfera atravessar A e B!`,
+        hint: `a = (${p.y2} − (${p.y1})) / (${p.x2} − (${p.x1})) = ${p.y2 - p.y1} / ${p.x2 - p.x1} = ${p.a}. Substituindo A: ${p.y1} = ${p.a}·(${p.x1}) + b ⇒ b = ${p.b}.`,
+        target: { a: p.a, b: p.b, c: 0 },
+        startParams: { a: p.a > 0 ? -1 : 1, b: 0, c: 0 },
+        ranges: {
+          a: { min: -3, max: 3, step: 0.5 },
+          b: { min: -5, max: 5, step: 1 }
+        },
+        stars,
+        showCoords: true
+      };
+    }
+
+    if (phaseIdx === 3) {
+      // Phase 4: Parábola e Concavidade f(x) = a·x² + c
+      const p = generateUnique(key, () => {
+        const a = pick([0.5, -0.5, 1, -1]);
+        const c = a > 0 ? pick([-4, -3, -2, -1]) : pick([1, 2, 3, 4]);
+        return { a, c };
+      }, d => `${d.a}_${d.c}`);
+      const dx = Math.abs(p.a) === 0.5 ? 2 : 2;
+      const stars = [
+        { x: -dx, y: p.a * dx * dx + p.c },
+        { x: 0, y: p.c, isVertex: true, label: `V(0, ${p.c})` },
+        { x: dx, y: p.a * dx * dx + p.c }
+      ];
+      return {
+        mode: 'marbles',
+        fnType: 'quad_ac',
+        tag: '1º EM · FASE 4',
+        heading: 'Parábola: Concavidade e Altura',
+        missionTitle: 'Molde a parábola f(x) = a·x² + c',
+        missionText: 'O sinal de a define a concavidade (a > 0 abre para cima; a < 0 abre para baixo), e c desloca o vértice no eixo Y.',
+        hint: `O vértice está em (0, ${p.c}), então c = ${p.c}. As pontas abrem para ${p.a > 0 ? 'cima (a > 0)' : 'baixo (a < 0)'} com a = ${fmtNum(p.a)}.`,
+        target: { a: p.a, b: 0, c: p.c },
+        startParams: { a: p.a > 0 ? -1 : 1, b: 0, c: 0 },
+        ranges: {
+          a: { min: -2, max: 2, step: 0.5 },
+          c: { min: -5, max: 5, step: 1 }
+        },
+        stars,
+        showCoords: true
+      };
+    }
+
+    if (phaseIdx === 4) {
+      // Phase 5: Deslocando o Vértice f(x) = a·x² + b·x + c
+      const p = generateUnique(key, () => {
+        const a = pick([0.5, -0.5, 1, -1]);
+        const xv = Math.abs(a) === 0.5 ? pick([-2, 2]) : pick([-2, -1, 1, 2]);
+        const yv = a > 0 ? pick([-3, -2, -1]) : pick([1, 2, 3]);
+        const b = -2 * a * xv;
+        const c = a * xv * xv + yv;
+        if (Math.abs(b) > 4 || Math.abs(c) > 5 || Math.abs(c - Math.round(c)) > 1e-6) {
+          return { a: 0.5, b: -2, c: 0, xv: 2, yv: -2 };
+        }
+        return { a, b, c, xv, yv };
+      }, d => `${d.a}_${d.xv}_${d.yv}`);
+      const stars = [
+        { x: p.xv - 2, y: p.a * 4 + p.yv },
+        { x: p.xv, y: p.yv, isVertex: true, label: `V(${p.xv}, ${p.yv})` },
+        { x: p.xv + 2, y: p.a * 4 + p.yv }
+      ];
+      return {
+        mode: 'marbles',
+        fnType: 'quad_full',
+        tag: '1º EM · FASE 5',
+        heading: 'Deslocando o Vértice da Parábola',
+        missionTitle: `Acerte a coroa no vértice V(${p.xv}, ${p.yv})`,
+        missionText: 'Use a, b e c para posicionar o vértice exatamente na estrela coroa! Acompanhe xᵥ = −b / (2a) ao vivo no Caderno.',
+        hint: `Com a = ${fmtNum(p.a)} e xᵥ = ${p.xv}, temos b = −2·a·xᵥ = ${fmtNum(p.b)}. Depois ajuste c = ${fmtNum(p.c)} para o vértice bater em yᵥ = ${p.yv}.`,
+        target: { a: p.a, b: p.b, c: p.c },
+        startParams: { a: p.a, b: 0, c: 0 },
+        ranges: {
+          a: { min: -1.5, max: 1.5, step: 0.5 },
+          b: { min: -5, max: 5, step: 1 },
+          c: { min: -5, max: 5, step: 1 }
+        },
+        stars,
+        showCoords: true
+      };
+    }
+
+    // Phase 6: Chefão 1º EM — Portais das Raízes e Vértice
+    const p = generateUnique(key, () => {
+      const configs = [
+        { r1: -2, r2: 2, a: 1 },
+        { r1: -2, r2: 2, a: -1 },
+        { r1: -3, r2: 1, a: 1 },
+        { r1: -1, r2: 3, a: -1 },
+        { r1: 0, r2: 4, a: 1 },
+        { r1: -4, r2: 0, a: -1 },
+        { r1: -1, r2: 3, a: 0.5 },
+        { r1: -3, r2: 1, a: -0.5 },
+        { r1: -2, r2: 4, a: 0.5 },
+        { r1: -4, r2: 2, a: -0.5 }
+      ];
+      const cfg = pick(configs);
+      const b = -cfg.a * (cfg.r1 + cfg.r2);
+      const c = cfg.a * cfg.r1 * cfg.r2;
+      const xv = (cfg.r1 + cfg.r2) / 2;
+      const yv = cfg.a * (xv - cfg.r1) * (xv - cfg.r2);
+      return { ...cfg, b, c, xv, yv };
+    }, d => `${d.r1}_${d.r2}_${d.a}`);
+
+    const stars = [
+      { x: p.r1, y: 0, isRoot: true, label: `Raiz (${p.r1}, 0)` },
+      { x: p.xv, y: p.yv, isVertex: true, label: `V(${p.xv}, ${fmtNum(p.yv)})` },
+      { x: p.r2, y: 0, isRoot: true, label: `Raiz (${p.r2}, 0)` }
+    ];
+    return {
+      mode: 'marbles',
+      fnType: 'quad_full',
+      tag: '1º EM · CHEFÃO',
+      isBoss: true,
+      heading: 'Chefão: Portais das Raízes e Vértice',
+      missionTitle: `Cruze as raízes ${p.r1} e ${p.r2} e o vértice V(${p.xv}, ${fmtNum(p.yv)})`,
+      missionText: 'Desafio final de Funções! Ajuste a, b e c para a esfera atravessar os dois portais das raízes no eixo X e a coroa do vértice.',
+      hint: `A forma fatorada ajuda: f(x) = a·(x − (${p.r1}))·(x − (${p.r2})). Com a = ${fmtNum(p.a)}, chegamos em b = ${fmtNum(p.b)} e c = ${fmtNum(p.c)}.`,
+      target: { a: p.a, b: p.b, c: p.c },
+      startParams: { a: p.a > 0 ? -0.5 : 0.5, b: 0, c: 0 },
+      ranges: {
+        a: { min: -1.5, max: 1.5, step: 0.5 },
+        b: { min: -5, max: 5, step: 0.5 },
+        c: { min: -5, max: 5, step: 0.5 }
+      },
+      stars,
+      showCoords: true
+    };
+  }
+
+  /* -------------------- ENEM GENERATORS (6 REAL MISSIONS) -------------------- */
+  function buildEnemPhase(phaseIdx) {
+    const key = `enem_p${phaseIdx}`;
+
+    if (phaseIdx === 0) {
+      // Phase 1: Comparação de Planos (Interseção de 2 Retas)
+      const p = generateUnique(key, () => {
+        const xStar = randInt(5, 14);
+        const a2 = randInt(2, 5);
+        const diff = randInt(2, 5);
+        const a1 = a2 + diff;
+        const b1 = randInt(10, 30);
+        const b2 = b1 + diff * xStar;
+        const yStar = a1 * xStar + b1;
+        return { a1, b1, a2, b2, xStar, yStar };
+      }, d => `${d.a1}_${d.b1}_${d.xStar}`);
+      return {
+        mode: 'enem',
+        enemType: 'plans',
+        tag: 'ENEM · FASE 1',
+        heading: 'Comparação de Planos (Interseção)',
+        missionTitle: 'Quando os dois planos custam exatamente o mesmo?',
+        missionText: `Uma operadora oferece dois planos de internet móvel: Plano A cobra R$ ${p.b1} fixos + R$ ${p.a1} por GB extra; Plano B cobra R$ ${p.b2} fixos + R$ ${p.a2} por GB extra. Mova o cursor no gráfico ou resolva f(x) = g(x) para achar a quantidade x de GB em que os custos se igualam.`,
+        formulaPill: `Plano A: f(x) = ${p.a1}x + ${p.b1}  |  Plano B: g(x) = ${p.a2}x + ${p.b2}`,
+        hint: `Iguale as duas funções: ${p.a1}x + ${p.b1} = ${p.a2}x + ${p.b2} ⇒ ${p.a1 - p.a2}x = ${p.b2 - p.b1}.`,
+        data: p,
+        probe: { min: 0, max: Math.ceil(p.xStar * 1.8), step: 1, val: Math.max(1, Math.floor(p.xStar * 0.4)), label: 'Explorar consumo (GB)' },
+        inputs: [{ id: 'ans1', label: 'Quantidade de GB (x) no equilíbrio:', placeholder: 'Ex: 8', expected: p.xStar }],
+        steps: [
+          { title: '1. Modelar as duas funções', math: `A(x) = ${p.a1}x + ${p.b1}   e   B(x) = ${p.a2}x + ${p.b2}` },
+          { title: '2. Igualar A(x) = B(x)', math: `${p.a1}x + ${p.b1} = ${p.a2}x + ${p.b2}  ⇒  (${p.a1} − ${p.a2})x = ${p.b2} − ${p.b1}` },
+          { title: '3. Encontrar a interseção', math: `${p.a1 - p.a2}x = ${p.b2 - p.b1}  ⇒  x = ${p.xStar} GB  (custo R$ ${p.yStar})` }
+        ]
+      };
+    }
+
+    if (phaseIdx === 1) {
+      // Phase 2: Lucro Máximo (xv = -b / 2a)
+      const p = generateUnique(key, () => {
+        const a = pick([1, 2, 5]);
+        const xv = randInt(4, 12);
+        const b = 2 * a * xv;
+        const c = a * randInt(2, Math.max(3, Math.floor(xv * xv * 0.45)));
+        const yv = a * xv * xv - c;
+        return { a, b, c, xv, yv };
+      }, d => `${d.a}_${d.xv}_${d.c}`);
+      return {
+        mode: 'enem',
+        enemType: 'profit',
+        tag: 'ENEM · FASE 2',
+        heading: 'Otimização de Lucro Máximo',
+        missionTitle: 'Qual produção x maximiza o lucro da empresa?',
+        missionText: `O lucro mensal (em milhares de reais) de uma fábrica brasileira é dado por L(x) = −${p.a}x² + ${p.b}x − ${p.c}, onde x é o número de lotes vendidos. Qual quantidade x de lotes gera o LUCRO MÁXIMO?`,
+        formulaPill: `L(x) = −${p.a}x² + ${p.b}x − ${p.c}`,
+        hint: `Como a = −${p.a} < 0, o ponto de máximo é o vértice! Calcule xᵥ = −b / (2a) = −${p.b} / (2·(−${p.a})).`,
+        data: p,
+        probe: { min: 0, max: p.xv * 2, step: 1, val: Math.max(1, Math.floor(p.xv * 0.4)), label: 'Testar lotes vendidos (x)' },
+        inputs: [{ id: 'ans1', label: 'Quantidade de lotes (xᵥ) de lucro máximo:', placeholder: 'Ex: 6', expected: p.xv }],
+        steps: [
+          { title: '1. Identificar coeficientes', math: `a = −${p.a},   b = ${p.b},   c = −${p.c}` },
+          { title: '2. Aplicar a fórmula do xᵥ', math: `xᵥ = −b / (2a) = −${p.b} / (2 · (−${p.a})) = −${p.b} / (−${2 * p.a})` },
+          { title: '3. Resultado ótimo', math: `xᵥ = ${p.xv} lotes   (lucro máximo yᵥ = R$ ${p.yv} mil)` }
+        ]
+      };
+    }
+
+    if (phaseIdx === 2) {
+      // Phase 3: Área Máxima com Cerca (3 lados contra um muro => A(x) = -2x² + Px)
+      const p = generateUnique(key, () => {
+        const P = pick([24, 32, 40, 48, 60, 80]);
+        const xv = P / 4;
+        const ySide = P - 2 * xv;
+        const yv = xv * ySide;
+        return { P, xv, ySide, yv };
+      }, d => `${d.P}`);
+      return {
+        mode: 'enem',
+        enemType: 'fence',
+        tag: 'ENEM · FASE 3',
+        heading: 'Área Máxima com Cerca (yᵥ)',
+        missionTitle: 'Qual é a ÁREA MÁXIMA que a cerca consegue fechar?',
+        missionText: `Um produtor rural dispõe de ${p.P} metros de cerca para fechar uma horta retangular aproveitando um muro já existente (cerca em apenas 3 lados: dois lados x e um lado paralelo ao muro). Arraste x para ver a horta mudar e calcule a ÁREA MÁXIMA (m²)!`,
+        formulaPill: `Perímetro cercado: 2x + y = ${p.P}  ⇒  A(x) = x·(${p.P} − 2x) = −2x² + ${p.P}x`,
+        hint: `Primeiro ache xᵥ = −${p.P} / (2·(−2)) = ${p.xv} m. Depois substitua em A(xᵥ) para encontrar a ÁREA MÁXIMA yᵥ!`,
+        data: p,
+        probe: { min: 1, max: p.P / 2 - 1, step: 1, val: Math.max(2, Math.floor(p.xv * 0.5)), label: 'Ajustar largura x (metros)' },
+        inputs: [{ id: 'ans1', label: 'Área Máxima possível (m²):', placeholder: 'Ex: 200', expected: p.yv }],
+        steps: [
+          { title: '1. Montar a função Área', math: `y = ${p.P} − 2x   ⇒   A(x) = x(${p.P} − 2x) = −2x² + ${p.P}x` },
+          { title: '2. Achar a largura ótima xᵥ', math: `xᵥ = −${p.P} / (2 · (−2)) = ${p.xv} m   (comprimento y = ${p.ySide} m)` },
+          { title: '3. Calcular a área máxima yᵥ', math: `A(${p.xv}) = ${p.xv} · ${p.ySide} = ${p.yv} m²` }
+        ]
+      };
+    }
+
+    if (phaseIdx === 3) {
+      // Phase 4: Ponto de Equilíbrio Financeiro (Receita = Custo)
+      const p = generateUnique(key, () => {
+        const cv = randInt(4, 12);
+        const margin = pick([4, 5, 6, 8, 10]);
+        const price = cv + margin;
+        const xStar = randInt(10, 35);
+        const cf = margin * xStar;
+        const revStar = price * xStar;
+        return { cv, price, margin, cf, xStar, revStar };
+      }, d => `${d.cv}_${d.price}_${d.xStar}`);
+      return {
+        mode: 'enem',
+        enemType: 'breakeven',
+        tag: 'ENEM · FASE 4',
+        heading: 'Ponto de Equilíbrio (Receita vs Custo)',
+        missionTitle: 'Quantas unidades zeram o prejuízo?',
+        missionText: `Uma cafeteria artesanal tem custo fixo mensal de R$ ${p.cf} e gasta R$ ${p.cv} de ingredientes por bolo. Cada bolo é vendido por R$ ${p.price}. Quantos bolos (x) precisam ser vendidos no mês para a Receita igualar o Custo (ponto de equilíbrio)?`,
+        formulaPill: `Custo: C(x) = ${p.cv}x + ${p.cf}  |  Receita: R(x) = ${p.price}x`,
+        hint: `Faça R(x) = C(x): ${p.price}x = ${p.cv}x + ${p.cf}. Cada bolo gera margem de R$ ${p.price} − R$ ${p.cv} = R$ ${p.margin} para cobrir o custo fixo.`,
+        data: p,
+        probe: { min: 0, max: Math.ceil(p.xStar * 1.7), step: 1, val: Math.max(2, Math.floor(p.xStar * 0.5)), label: 'Simular bolos vendidos (x)' },
+        inputs: [{ id: 'ans1', label: 'Bolos para atingir o equilíbrio (x):', placeholder: 'Ex: 20', expected: p.xStar }],
+        steps: [
+          { title: '1. Igualar Receita e Custo', math: `${p.price}x = ${p.cv}x + ${p.cf}` },
+          { title: '2. Subtrair o custo variável', math: `(${p.price} − ${p.cv})x = ${p.cf}   ⇒   ${p.margin}x = ${p.cf}` },
+          { title: '3. Ponto de equilíbrio', math: `x = ${p.cf} ÷ ${p.margin} = ${p.xStar} bolos   (R$ ${p.revStar})` }
+        ]
+      };
+    }
+
+    if (phaseIdx === 4) {
+      // Phase 5: Taxa de Variação & Leitura de Gráfico (Reservatório / Bateria)
+      const p = generateUnique(key, () => {
+        const rate = pick([4, 5, 6, 8, 10]); // drains `rate` per hour
+        const tZero = randInt(8, 16);
+        const v0 = rate * tZero;
+        const t1 = randInt(1, 3);
+        const t2 = t1 + randInt(3, 5);
+        const v1 = v0 - rate * t1;
+        const v2 = v0 - rate * t2;
+        return { rate, tZero, v0, t1, t2, v1, v2 };
+      }, d => `${d.rate}_${d.tZero}_${d.t1}`);
+      return {
+        mode: 'enem',
+        enemType: 'drain',
+        tag: 'ENEM · FASE 5',
+        heading: 'Taxa de Variação & Leitura de Gráfico',
+        missionTitle: 'Em qual instante t o reservatório chegará a zero?',
+        missionText: `Um reservatório de água esvazia a uma taxa linear constante. O sensor registrou ${p.v1} L após ${p.t1} h e ${p.v2} L após ${p.t2} h. Mantendo esse ritmo, em quantas horas (t) desde o início o reservatório ficará completamente vazio (V = 0)?`,
+        formulaPill: `Leituras: (${p.t1} h, ${p.v1} L)  e  (${p.t2} h, ${p.v2} L)`,
+        hint: `Calcule a taxa de queda por hora: ΔV / Δt = (${p.v2} − ${p.v1}) / (${p.t2} − ${p.t1}) = −${p.rate} L/h. Descubra o volume inicial V₀ = ${p.v0} L e faça V(t) = 0.`,
+        data: p,
+        probe: { min: 0, max: p.tZero + 2, step: 1, val: p.t2, label: 'Avançar relógio (horas)' },
+        inputs: [{ id: 'ans1', label: 'Instante t (em horas) em que V = 0:', placeholder: 'Ex: 12', expected: p.tZero }],
+        steps: [
+          { title: '1. Calcular a taxa constante a', math: `a = (${p.v2} − ${p.v1}) / (${p.t2} − ${p.t1}) = −${p.rate} L/h` },
+          { title: '2. Encontrar o volume inicial V₀', math: `${p.v1} = −${p.rate}·(${p.t1}) + V₀   ⇒   V₀ = ${p.v0} L` },
+          { title: '3. Zerar a função V(t) = 0', math: `${p.v0} − ${p.rate}t = 0   ⇒   t = ${p.v0} ÷ ${p.rate} = ${p.tZero} horas` }
+        ]
+      };
+    }
+
+    // Phase 6: Chefão ENEM — Lançamento Parabólico (Altura Máxima + Volta ao Solo)
+    const p = generateUnique(key, () => {
+      const tv = pick([2, 3, 4, 5]);
+      const b = 10 * tv; // h(t) = -5t² + bt
+      const hMax = 5 * tv * tv;
+      const tSolo = 2 * tv;
+      return { a: -5, b, tv, hMax, tSolo };
+    }, d => `${d.tv}`);
+    return {
+      mode: 'enem',
+      enemType: 'projectile',
+      tag: 'ENEM · CHEFÃO',
+      isBoss: true,
+      heading: 'Chefão ENEM: Trajetória Parabólica',
+      missionTitle: 'Calcule a altura máxima e o tempo total de voo',
+      missionText: `Um foguete estudantil é lançado verticalmente do solo seguindo h(t) = −5t² + ${p.b}t (altura h em metros, tempo t em segundos). Descubra a ALTURA MÁXIMA atingida e o instante t em que ele volta ao solo!`,
+      formulaPill: `h(t) = −5t² + ${p.b}t`,
+      hint: `Para altura máxima, ache tᵥ = −${p.b} / (2·(−5)) = ${p.tv} s e calcule h(${p.tv}). Pela simetria da parábola (ou fatorando t(−5t + ${p.b}) = 0), ele volta ao solo em 2·tᵥ!`,
+      data: p,
+      probe: { min: 0, max: p.tSolo, step: 0.5, val: 1, label: 'Simular tempo de voo t (s)' },
+      inputs: [
+        { id: 'ans1', label: 'Altura máxima hₘáₓ (metros):', placeholder: 'Ex: 45', expected: p.hMax },
+        { id: 'ans2', label: 'Tempo de retorno ao solo (segundos):', placeholder: 'Ex: 6', expected: p.tSolo }
+      ],
+      steps: [
+        { title: '1. Tempo da altura máxima (tᵥ)', math: `tᵥ = −${p.b} / (2 · (−5)) = ${p.tv} s` },
+        { title: '2. Altura máxima (yᵥ)', math: `h(${p.tv}) = −5·(${p.tv})² + ${p.b}·(${p.tv}) = ${p.hMax} metros` },
+        { title: '3. Volta ao solo h(t) = 0', math: `t(−5t + ${p.b}) = 0   ⇒   t = 0 s  ou  t = ${p.tSolo} s` }
+      ]
+    };
+  }
+
+  /* ============================================================
+     4. APPLICATION STATE
+     ============================================================ */
+  const state = {
+    grade: 'grade9',
+    phase: 0,
+    xp: 0,
+    completed: {
+      grade9: [false, false, false, false, false, false],
+      em1: [false, false, false, false, false, false],
+      enem: [false, false, false, false, false, false]
+    },
+    level: null,
+    solved: false,
+
+    // Balance Scale State (9º Ano)
+    bal: {
+      lx: 0, lc: 0, rx: 0, rc: 0,
+      history: [],
+      angle: 0,
+      angVel: 0,
+      targetAngle: 0,
+      tiltLockUntil: 0,
+      flashColor: null,
+      flashUntil: 0,
+      particles: [],
+      popups: [],
+      chips: []
+    },
+
+    // Translator State (9º Ano Phases 4-5)
+    trans: {
+      stage: 'build', // 'build' | 'solve'
+      slots: [null, null, null],
+      activeSlot: 0
+    },
+
+    // Boss 9º Ano Quadratic State
+    q9: {
+      x1: -1,
+      x2: 2
+    },
+
+    // 1º EM Marbleslides State
+    em: {
+      a: 1, b: 0, c: 0,
+      rolling: false,
+      marble: null, // { x, y, trail: [], path: [], idx: 0 }
+      collected: [],
+      particles: []
+    },
+
+    // ENEM State
+    enem: {
+      probeVal: 0,
+      revealAnswer: false,
+      animT: 0
+    },
+
+    // Canvas & animation
+    canvas: null,
+    ctx: null,
+    w: 760,
+    h: 340,
+    lastTs: 0,
+    bannerTimer: null
+  };
+
+  /* ============================================================
+     5. DOM REFERENCES
+     ============================================================ */
+  const $ = id => document.getElementById(id);
+  const dom = {
+    phaseLabel: $('phase-label'),
+    phaseDots: $('phase-dots'),
+    hudXp: $('hud-xp'),
+    btnRefresh: $('btn-refresh'),
+    btnSound: $('btn-sound'),
+    stageTag: $('stage-tag'),
+    stageHeading: $('stage-heading'),
+    btnNewProblem: $('btn-new-problem'),
+    translatorBox: $('translator-box'),
+    canvasBox: $('canvas-box'),
+    scaleBanner: $('scale-banner'),
+    canvas: $('stage-canvas'),
+    controlsArea: $('controls-area'),
+    espelhoWrap: $('espelho-wrap'),
+    espelhoSubtitle: $('espelho-subtitle'),
+    espelhoPaper: $('espelho-paper'),
+    missionEyebrow: $('mission-eyebrow'),
+    missionStarsInfo: $('mission-stars-info'),
+    missionTitle: $('mission-title'),
+    missionText: $('mission-text'),
+    missionFormulaPill: $('mission-formula-pill'),
+    btnHint: $('btn-hint'),
+    hintBox: $('hint-box'),
+    diagCard: $('diag-card'),
+    diagHead: $('diag-head'),
+    diagBody: $('diag-body'),
+    diagCompare: $('diag-compare'),
+    nextCtaWrap: $('next-cta-wrap'),
+    cadernoSideTitle: $('caderno-side-title'),
+    cadernoSideBody: $('caderno-side-body'),
+    victoryModal: $('victory-modal'),
+    victoryTitle: $('victory-title'),
+    victorySub: $('victory-sub'),
+    skillsUnlocked: $('skills-unlocked'),
+    victoryActions: $('victory-actions')
+  };
+
+  /* ============================================================
+     6. LOAD GRADE & PHASE
+     ============================================================ */
+  function loadLevel(grade, phaseIdx) {
+    state.grade = grade;
+    state.phase = phaseIdx;
+    state.solved = false;
+
+    if (grade === 'grade9') state.level = buildGrade9Phase(phaseIdx);
+    else if (grade === 'em1') state.level = buildEm1Phase(phaseIdx);
+    else state.level = buildEnemPhase(phaseIdx);
+
+    const lv = state.level;
+
+    // Reset UI chrome
+    hideDiagnosis();
+    hideBanner();
+    dom.hintBox.classList.add('hidden');
+    dom.hintBox.textContent = lv.hint || '';
+    dom.btnHint.textContent = '💡 Ver dica estratégica';
+
+    // Update top header pills & dots
+    document.querySelectorAll('.grade-pill').forEach(btn => {
+      const g = btn.dataset.grade;
+      btn.classList.toggle('active', g === grade);
+      const allDone = state.completed[g].every(Boolean);
+      btn.innerHTML = `${GRADE_META[g].name}${allDone ? ' <span class="grade-badge-done">★</span>' : ''}`;
+    });
+    renderPhaseDots();
+
+    // Stage header
+    dom.stageTag.textContent = lv.tag;
+    dom.stageTag.className = 'stage-tag ' + (lv.isBoss ? 'boss' : GRADE_META[grade].tagClass);
+    dom.stageHeading.textContent = lv.heading;
+
+    // Right Mission Panel
+    dom.missionEyebrow.textContent = `${GRADE_META[grade].name.toUpperCase()} · FASE ${phaseIdx + 1} DE 6`;
+    dom.missionStarsInfo.textContent = lv.isBoss ? '👑 +200 XP' : '⭐ +100 XP';
+    dom.missionTitle.textContent = lv.missionTitle;
+    dom.missionText.textContent = lv.missionText;
+
+    if (lv.formulaPill) {
+      dom.missionFormulaPill.classList.remove('hidden');
+      dom.missionFormulaPill.innerHTML = `<small>Modelo Matemático</small>${lv.formulaPill}`;
+    } else {
+      dom.missionFormulaPill.classList.add('hidden');
+    }
+
+    // Mode-specific initialization
+    if (lv.mode === 'balance') {
+      dom.translatorBox.classList.add('hidden');
+      dom.canvasBox.classList.remove('hidden', 'tall');
+      dom.espelhoWrap.classList.remove('hidden');
+      initBalanceFromLevel(lv.init);
+    } else if (lv.mode === 'translator') {
+      state.trans = { stage: 'build', slots: [null, null, null], activeSlot: 0 };
+      dom.translatorBox.classList.remove('hidden');
+      dom.canvasBox.classList.add('hidden');
+      dom.espelhoWrap.classList.remove('hidden');
+      renderTranslatorUI();
+    } else if (lv.mode === 'quad9') {
+      dom.translatorBox.classList.add('hidden');
+      dom.canvasBox.classList.remove('hidden');
+      dom.canvasBox.classList.add('tall');
+      dom.espelhoWrap.classList.remove('hidden');
+      // Pick initial guess guaranteed not to match solution
+      let g1 = 0, g2 = 1;
+      if ((g1 === lv.r1 && g2 === lv.r2) || (g1 === lv.r2 && g2 === lv.r1)) { g1 = -1; g2 = 2; }
+      state.q9 = { x1: g1, x2: g2 };
+      renderQuad9UI();
+    } else if (lv.mode === 'marbles') {
+      dom.translatorBox.classList.add('hidden');
+      dom.canvasBox.classList.remove('hidden');
+      dom.canvasBox.classList.add('tall');
+      dom.espelhoWrap.classList.add('hidden');
+      state.em = {
+        a: lv.startParams.a,
+        b: lv.startParams.b,
+        c: lv.startParams.c,
+        rolling: false,
+        marble: null,
+        collected: lv.stars.map(() => false),
+        particles: []
+      };
+      renderMarblesUI();
+    } else if (lv.mode === 'enem') {
+      dom.translatorBox.classList.add('hidden');
+      dom.canvasBox.classList.remove('hidden');
+      dom.canvasBox.classList.add('tall');
+      dom.espelhoWrap.classList.add('hidden');
+      state.enem = {
+        probeVal: lv.probe.val,
+        revealAnswer: false,
+        animT: 0
+      };
+      renderEnemUI();
+    }
+
+    resizeCanvas();
+  }
+
+  function renderPhaseDots() {
+    dom.phaseLabel.textContent = `Fase ${state.phase + 1} de 6`;
+    dom.phaseDots.innerHTML = '';
+    for (let i = 0; i < 6; i++) {
+      const btn = document.createElement('button');
+      btn.className = 'phase-dot';
+      const isDone = state.completed[state.grade][i];
+      if (isDone) btn.classList.add('done');
+      if (i === state.phase) btn.classList.add('current');
+      btn.textContent = isDone ? '★' : String(i + 1);
+      btn.title = `Ir para Fase ${i + 1}`;
+      btn.addEventListener('click', () => {
+        Sound.clink();
+        loadLevel(state.grade, i);
+      });
+      dom.phaseDots.appendChild(btn);
+    }
+  }
+
+  function awardPhaseCompletion(customMsg) {
+    if (!state.solved) {
+      state.solved = true;
+      const firstTime = !state.completed[state.grade][state.phase];
+      const gain = state.level.isBoss ? 200 : 100;
+      state.xp += firstTime ? gain : Math.round(gain * 0.4);
+      state.completed[state.grade][state.phase] = true;
+      dom.hudXp.textContent = `⚡ ${state.xp} XP`;
+      dom.hudXp.classList.remove('pop');
+      void dom.hudXp.offsetWidth;
+      dom.hudXp.classList.add('pop');
+      renderPhaseDots();
+      Sound.victory();
+    }
+
+    const allDone = state.completed[state.grade].every(Boolean);
+    const hasNextPhase = state.phase < 5;
+    showDiagnosis({
+      type: 'success',
+      head: '🎉 Fase Concluída com Maestria!',
+      body: customMsg || 'Excelente raciocínio matemático! Cada passo manteve a equivalência perfeita.',
+      showNext: true,
+      hasNextPhase,
+      allDone
+    });
+  }
+
+  function showDiagnosis({ type, head, body, wrongStep, rightStep, showNext, hasNextPhase, allDone }) {
+    dom.diagCard.className = `diag-card is-${type}`;
+    dom.diagHead.textContent = head;
+    dom.diagBody.innerHTML = body;
+
+    if (wrongStep || rightStep) {
+      dom.diagCompare.classList.remove('hidden');
+      dom.diagCompare.innerHTML = `
+        ${wrongStep ? `<div class="diag-row wrong"><span>Seu passo ❌</span><span>${wrongStep}</span></div>` : ''}
+        ${rightStep ? `<div class="diag-row right"><span>Passo certo ✅</span><span>${rightStep}</span></div>` : ''}
+      `;
+    } else {
+      dom.diagCompare.classList.add('hidden');
+    }
+
+    if (showNext) {
+      dom.nextCtaWrap.classList.remove('hidden');
+      dom.nextCtaWrap.innerHTML = '';
+      if (hasNextPhase) {
+        const nextBtn = document.createElement('button');
+        nextBtn.className = 'btn-primary btn-emerald';
+        nextBtn.textContent = `Avançar para Fase ${state.phase + 2} →`;
+        nextBtn.addEventListener('click', () => {
+          Sound.clink();
+          loadLevel(state.grade, state.phase + 1);
+        });
+        dom.nextCtaWrap.appendChild(nextBtn);
+      }
+      if (allDone || !hasNextPhase) {
+        const vicBtn = document.createElement('button');
+        vicBtn.className = 'btn-primary btn-gold';
+        vicBtn.textContent = '🏆 Ver Resumo de Maestria';
+        vicBtn.addEventListener('click', () => openVictoryModal());
+        dom.nextCtaWrap.appendChild(vicBtn);
+      }
+      const againBtn = document.createElement('button');
+      againBtn.className = 'btn-ghost';
+      againBtn.textContent = '🎲 Praticar com novos números';
+      againBtn.addEventListener('click', () => {
+        Sound.clink();
+        loadLevel(state.grade, state.phase);
+      });
+      dom.nextCtaWrap.appendChild(againBtn);
+    } else {
+      dom.nextCtaWrap.classList.add('hidden');
+    }
+  }
+
+  function hideDiagnosis() {
+    dom.diagCard.classList.add('hidden');
+  }
+
+  function showBanner(text, isSuccess = false, duration = 2600) {
+    dom.scaleBanner.textContent = text;
+    dom.scaleBanner.className = `scale-banner show${isSuccess ? ' success' : ''}`;
+    clearTimeout(state.bannerTimer);
+    state.bannerTimer = setTimeout(hideBanner, duration);
+  }
+
+  function hideBanner() {
+    dom.scaleBanner.className = 'scale-banner';
+  }
+
+  function openVictoryModal() {
+    const meta = GRADE_META[state.grade];
+    dom.victoryTitle.textContent = `${meta.name} Concluído!`;
+    dom.victorySub.textContent = `Você acumulou ${state.xp} XP e desbloqueou todas as habilidades essenciais da trilha ${meta.name}.`;
+    dom.skillsUnlocked.innerHTML = meta.skills.map(s => `
+      <div class="skill-row">
+        <span class="skill-check">✓</span>
+        <span>${s}</span>
+      </div>
+    `).join('');
+
+    dom.victoryActions.innerHTML = '';
+    if (meta.next) {
+      const nextMeta = GRADE_META[meta.next];
+      const jumpBtn = document.createElement('button');
+      jumpBtn.className = 'btn-primary btn-emerald';
+      jumpBtn.textContent = `Ir para Trilha ${nextMeta.name} →`;
+      jumpBtn.addEventListener('click', () => {
+        dom.victoryModal.classList.remove('open');
+        Sound.clink();
+        loadLevel(meta.next, 0);
+      });
+      dom.victoryActions.appendChild(jumpBtn);
+    }
+    const closeBtn = document.createElement('button');
+    closeBtn.className = 'btn-ghost';
+    closeBtn.textContent = 'Continuar praticando aqui';
+    closeBtn.addEventListener('click', () => dom.victoryModal.classList.remove('open'));
+    dom.victoryActions.appendChild(closeBtn);
+
+    dom.victoryModal.classList.add('open');
+    Sound.victory();
+  }
+
+  /* ============================================================
+     7. 9º ANO — BALANCE SCALE MECHANICS & OPERATION CHIPS
+     ============================================================ */
+  function initBalanceFromLevel(init) {
+    state.bal = {
+      lx: init.lx,
+      lc: init.lc,
+      rx: init.rx,
+      rc: init.rc,
+      history: [{ lx: init.lx, lc: init.lc, rx: init.rx, rc: init.rc, opLabel: null }],
+      angle: 0,
+      angVel: 0,
+      targetAngle: 0,
+      tiltLockUntil: 0,
+      flashColor: null,
+      flashUntil: 0,
+      particles: [],
+      popups: [],
+      chips: []
+    };
+    rebuildBalanceChips();
+    renderBalanceEspelho();
+    renderBalanceCadernoSide();
+  }
+
+  function rebuildBalanceChips() {
+    const b = state.bal;
+    const chips = [];
+
+    // Already solved?
+    if (b.lx === 1 && b.lc === 0 && b.rx === 0) {
+      b.chips = [];
+      renderBalanceControls();
+      return;
+    }
+
+    // Priority 1: rx > 0 -> eliminate x from right pan
+    if (b.rx > 0) {
+      const rx = b.rx;
+      chips.push({ kind: 'x', op: 'subX', val: rx, both: true, label: `−${rx}x`, desc: 'nos 2 lados', isBest: true });
+      chips.push({ kind: 'x', op: 'addX', val: rx, both: true, label: `+${rx}x`, desc: 'nos 2 lados', isWrongSign: true });
+      chips.push({ kind: 'x', op: 'subX', val: rx, both: false, side: 'right', label: `−${rx}x`, desc: 'só na direita', isTrap: true });
+      if (b.lc !== 0) {
+        const cOp = b.lc > 0 ? 'subC' : 'addC';
+        const sym = b.lc > 0 ? '−' : '+';
+        chips.push({ kind: 'c', op: cOp, val: Math.abs(b.lc), both: true, label: `${sym}${Math.abs(b.lc)}`, desc: 'nos 2 lados', isValidAlt: true });
+      }
+    } else if (b.lc !== 0) {
+      // Priority 2: isolate ax by eliminating lc
+      const mag = Math.abs(b.lc);
+      const needSub = b.lc > 0;
+      chips.push({
+        kind: 'c', op: needSub ? 'subC' : 'addC', val: mag, both: true,
+        label: `${needSub ? '−' : '+'}${mag}`, desc: 'nos 2 lados', isBest: true
+      });
+      chips.push({
+        kind: 'c', op: needSub ? 'addC' : 'subC', val: mag, both: true,
+        label: `${needSub ? '+' : '−'}${mag}`, desc: 'nos 2 lados', isWrongSign: true
+      });
+      // Deliberate TRAP chip!
+      chips.push({
+        kind: 'c', op: needSub ? 'subC' : 'addC', val: mag, both: false, side: 'left',
+        label: `${needSub ? '−' : '+'}${mag}`, desc: 'só na esquerda', isTrap: true
+      });
+      if (b.lx > 1) {
+        chips.push({
+          kind: 'div', op: 'div', val: b.lx, both: true,
+          label: `÷${b.lx}`, desc: 'nos 2 lados', isPrematureDiv: true
+        });
+      } else {
+        const alt = mag + 2;
+        chips.push({
+          kind: 'c', op: needSub ? 'subC' : 'addC', val: alt, both: true,
+          label: `${needSub ? '−' : '+'}${alt}`, desc: 'nos 2 lados', isWrongVal: true
+        });
+      }
+    } else if (b.lx > 1) {
+      // Priority 3: divide both sides by lx
+      const a = b.lx;
+      chips.push({ kind: 'div', op: 'div', val: a, both: true, label: `÷${a}`, desc: 'nos 2 lados', isBest: true });
+      chips.push({ kind: 'div', op: 'div', val: a, both: false, side: 'left', label: `÷${a}`, desc: 'só na esquerda', isTrap: true });
+      chips.push({ kind: 'c', op: 'subC', val: a, both: true, label: `−${a}`, desc: 'nos 2 lados', isSubInsteadOfDiv: true });
+      const wrongDiv = a === 2 ? 3 : 2;
+      chips.push({ kind: 'div', op: 'div', val: wrongDiv, both: true, label: `÷${wrongDiv}`, desc: 'nos 2 lados', isWrongDiv: true });
+    }
+
+    b.chips = shuffle(chips);
+    renderBalanceControls();
+  }
+
+  function renderBalanceControls() {
+    const b = state.bal;
+    if (state.solved) {
+      dom.controlsArea.innerHTML = `
+        <div class="action-bar">
+          <div style="font-size:14px;font-weight:800;color:var(--c-green-dark);">
+            ✓ Balança resolvida! Cristal azul <strong>x = ${state.level.solutionX}</strong>${state.level.unit ? ' ' + state.level.unit : ''}.
+          </div>
+          ${state.phase < 5
+            ? `<button class="btn-primary btn-emerald" id="btn-stage-next">Próxima Fase →</button>`
+            : `<button class="btn-primary btn-gold" id="btn-stage-vic">🏆 Ver Vitória</button>`}
+        </div>
+      `;
+      const bn = $('btn-stage-next');
+      if (bn) bn.addEventListener('click', () => { Sound.clink(); loadLevel(state.grade, state.phase + 1); });
+      const bv = $('btn-stage-vic');
+      if (bv) bv.addEventListener('click', () => openVictoryModal());
+      return;
+    }
+
+    dom.controlsArea.innerHTML = `
+      <div class="controls-label">
+        <span>🎛️ Escolha uma operação tátil para aplicar na balança</span>
+        <span style="color:var(--gold);">⚖️ Regra de Ouro ativa</span>
+      </div>
+      <div class="chips-grid" id="chips-grid"></div>
+    `;
+    const grid = $('chips-grid');
+    b.chips.forEach((chip, idx) => {
+      const btn = document.createElement('button');
+      btn.className = `op-chip ${chip.kind === 'x' ? 'op-x' : chip.kind === 'div' ? 'op-div' : ''}`;
+      btn.innerHTML = `<span class="chip-op">${chip.label}</span><span>${chip.desc}</span>`;
+      btn.addEventListener('click', () => handleBalanceChipClick(chip, btn));
+      grid.appendChild(btn);
+    });
+  }
+
+  function triggerScaleTrap(direction, msg, wrongStep, rightStep) {
+    const b = state.bal;
+    const now = performance.now();
+    b.targetAngle = direction * 0.38;
+    b.angVel = direction * 3.2;
+    b.tiltLockUntil = now + 780;
+    b.flashColor = '#F59E0B';
+    b.flashUntil = now + 900;
+    Sound.trapTilt();
+    showBanner('⚖️ Regra de Ouro: o que faz na esquerda, precisa fazer na direita!', false, 3000);
+    showDiagnosis({
+      type: 'warn',
+      head: '⚖️ A Balança Desequilibrou!',
+      body: msg,
+      wrongStep,
+      rightStep
+    });
+  }
+
+  function spawnBalanceSparkles(isVictory = false) {
+    const b = state.bal;
+    const cx = state.w / 2;
+    const cy = state.h * 0.48;
+    const colors = isVictory
+      ? ['#2563EB', '#10B981', '#F59E0B', '#7C3AED']
+      : ['#60A5FA', '#34D399', '#FBBF24'];
+    const count = isVictory ? 36 : 16;
+    for (let i = 0; i < count; i++) {
+      const ang = (Math.PI * 2 * i) / count + Math.random() * 0.4;
+      const spd = (isVictory ? 2.5 : 1.5) + Math.random() * 3.2;
+      b.particles.push({
+        x: cx + (Math.random() - 0.5) * 260,
+        y: cy + (Math.random() - 0.5) * 60,
+        vx: Math.cos(ang) * spd,
+        vy: Math.sin(ang) * spd - 1.5,
+        r: 3 + Math.random() * 3.5,
+        color: pick(colors),
+        life: 1
+      });
+    }
+  }
+
+  function handleBalanceChipClick(chip, btnEl) {
+    if (state.solved) return;
+    const b = state.bal;
+
+    // 1. TRAP CHIP (unbalanced!)
+    if (chip.isTrap) {
+      btnEl.classList.remove('shake-err');
+      void btnEl.offsetWidth;
+      btnEl.classList.add('shake-err');
+      const dir = chip.side === 'left' ? 1 : -1;
+      const rightOp = chip.op === 'div' ? `÷${chip.val} nos 2 lados` : `${chip.label} nos 2 lados`;
+      const reason = chip.op === 'div'
+        ? `Você dividiu apenas o prato esquerdo por ${chip.val}, esquecendo de dividir o lado direito! Isso quebra a igualdade.`
+        : `Ao aplicar ${chip.label} em apenas um prato, um lado fica mais leve que o outro e a equação deixa de ser verdadeira.`;
+      triggerScaleTrap(
+        dir,
+        reason,
+        `${chip.label} ${chip.desc} → desequilibra a igualdade`,
+        `Aplique ${rightOp} para manter o equilíbrio`
+      );
+      return;
+    }
+
+    // 2. SPECIFIC DIAGNOSTIC FOR NON-OPTIMAL / WRONG CHIPS
+    if (chip.isWrongSign) {
+      Sound.error();
+      btnEl.classList.add('shake-err');
+      setTimeout(() => btnEl.classList.remove('shake-err'), 420);
+      const ideal = chip.op === 'addC' ? `−${chip.val} nos 2 lados`
+        : chip.op === 'subC' ? `+${chip.val} nos 2 lados`
+        : `−${chip.val}x nos 2 lados`;
+      const extraNote = chip.kind === 'x'
+        ? `Somar +${chip.val}x nos 2 lados dobrou o ${chip.val}x na direita em vez de eliminá-lo!`
+        : `Sinal invertido! Você aplicou ${chip.label}, o que afastou ainda mais o x de ficar sozinho.`;
+      showDiagnosis({
+        type: 'error',
+        head: '🔁 Operação com Sinal Invertido',
+        body: extraNote,
+        wrongStep: `Aplicar ${chip.label} nos 2 lados aumenta o termo que queremos zerar`,
+        rightStep: `Use a operação inversa: ${ideal}`
+      });
+      return;
+    }
+
+    if (chip.isPrematureDiv) {
+      Sound.error();
+      btnEl.classList.add('shake-err');
+      setTimeout(() => btnEl.classList.remove('shake-err'), 420);
+      const cStep = b.lc > 0 ? `−${b.lc} nos 2 lados` : `+${Math.abs(b.lc)} nos 2 lados`;
+      showDiagnosis({
+        type: 'warn',
+        head: '⏳ Calma! Primeiro o termo solto',
+        body: `Dividir por ${chip.val} agora criaria frações porque ${Math.abs(b.lc)} ainda está no prato esquerdo. Elimine o peso solto primeiro!`,
+        wrongStep: `Dividir por ${chip.val} antes de remover ${b.lc > 0 ? '+' + b.lc : b.lc}`,
+        rightStep: `Primeiro aplique ${cStep}, depois divida por ${chip.val}`
+      });
+      return;
+    }
+
+    if (chip.isSubInsteadOfDiv) {
+      Sound.error();
+      btnEl.classList.add('shake-err');
+      setTimeout(() => btnEl.classList.remove('shake-err'), 420);
+      showDiagnosis({
+        type: 'error',
+        head: '✖️ Multiplicação se desfaz com Divisão',
+        body: `Em ${b.lx}x = ${b.rc}, o ${b.lx} está MULTIPLICANDO o x (são ${b.lx} cristais x), não somando! Subtrair ${b.lx} não separa os cristais.`,
+        wrongStep: `${b.lx}x − ${b.lx} = ${b.rc - b.lx} (ainda tem ${b.lx}x!)`,
+        rightStep: `Divida ambos os lados: ÷${b.lx} nos 2 lados`
+      });
+      return;
+    }
+
+    if (chip.isWrongDiv || chip.isWrongVal) {
+      Sound.error();
+      btnEl.classList.add('shake-err');
+      setTimeout(() => btnEl.classList.remove('shake-err'), 420);
+      const rightHint = chip.isWrongDiv
+        ? `Temos ${b.lx} cristais x, então precisamos dividir por ${b.lx} (÷${b.lx} nos 2 lados).`
+        : `O peso junto do x vale ${Math.abs(b.lc)}, não ${chip.val}. Use ${b.lc > 0 ? '−' : '+'}${Math.abs(b.lc)} nos 2 lados.`;
+      showDiagnosis({
+        type: 'error',
+        head: '🎯 Valor Incorreto na Operação',
+        body: rightHint,
+        wrongStep: `${chip.label} nos 2 lados não isola o x`,
+        rightStep: chip.isWrongDiv ? `÷${b.lx} nos 2 lados` : `${b.lc > 0 ? '−' : '+'}${Math.abs(b.lc)} nos 2 lados`
+      });
+      return;
+    }
+
+    // 3. VALID BALANCED MOVE!
+    let nextLx = b.lx, nextLc = b.lc, nextRx = b.rx, nextRc = b.rc;
+    const opLabel = `${chip.label} nos 2 lados`;
+    if (chip.op === 'subC') { nextLc -= chip.val; nextRc -= chip.val; }
+    else if (chip.op === 'addC') { nextLc += chip.val; nextRc += chip.val; }
+    else if (chip.op === 'subX') { nextLx -= chip.val; nextRx -= chip.val; }
+    else if (chip.op === 'div') {
+      nextLx = Math.round(nextLx / chip.val);
+      nextRx = Math.round(nextRx / chip.val);
+      nextLc = Math.round(nextLc / chip.val);
+      nextRc = Math.round(nextRc / chip.val);
+    }
+
+    b.lx = nextLx; b.lc = nextLc; b.rx = nextRx; b.rc = nextRc;
+    b.history.push({ lx: nextLx, lc: nextLc, rx: nextRx, rc: nextRc, opLabel });
+    b.angVel = (Math.random() < 0.5 ? 1 : -1) * 0.55; // pleasant spring micro-bounce
+    b.flashColor = '#10B981';
+    b.flashUntil = performance.now() + 450;
+
+    hideDiagnosis();
+    const isNowSolved = (b.lx === 1 && b.lc === 0 && b.rx === 0);
+    spawnBalanceSparkles(isNowSolved);
+    renderBalanceEspelho();
+    renderBalanceCadernoSide();
+
+    if (isNowSolved) {
+      showBanner(`✨ Equilíbrio perfeito! x = ${b.rc}`, true, 3200);
+      const extraUnit = state.level.unit ? ` ${state.level.unit}` : '';
+      awardPhaseCompletion(`Você isolou o cristal azul passo a passo e encontrou <strong>x = ${b.rc}${extraUnit}</strong>!`);
+    } else {
+      Sound.balanceOk();
+      showBanner(`✓ ${opLabel} — Equilíbrio mantido!`, true, 1600);
+    }
+
+    rebuildBalanceChips();
+  }
+
+  function renderBalanceEspelho() {
+    const b = state.bal;
+    dom.espelhoSubtitle.textContent = 'Cada ação na balança escreve a álgebra real';
+    let html = '';
+    b.history.forEach((step, idx) => {
+      if (idx > 0 && step.opLabel) {
+        html += `
+          <div class="eq-arrow-row">
+            <svg width="26" height="24" viewBox="0 0 26 24" fill="none">
+              <path d="M5 2C5 13 13 13 13 21M13 21L9 16.5M13 21L17 16.5" stroke="#2563EB" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <span class="eq-arrow-pill">${step.opLabel}</span>
+            <svg width="26" height="24" viewBox="0 0 26 24" fill="none">
+              <path d="M21 2C21 13 13 13 13 21M13 21L9 16.5M13 21L17 16.5" stroke="#059669" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+        `;
+      }
+      const isFinal = step.lx === 1 && step.lc === 0 && step.rx === 0;
+      html += `
+        <div class="eq-step-row">
+          <div class="eq-math">${formatEquationHTML(step.lx, step.lc, step.rx, step.rc)}</div>
+          ${isFinal ? `<span class="eq-done-badge">✓ Resolvido</span>` : ''}
+        </div>
+      `;
+    });
+    dom.espelhoPaper.innerHTML = html;
+  }
+
+  function renderBalanceCadernoSide() {
+    const b = state.bal;
+    dom.cadernoSideTitle.textContent = '⚖️ Leitura Viva da Balança';
+    const checkVal = b.lx * state.level.solutionX + b.lc;
+    dom.cadernoSideBody.innerHTML = `
+      <div class="c-step">
+        <div class="c-step-num">Prato Esquerdo</div>
+        <div class="c-step-math">${b.lx > 0 ? `${b.lx} cristal${b.lx > 1 ? 'is' : ''} azul (x)` : 'Nenhum x'}${b.lc !== 0 ? ` e peso ${b.lc > 0 ? '+' + b.lc : b.lc}` : ''}</div>
+      </div>
+      <div class="c-step step-green">
+        <div class="c-step-num">Prato Direito</div>
+        <div class="c-step-math">${b.rx > 0 ? `${b.rx} cristal${b.rx > 1 ? 'is' : ''} azul (x) e ` : ''}peso ${b.rc > 0 ? '+' + b.rc : b.rc}</div>
+      </div>
+      <div class="c-step step-gold">
+        <div class="c-step-num">Regra de Ouro da Álgebra</div>
+        <div style="font-size:13px;color:var(--ink-2);">Tudo que você somar, subtrair ou dividir de um lado da igualdade deve ser feito <strong>exatamente igual</strong> no outro lado.</div>
+      </div>
+      ${state.solved ? `
+        <div class="c-step step-green">
+          <div class="c-step-num">Prova Real ✓</div>
+          <div class="c-step-math">Substituindo x = ${state.level.solutionX}: os dois lados valem ${state.level.init.lx * state.level.solutionX + state.level.init.lc}!</div>
+        </div>
+      ` : ''}
+    `;
+  }
+
+  /* ============================================================
+     8. 9º ANO — TRADUTOR DE PROBLEMAS (PHASES 4-5)
+     ============================================================ */
+  function renderTranslatorUI() {
+    const lv = state.level;
+    const tr = state.trans;
+    const tokens = shuffle([lv.targetSlots[0], lv.targetSlots[1], lv.targetSlots[2], lv.distractor]);
+
+    function renderBuild() {
+      dom.translatorBox.innerHTML = `
+        <div class="story-highlight">${lv.story}</div>
+        <div class="slots-row">
+          <div class="slot-caption">
+            <button class="eq-slot ${tr.activeSlot === 0 ? 'active' : ''} ${tr.slots[0] !== null ? 'filled' : ''}" data-slot="0">
+              ${tr.slots[0] !== null ? tr.slots[0] : '?'}
+            </button>
+            <span class="slot-hint">${lv.labels[0]}</span>
+          </div>
+          <span style="color:var(--x-blue);margin-bottom:18px;">· x</span>
+          <span style="color:${lv.sign === '-' ? 'var(--neg-rose)' : 'var(--c-green)'};margin-bottom:18px;">${lv.sign === '-' ? '−' : '+'}</span>
+          <div class="slot-caption">
+            <button class="eq-slot ${lv.sign === '-' ? 'slot-neg' : 'slot-c'} ${tr.activeSlot === 1 ? 'active' : ''} ${tr.slots[1] !== null ? 'filled' : ''}" data-slot="1">
+              ${tr.slots[1] !== null ? tr.slots[1] : '?'}
+            </button>
+            <span class="slot-hint">${lv.labels[1]}</span>
+          </div>
+          <span style="color:var(--gold);margin-bottom:18px;">=</span>
+          <div class="slot-caption">
+            <button class="eq-slot slot-c ${tr.activeSlot === 2 ? 'active' : ''} ${tr.slots[2] !== null ? 'filled' : ''}" data-slot="2">
+              ${tr.slots[2] !== null ? tr.slots[2] : '?'}
+            </button>
+            <span class="slot-hint">${lv.labels[2]}</span>
+          </div>
+        </div>
+
+        <div class="token-tray" id="token-tray"></div>
+
+        <div class="action-bar" style="justify-content:center;">
+          <button class="btn-ghost" id="btn-clear-slots">↺ Limpar espaços</button>
+          <button class="btn-primary" id="btn-check-eq" ${tr.slots.some(v => v === null) ? 'disabled' : ''}>
+            ⚖️ Montar e Enviar para Balança →
+          </button>
+        </div>
+      `;
+
+      dom.translatorBox.querySelectorAll('.eq-slot').forEach(slotBtn => {
+        slotBtn.addEventListener('click', () => {
+          const i = Number(slotBtn.dataset.slot);
+          if (tr.slots[i] !== null) tr.slots[i] = null;
+          tr.activeSlot = i;
+          Sound.clink();
+          renderBuild();
+        });
+      });
+
+      const tray = $('token-tray');
+      tokens.forEach(val => {
+        const b = document.createElement('button');
+        b.className = 'token-btn';
+        b.textContent = String(val);
+        b.addEventListener('click', () => {
+          Sound.clink();
+          tr.slots[tr.activeSlot] = val;
+          // Advance activeSlot to next empty
+          const nextEmpty = tr.slots.findIndex(v => v === null);
+          if (nextEmpty !== -1) tr.activeSlot = nextEmpty;
+          renderBuild();
+        });
+        tray.appendChild(b);
+      });
+
+      $('btn-clear-slots').addEventListener('click', () => {
+        tr.slots = [null, null, null];
+        tr.activeSlot = 0;
+        Sound.clink();
+        renderBuild();
+      });
+
+      $('btn-check-eq').addEventListener('click', () => verifyTranslatorEquation());
+
+      // Live Espelho preview
+      dom.espelhoSubtitle.textContent = 'Etapa 1 de 2 — Traduzindo português para álgebra';
+      const s0 = tr.slots[0] ?? '?';
+      const s1 = tr.slots[1] ?? '?';
+      const s2 = tr.slots[2] ?? '?';
+      dom.espelhoPaper.innerHTML = `
+        <div class="eq-step-row">
+          <div class="eq-math">
+            <span class="tok-x">${s0}x</span> ${lv.sign === '-' ? '−' : '+'} <span class="${lv.sign === '-' ? 'tok-neg' : 'tok-c'}">${s1}</span>
+            <span class="tok-eq">=</span>
+            <span class="tok-c">${s2}</span>
+          </div>
+        </div>
+      `;
+    }
+
+    dom.controlsArea.innerHTML = `<div style="font-size:13px;font-weight:700;color:var(--ink-muted);text-align:center;">Clique nos cartões numéricos acima para preencher os 3 espaços da equação.</div>`;
+    dom.cadernoSideTitle.textContent = '🔤 Dicionário do Tradutor';
+    dom.cadernoSideBody.innerHTML = `
+      <div class="c-step">
+        <div class="c-step-num">Coeficiente de x</div>
+        <div>É o valor que <strong>se repete</strong> ou multiplica cada unidade desconhecida (ex: preço por km, quantidade de ingressos).</div>
+      </div>
+      <div class="c-step step-green">
+        <div class="c-step-num">Termo Independente</div>
+        <div>É a parte <strong>fixa</strong> que entra uma única vez (taxa inicial ou desconto aplicado).</div>
+      </div>
+      <div class="c-step step-gold">
+        <div class="c-step-num">Depois do Sinal de =</div>
+        <div>É sempre o <strong>resultado total</strong> informado no enunciado.</div>
+      </div>
+    `;
+
+    renderBuild();
+  }
+
+  function verifyTranslatorEquation() {
+    const lv = state.level;
+    const [uA, uB, uC] = state.trans.slots;
+    const [tA, tB, tC] = lv.targetSlots;
+
+    if (uA === tA && uB === tB && uC === tC) {
+      Sound.balanceOk();
+      hideDiagnosis();
+      state.trans.stage = 'solve';
+      dom.translatorBox.classList.add('hidden');
+      dom.canvasBox.classList.remove('hidden');
+      initBalanceFromLevel(lv.init);
+      resizeCanvas();
+      showBanner('✓ Equação montada! Agora resolva na balança!', true, 2600);
+      return;
+    }
+
+    Sound.error();
+    let head = '🔎 Revise a tradução da equação';
+    let body = 'Verifique o papel de cada número no texto do problema.';
+    if (uA === tB && uB === tA) {
+      head = '🔀 Você trocou o valor variável pelo fixo!';
+      body = `O número <strong>${tA}</strong> é o que multiplica o x (${lv.labels[0]}), enquanto <strong>${tB}</strong> é o termo solto (${lv.labels[1]}).`;
+    } else if (uC !== tC) {
+      head = '🏁 Confira o Total depois do =';
+      body = `O valor final após o sinal de igual deve ser o total informado: <strong>${tC}</strong> (${lv.labels[2]}).`;
+    } else if (uA === lv.distractor || uB === lv.distractor || uC === lv.distractor) {
+      head = '⚠️ Atenção ao número distrator';
+      body = `O valor <strong>${lv.distractor}</strong> não aparece diretamente no enunciado — use apenas os dados reais da história!`;
+    }
+
+    showDiagnosis({
+      type: 'error',
+      head,
+      body,
+      wrongStep: `${uA}x ${lv.sign} ${uB} = ${uC}`,
+      rightStep: `Verifique quem multiplica x (${lv.labels[0]} = ${tA}) e qual é o total (= ${tC})`
+    });
+  }
+
+  /* ============================================================
+     9. 9º ANO PHASE 6 — CHEFÃO 2º GRAU VISUAL
+     ============================================================ */
+  function renderQuad9UI() {
+    const lv = state.level;
+    const q = state.q9;
+    const sum = q.x1 + q.x2;
+    const prod = q.x1 * q.x2;
+    const targetSum = -lv.b;
+    const targetProd = lv.c;
+    const sumOk = sum === targetSum;
+    const prodOk = prod === targetProd;
+
+    dom.controlsArea.innerHTML = `
+      <div class="sp-meters">
+        <div class="sp-meter ${sumOk ? 'ok' : ''}">
+          <span class="sp-meter-label">Soma das raízes (x₁ + x₂ = −b)</span>
+          <span class="sp-meter-val">${q.x1} + (${q.x2}) = ${sum} &nbsp; <small style="color:var(--ink-muted)">Meta: ${targetSum} ${sumOk ? '✅' : ''}</small></span>
+        </div>
+        <div class="sp-meter ${prodOk ? 'ok' : ''}">
+          <span class="sp-meter-label">Produto das raízes (x₁ · x₂ = c)</span>
+          <span class="sp-meter-val">${q.x1} · (${q.x2}) = ${prod} &nbsp; <small style="color:var(--ink-muted)">Meta: ${targetProd} ${prodOk ? '✅' : ''}</small></span>
+        </div>
+      </div>
+
+      <div class="param-grid">
+        <div class="param-card">
+          <div class="param-top">
+            <span class="param-name">Primeira Raiz (x₁)</span>
+            <span class="param-val">${q.x1}</span>
+          </div>
+          <div class="param-ctrl">
+            <button class="step-btn" id="q9-x1-dec">−</button>
+            <input type="range" id="q9-x1-rng" min="-6" max="7" step="1" value="${q.x1}">
+            <button class="step-btn" id="q9-x1-inc">+</button>
+          </div>
+        </div>
+        <div class="param-card">
+          <div class="param-top">
+            <span class="param-name">Segunda Raiz (x₂)</span>
+            <span class="param-val val-b">${q.x2}</span>
+          </div>
+          <div class="param-ctrl">
+            <button class="step-btn" id="q9-x2-dec">−</button>
+            <input type="range" id="q9-x2-rng" min="-6" max="7" step="1" value="${q.x2}">
+            <button class="step-btn" id="q9-x2-inc">+</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="action-bar">
+        <span style="font-size:12.5px;font-weight:700;color:var(--ink-muted);">Olhe na parábola onde a curva cruza o eixo X!</span>
+        <button class="btn-primary btn-gold" id="btn-verify-q9">✓ Verificar Raízes</button>
+      </div>
+    `;
+
+    const bindQ9 = (which, decId, rngId, incId) => {
+      $(decId).addEventListener('click', () => { q[which] = Math.max(-6, q[which] - 1); Sound.clink(); renderQuad9UI(); });
+      $(incId).addEventListener('click', () => { q[which] = Math.min(7, q[which] + 1); Sound.clink(); renderQuad9UI(); });
+      $(rngId).addEventListener('input', e => { q[which] = Number(e.target.value); renderQuad9UI(); });
+    };
+    bindQ9('x1', 'q9-x1-dec', 'q9-x1-rng', 'q9-x1-inc');
+    bindQ9('x2', 'q9-x2-dec', 'q9-x2-rng', 'q9-x2-inc');
+    $('btn-verify-q9').addEventListener('click', verifyQuad9);
+
+    // Lower notebook mirror
+    const delta = lv.b * lv.b - 4 * lv.c;
+    const sqrtD = Math.round(Math.sqrt(delta));
+    dom.espelhoSubtitle.textContent = 'Forma Fatorada & Fórmula de Bhaskara';
+    dom.espelhoPaper.innerHTML = `
+      <div class="eq-step-row">
+        <div class="eq-math">${lv.eqTxt}</div>
+      </div>
+      <div class="eq-step-row" style="font-size:14px;color:var(--ink-2);font-weight:700;">
+        Sua tentativa fatorada: (x ${q.x1 >= 0 ? '− ' + q.x1 : '+ ' + Math.abs(q.x1)})(x ${q.x2 >= 0 ? '− ' + q.x2 : '+ ' + Math.abs(q.x2)}) = x²${fmtSignTerm(-(q.x1 + q.x2), false, 'x')}${fmtSignTerm(q.x1 * q.x2, false)}
+      </div>
+    `;
+
+    dom.cadernoSideTitle.textContent = '📐 Bhaskara + Soma e Produto';
+    dom.cadernoSideBody.innerHTML = `
+      <div class="c-step">
+        <div class="c-step-num">Coeficientes</div>
+        <div class="c-step-math">a = 1, &nbsp; b = ${lv.b}, &nbsp; c = ${lv.c}</div>
+      </div>
+      <div class="c-step step-violet">
+        <div class="c-step-num">Discriminante (Δ = b² − 4ac)</div>
+        <div class="c-step-math">Δ = (${lv.b})² − 4·1·(${lv.c}) = ${delta} &nbsp; (√Δ = ${sqrtD})</div>
+      </div>
+      <div class="c-step step-gold">
+        <div class="c-step-num">Soma & Produto</div>
+        <div class="c-step-math">S = x₁ + x₂ = −b = ${targetSum} &nbsp;|&nbsp; P = x₁ · x₂ = c = ${targetProd}</div>
+      </div>
+      ${state.solved ? `
+        <div class="c-step step-green">
+          <div class="c-step-num">Raízes por Bhaskara ✓</div>
+          <div class="c-step-math">x = (${-lv.b} ± ${sqrtD}) / 2  ⇒  x₁ = ${lv.r1}  e  x₂ = ${lv.r2}</div>
+        </div>
+      ` : ''}
+    `;
+  }
+
+  function verifyQuad9() {
+    const lv = state.level;
+    const { x1, x2 } = state.q9;
+    const match = (x1 === lv.r1 && x2 === lv.r2) || (x1 === lv.r2 && x2 === lv.r1);
+    if (match) {
+      awardPhaseCompletion(`Você dominou o 2º Grau! As raízes de <strong>${lv.eqTxt}</strong> são <strong>x₁ = ${lv.r1}</strong> e <strong>x₂ = ${lv.r2}</strong>.`);
+      renderQuad9UI();
+      return;
+    }
+
+    Sound.error();
+    const flipped = (x1 === -lv.r1 && x2 === -lv.r2) || (x1 === -lv.r2 && x2 === -lv.r1);
+    const sum = x1 + x2, prod = x1 * x2;
+    const targetSum = -lv.b, targetProd = lv.c;
+
+    if (flipped) {
+      showDiagnosis({
+        type: 'error',
+        head: '🔁 Sinais das Raízes Trocados!',
+        body: `Você achou os valores numéricos certos, mas com os sinais invertidos! Lembre: na Soma e Produto, a soma das raízes é <strong>−b</strong> (sinal oposto de b).`,
+        wrongStep: `x₁ = ${x1}, x₂ = ${x2}  ⇒  Soma = ${sum}`,
+        rightStep: `Precisamos de Soma = −(${lv.b}) = ${targetSum}`
+      });
+    } else if (sum === targetSum && prod !== targetProd) {
+      showDiagnosis({
+        type: 'warn',
+        head: '✨ A Soma bateu, mas o Produto não!',
+        body: `A soma x₁ + x₂ = ${sum} está certa, porém a multiplicação deu ${prod} em vez de ${targetProd}.`,
+        wrongStep: `${x1} · (${x2}) = ${prod}`,
+        rightStep: `Busque dois números com soma ${targetSum} e produto ${targetProd}`
+      });
+    } else if (prod === targetProd && sum !== targetSum) {
+      showDiagnosis({
+        type: 'warn',
+        head: '✨ O Produto bateu, mas a Soma não!',
+        body: `A multiplicação x₁ · x₂ = ${prod} está certa, mas a soma deu ${sum} em vez de ${targetSum}.`,
+        wrongStep: `${x1} + (${x2}) = ${sum}`,
+        rightStep: `Ajuste o par/sinal para obter soma = ${targetSum}`
+      });
+    } else {
+      showDiagnosis({
+        type: 'error',
+        head: '📍 Ainda fora das raízes da parábola',
+        body: `Observe no gráfico exatamente onde a curva azul atravessa a linha horizontal y = 0.`,
+        wrongStep: `Em x₁ = ${x1}, f(${x1}) = ${x1 * x1 + lv.b * x1 + lv.c} (precisa dar 0)`,
+        rightStep: `Use Bhaskara: x = (${-lv.b} ± ${Math.round(Math.sqrt(lv.b * lv.b - 4 * lv.c))}) / 2`
+      });
+    }
+  }
+
+  /* ============================================================
+     10. 1º EM — TRILHO DE FUNÇÕES (MARBLESLIDES)
+     ============================================================ */
+  function evalEmFn(x, a = state.em.a, b = state.em.b, c = state.em.c) {
+    if (state.level.fnType === 'linear') return a * x + b;
+    return a * x * x + b * x + c;
+  }
+
+  function formatEmFnHTML() {
+    const { a, b, c } = state.em;
+    if (state.level.fnType === 'linear') {
+      const aPart = `<span style="color:var(--x-blue)">${fmtNum(a)}x</span>`;
+      const bPart = b === 0 ? '' : ` ${b > 0 ? '+' : '−'} <span style="color:var(--c-green-dark)">${fmtNum(Math.abs(b))}</span>`;
+      return `f(x) = ${aPart}${bPart}`;
+    }
+    const aPart = `<span style="color:var(--x-blue)">${fmtNum(a)}x²</span>`;
+    const bPart = (state.level.fnType === 'quad_ac' || b === 0) ? '' : ` ${b > 0 ? '+' : '−'} <span style="color:var(--c-green-dark)">${fmtNum(Math.abs(b))}x</span>`;
+    const cPart = c === 0 ? '' : ` ${c > 0 ? '+' : '−'} <span style="color:var(--gold)">${fmtNum(Math.abs(c))}</span>`;
+    return `f(x) = ${aPart}${bPart}${cPart}`;
+  }
+
+  function renderMarblesUI() {
+    const lv = state.level;
+    const em = state.em;
+    const isLinear = lv.fnType === 'linear';
+    const isQuadAc = lv.fnType === 'quad_ac';
+
+    const paramsDef = isLinear
+      ? [
+          { key: 'a', label: 'a (Inclinação)', cls: '', ...lv.ranges.a },
+          { key: 'b', label: 'b (Corte no eixo Y)', cls: 'val-b', ...lv.ranges.b }
+        ]
+      : isQuadAc
+      ? [
+          { key: 'a', label: 'a (Concavidade)', cls: '', ...lv.ranges.a },
+          { key: 'c', label: 'c (Altura do vértice)', cls: 'val-c', ...lv.ranges.c }
+        ]
+      : [
+          { key: 'a', label: 'a (Concavidade)', cls: '', ...lv.ranges.a },
+          { key: 'b', label: 'b (Desloca vértice)', cls: 'val-b', ...lv.ranges.b },
+          { key: 'c', label: 'c (Corte no eixo Y)', cls: 'val-c', ...lv.ranges.c }
+        ];
+
+    dom.controlsArea.innerHTML = `
+      <div class="fn-formula-bar">
+        <div class="fn-live-eq" id="em-live-eq">${formatEmFnHTML()}</div>
+        <button class="btn-primary btn-violet" id="btn-launch-marble" ${em.rolling ? 'disabled' : ''}>
+          ▶ SOLTAR ESFERA
+        </button>
+      </div>
+      <div class="param-grid" id="em-param-grid"></div>
+    `;
+
+    const grid = $('em-param-grid');
+    paramsDef.forEach(pd => {
+      const card = document.createElement('div');
+      card.className = 'param-card';
+      card.innerHTML = `
+        <div class="param-top">
+          <span class="param-name">${pd.label}</span>
+          <span class="param-val ${pd.cls}" id="val-${pd.key}">${fmtNum(em[pd.key])}</span>
+        </div>
+        <div class="param-ctrl">
+          <button class="step-btn" data-dec="${pd.key}">−</button>
+          <input type="range" data-rng="${pd.key}" min="${pd.min}" max="${pd.max}" step="${pd.step}" value="${em[pd.key]}">
+          <button class="step-btn" data-inc="${pd.key}">+</button>
+        </div>
+      `;
+      grid.appendChild(card);
+
+      const updateVal = (nv) => {
+        if (em.rolling) return;
+        const clamped = Math.max(pd.min, Math.min(pd.max, Math.round(nv * 10) / 10));
+        em[pd.key] = clamped;
+        em.collected = lv.stars.map(() => false);
+        em.marble = null;
+        $('val-' + pd.key).textContent = fmtNum(clamped);
+        card.querySelector('input').value = clamped;
+        $('em-live-eq').innerHTML = formatEmFnHTML();
+        renderEmCadernoSide();
+      };
+
+      card.querySelector(`[data-dec="${pd.key}"]`).addEventListener('click', () => { Sound.clink(); updateVal(em[pd.key] - pd.step); });
+      card.querySelector(`[data-inc="${pd.key}"]`).addEventListener('click', () => { Sound.clink(); updateVal(em[pd.key] + pd.step); });
+      card.querySelector(`[data-rng="${pd.key}"]`).addEventListener('input', e => updateVal(Number(e.target.value)));
+    });
+
+    $('btn-launch-marble').addEventListener('click', launchMarble);
+    renderEmCadernoSide();
+  }
+
+  function renderEmCadernoSide() {
+    const lv = state.level;
+    const { a, b, c } = state.em;
+    dom.cadernoSideTitle.textContent = '📓 Análise ao Vivo no Caderno';
+
+    if (lv.fnType === 'linear') {
+      const comportamento = a > 0 ? 'Crescente (a > 0)' : a < 0 ? 'Decrescente (a < 0)' : 'Constante (a = 0)';
+      const raiz = a !== 0 ? fmtNum(-b / a) : 'Não existe';
+      dom.cadernoSideBody.innerHTML = `
+        <div class="c-step">
+          <div class="c-step-num">Comportamento da Reta</div>
+          <div class="c-step-math">${comportamento}</div>
+        </div>
+        <div class="c-step step-green">
+          <div class="c-step-num">Onde corta o eixo Y (x = 0)</div>
+          <div class="c-step-math">(0, ${fmtNum(b)})</div>
+        </div>
+        <div class="c-step step-violet">
+          <div class="c-step-num">Raiz da Função (f(x) = 0)</div>
+          <div class="c-step-math">x = −b / a = ${raiz}</div>
+        </div>
+      `;
+    } else {
+      const conc = a > 0 ? 'Para cima ∪ (mínimo)' : a < 0 ? 'Para baixo ∩ (máximo)' : 'Degenerada (reta!)';
+      let xvTxt = '—', yvTxt = '—', deltaTxt = '—', rootsTxt = '—';
+      if (Math.abs(a) > 1e-6) {
+        const xv = -b / (2 * a);
+        const yv = a * xv * xv + b * xv + c;
+        const delta = b * b - 4 * a * c;
+        xvTxt = fmtNum(xv);
+        yvTxt = fmtNum(yv);
+        deltaTxt = fmtNum(delta);
+        if (delta > 1e-6) {
+          const r1 = (-b - Math.sqrt(delta)) / (2 * a);
+          const r2 = (-b + Math.sqrt(delta)) / (2 * a);
+          const lo = Math.min(r1, r2), hi = Math.max(r1, r2);
+          rootsTxt = `x₁ = ${fmtNum(lo)}  e  x₂ = ${fmtNum(hi)}`;
+        } else if (Math.abs(delta) <= 1e-6) {
+          rootsTxt = `Raiz dupla x = ${xvTxt}`;
+        } else {
+          rootsTxt = 'Sem raízes reais (Δ < 0)';
+        }
+      }
+      dom.cadernoSideBody.innerHTML = `
+        <div class="c-step">
+          <div class="c-step-num">Concavidade</div>
+          <div class="c-step-math">${conc}</div>
+        </div>
+        <div class="c-step step-violet">
+          <div class="c-step-num">Vértice Automático (xᵥ = −b/2a)</div>
+          <div class="c-step-math">V(${xvTxt}, ${yvTxt})</div>
+        </div>
+        <div class="c-step step-gold">
+          <div class="c-step-num">Raízes (Δ = ${deltaTxt})</div>
+          <div class="c-step-math">${rootsTxt}</div>
+        </div>
+      `;
+    }
+  }
+
+  function launchMarble() {
+    const lv = state.level;
+    const em = state.em;
+    if (em.rolling) return;
+
+    hideDiagnosis();
+    em.collected = lv.stars.map(() => false);
+    em.particles = [];
+
+    // Sample smooth curve path across visible domain [-7, 7]
+    const pts = [];
+    for (let x = -7; x <= 7.001; x += 0.05) {
+      const y = evalEmFn(x);
+      if (y >= -7.5 && y <= 7.5) {
+        pts.push({ x, y });
+      }
+    }
+
+    if (pts.length < 4) {
+      Sound.error();
+      showDiagnosis({
+        type: 'error',
+        head: '🚫 Função fora da tela!',
+        body: 'Sua função atual passou completamente fora do quadro visível. Ajuste os coeficientes para trazer a curva de volta!',
+        wrongStep: formatEmFnHTML(),
+        rightStep: 'Aproxime b e c de 0 para visualizar a curva no plano'
+      });
+      return;
+    }
+
+    // Arc-length resample so marble moves at smooth visual speed
+    const resampled = [pts[0]];
+    let acc = 0;
+    const stepLen = 0.14;
+    for (let i = 1; i < pts.length; i++) {
+      const dx = pts[i].x - pts[i - 1].x;
+      const dy = pts[i].y - pts[i - 1].y;
+      const seg = Math.hypot(dx, dy);
+      if (seg > 1.5) {
+        // discontinuity (curve left and re-entered)
+        resampled.push(pts[i]);
+        acc = 0;
+        continue;
+      }
+      acc += seg;
+      if (acc >= stepLen) {
+        resampled.push(pts[i]);
+        acc = 0;
+      }
+    }
+
+    em.rolling = true;
+    em.marble = { path: resampled, idx: 0, x: resampled[0].x, y: resampled[0].y, trail: [] };
+    const btn = $('btn-launch-marble');
+    if (btn) btn.disabled = true;
+    Sound.launch();
+  }
+
+  function finishMarbleRun() {
+    const lv = state.level;
+    const em = state.em;
+    em.rolling = false;
+    const btn = $('btn-launch-marble');
+    if (btn) btn.disabled = false;
+
+    const got = em.collected.filter(Boolean).length;
+    const total = lv.stars.length;
+
+    if (got === total) {
+      awardPhaseCompletion(`A esfera percorreu <strong>${formatEmFnHTML()}</strong> e coletou todas as ${total} estrelas!`);
+      return;
+    }
+
+    // Specific Diagnosis for Marbleslides!
+    Sound.error();
+    const t = lv.target;
+    let head = `⭐ Coletou ${got} de ${total} estrelas`;
+    let body = 'Ajuste os parâmetros da função e solte a esfera novamente.';
+    let wrongStep = formatEmFnHTML();
+    let rightStep = '';
+
+    if (lv.fnType === 'linear') {
+      if (Math.abs(em.a - t.b) < 0.01 && Math.abs(em.b - t.a) < 0.01 && t.a !== t.b) {
+        head = '🔀 Você inverteu a e b!';
+        body = `O coeficiente <strong>a</strong> é a inclinação da reta, e <strong>b</strong> é onde ela corta o eixo Y.`;
+        rightStep = `Troque os valores: tente a = ${fmtNum(t.a)} e b = ${fmtNum(t.b)}`;
+      } else if (t.a < 0 && em.a >= 0) {
+        head = '📉 A reta precisa ser decrescente!';
+        body = `As estrelas descem da esquerda para a direita, mas seu a = ${fmtNum(em.a)} está fazendo a reta subir (ou ficar reta).`;
+        rightStep = 'Use um valor negativo para a (a < 0)';
+      } else if (t.a > 0 && em.a <= 0) {
+        head = '📈 A reta precisa ser crescente!';
+        body = `As estrelas sobem da esquerda para a direita — use um coeficiente angular a positivo!`;
+        rightStep = 'Use um valor positivo para a (a > 0)';
+      } else if (Math.abs(em.b - t.b) > 0.01) {
+        head = '🎯 Altura no eixo Y (b) fora do alvo';
+        body = `Sua reta cruzou o eixo Y em y = ${fmtNum(em.b)}, mas o trilho das estrelas cruza em y = ${fmtNum(t.b)}.`;
+        rightStep = `Ajuste b para ${fmtNum(t.b)}`;
+      } else {
+        head = '📐 Ajuste fino na inclinação (a)';
+        body = `O corte no eixo Y (b = ${fmtNum(em.b)}) já está perfeito! Agora calibre apenas a inclinação a.`;
+        rightStep = `Para cada +1 em x, a reta precisa variar ${fmtNum(t.a)} em y`;
+      }
+    } else {
+      // Quadratic diagnosis
+      if (Math.sign(em.a) !== Math.sign(t.a)) {
+        head = '🙃 Concavidade invertida!';
+        body = `As estrelas formam um arco voltado para ${t.a > 0 ? 'cima (∪)' : 'baixo (∩)'}, mas seu a = ${fmtNum(em.a)} abriu para o lado oposto!`;
+        rightStep = `Use a ${t.a > 0 ? 'positivo (a > 0)' : 'negativo (a < 0)'}`;
+      } else if (Math.abs(em.a) < 1e-6) {
+        head = '⚠️ Com a = 0, não há parábola!';
+        body = 'Quando a = 0, o termo x² some e a função vira uma reta.';
+        rightStep = `Escolha a ${t.a > 0 ? '> 0' : '< 0'}`;
+      } else {
+        const curXv = -em.b / (2 * em.a);
+        const tarXv = -t.b / (2 * t.a);
+        if (Math.abs(curXv - tarXv) > 0.25) {
+          head = '👑 Vértice deslocado na horizontal (xᵥ)';
+          body = `O vértice da sua parábola ficou em xᵥ = ${fmtNum(curXv)}, mas a estrela coroa está em xᵥ = ${fmtNum(tarXv)}.`;
+          rightStep = `Lembre: xᵥ = −b / (2a). Para xᵥ = ${fmtNum(tarXv)}, ajuste b (atenção ao sinal!)`;
+        } else if (Math.abs(em.a - t.a) > 0.01) {
+          head = '↔️ Abertura da parábola (|a|)';
+          body = `O eixo de simetria está ótimo, mas a parábola está ${Math.abs(em.a) > Math.abs(t.a) ? 'fechada demais' : 'aberta demais'} para pegar todas as estrelas.`;
+          rightStep = `Ajuste a abertura modificando o valor de a`;
+        } else {
+          head = '↕️ Altura vertical (c) fora do alvo';
+          body = `A abertura e o xᵥ estão corretos! Falta apenas subir ou descer a parábola ajustando o termo c.`;
+          rightStep = `Mova c até o vértice tocar a estrela coroa`;
+        }
+      }
+    }
+
+    showDiagnosis({ type: 'error', head, body, wrongStep, rightStep });
+  }
+
+  /* ============================================================
+     11. ENEM TRACK — INTERACTIVE MISSIONS & DIAGNOSIS
+     ============================================================ */
+  function renderEnemUI() {
+    const lv = state.level;
+    const pr = lv.probe;
+
+    dom.controlsArea.innerHTML = `
+      <div class="param-card" style="margin-bottom:12px;">
+        <div class="param-top">
+          <span class="param-name">🔎 ${pr.label}</span>
+          <span class="param-val val-v" id="enem-probe-val">${fmtNum(state.enem.probeVal)}</span>
+        </div>
+        <div class="param-ctrl">
+          <button class="step-btn" id="enem-pr-dec">−</button>
+          <input type="range" id="enem-pr-rng" min="${pr.min}" max="${pr.max}" step="${pr.step}" value="${state.enem.probeVal}">
+          <button class="step-btn" id="enem-pr-inc">+</button>
+        </div>
+      </div>
+
+      <form class="enem-answer-row" id="enem-form" autocomplete="off">
+        ${lv.inputs.map(inp => `
+          <div class="input-group">
+            <label for="${inp.id}">${inp.label}</label>
+            <input class="math-input" id="${inp.id}" type="text" inputmode="decimal" placeholder="${inp.placeholder}" required />
+          </div>
+        `).join('')}
+        <button type="submit" class="btn-primary btn-emerald">✓ Conferir Resposta</button>
+      </form>
+    `;
+
+    const setProbe = (nv) => {
+      const c = Math.max(pr.min, Math.min(pr.max, Math.round(nv * 10) / 10));
+      state.enem.probeVal = c;
+      $('enem-probe-val').textContent = fmtNum(c);
+      $('enem-pr-rng').value = c;
+      renderEnemCadernoSide();
+    };
+
+    $('enem-pr-dec').addEventListener('click', () => { Sound.clink(); setProbe(state.enem.probeVal - pr.step); });
+    $('enem-pr-inc').addEventListener('click', () => { Sound.clink(); setProbe(state.enem.probeVal + pr.step); });
+    $('enem-pr-rng').addEventListener('input', e => setProbe(Number(e.target.value)));
+    $('enem-form').addEventListener('submit', e => {
+      e.preventDefault();
+      verifyEnemAnswer();
+    });
+
+    renderEnemCadernoSide();
+  }
+
+  function renderEnemCadernoSide() {
+    const lv = state.level;
+    const d = lv.data;
+    const x = state.enem.probeVal;
+
+    if (state.enem.revealAnswer) {
+      dom.cadernoSideTitle.textContent = '📓 Resolução ENEM em 3 Passos';
+      dom.cadernoSideBody.innerHTML = lv.steps.map((st, idx) => `
+        <div class="c-step ${idx === 2 ? 'step-green' : idx === 1 ? 'step-violet' : ''}">
+          <div class="c-step-num">${st.title}</div>
+          <div class="c-step-math">${st.math}</div>
+        </div>
+      `).join('');
+      return;
+    }
+
+    dom.cadernoSideTitle.textContent = '📊 Leitura Interativa do Gráfico';
+    let liveHTML = '';
+    if (lv.enemType === 'plans') {
+      const vA = d.a1 * x + d.b1;
+      const vB = d.a2 * x + d.b2;
+      const cheaper = vA < vB ? 'Plano A é mais barato' : vB < vA ? 'Plano B é mais barato' : 'EMPATE EXATO! ✨';
+      liveHTML = `
+        <div class="c-step"><div class="c-step-num">Com x = ${x} GB</div><div class="c-step-math">Plano A = R$ ${vA} &nbsp;|&nbsp; Plano B = R$ ${vB}</div></div>
+        <div class="c-step step-green"><div class="c-step-num">Comparação</div><div class="c-step-math">${cheaper}</div></div>
+      `;
+    } else if (lv.enemType === 'profit') {
+      const L = -d.a * x * x + d.b * x - d.c;
+      liveHTML = `
+        <div class="c-step"><div class="c-step-num">Simulação em x = ${x} lotes</div><div class="c-step-math">L(${x}) = R$ ${L} mil</div></div>
+        <div class="c-step step-violet"><div class="c-step-num">Lembrete ENEM</div><div style="font-size:13px;">Para achar o <strong>x</strong> do ponto de máximo, use xᵥ = −b / (2a).</div></div>
+      `;
+    } else if (lv.enemType === 'fence') {
+      const ySide = d.P - 2 * x;
+      const area = x * ySide;
+      liveHTML = `
+        <div class="c-step"><div class="c-step-num">Horta com largura x = ${x} m</div><div class="c-step-math">Frente paralela ao muro: y = ${ySide} m</div></div>
+        <div class="c-step step-green"><div class="c-step-num">Área atual A(${x})</div><div class="c-step-math">${x} × ${ySide} = ${area} m²</div></div>
+      `;
+    } else if (lv.enemType === 'breakeven') {
+      const C = d.cv * x + d.cf;
+      const R = d.price * x;
+      const bal = R - C;
+      liveHTML = `
+        <div class="c-step"><div class="c-step-num">Vendendo ${x} bolos</div><div class="c-step-math">Receita = R$ ${R} &nbsp;|&nbsp; Custo = R$ ${C}</div></div>
+        <div class="c-step ${bal >= 0 ? 'step-green' : 'step-gold'}"><div class="c-step-num">Resultado</div><div class="c-step-math">${bal === 0 ? 'Equilíbrio exato (R$ 0)!' : bal > 0 ? 'Lucro de R$ ' + bal : 'Prejuízo de R$ ' + Math.abs(bal)}</div></div>
+      `;
+    } else if (lv.enemType === 'drain') {
+      const V = Math.max(0, d.v0 - d.rate * x);
+      liveHTML = `
+        <div class="c-step"><div class="c-step-num">Pontos medidos no gráfico</div><div class="c-step-math">(${d.t1} h → ${d.v1} L) &nbsp;e&nbsp; (${d.t2} h → ${d.v2} L)</div></div>
+        <div class="c-step step-violet"><div class="c-step-num">Cursor em t = ${x} h</div><div class="c-step-math">Tendência: ${V} litros</div></div>
+      `;
+    } else if (lv.enemType === 'projectile') {
+      const h = Math.max(0, -5 * x * x + d.b * x);
+      liveHTML = `
+        <div class="c-step"><div class="c-step-num">Simulação em t = ${fmtNum(x)} s</div><div class="c-step-math">Altura h(${fmtNum(x)}) = ${fmtNum(h)} metros</div></div>
+        <div class="c-step step-gold"><div class="c-step-num">Dica de Física + Matemática</div><div style="font-size:13px;">O tempo de subida até o topo (tᵥ) é metade do tempo total de voo!</div></div>
+      `;
+    }
+    dom.cadernoSideBody.innerHTML = liveHTML;
+  }
+
+  function verifyEnemAnswer() {
+    const lv = state.level;
+    const d = lv.data;
+    const vals = lv.inputs.map(inp => {
+      const raw = ($(inp.id).value || '').trim().replace(',', '.');
+      return Number(raw);
+    });
+
+    if (vals.some(v => Number.isNaN(v))) {
+      Sound.error();
+      showDiagnosis({
+        type: 'warn',
+        head: '🔢 Digite um número válido',
+        body: 'Informe apenas o valor numérico da resposta (ex: 12).'
+      });
+      return;
+    }
+
+    const allCorrect = lv.inputs.every((inp, idx) => Math.abs(vals[idx] - inp.expected) < 0.05);
+    if (allCorrect) {
+      state.enem.revealAnswer = true;
+      // Snap probe to the answer point for visual delight
+      if (lv.enemType === 'plans') state.enem.probeVal = d.xStar;
+      else if (lv.enemType === 'profit') state.enem.probeVal = d.xv;
+      else if (lv.enemType === 'fence') state.enem.probeVal = d.xv;
+      else if (lv.enemType === 'breakeven') state.enem.probeVal = d.xStar;
+      else if (lv.enemType === 'drain') state.enem.probeVal = d.tZero;
+      else if (lv.enemType === 'projectile') state.enem.probeVal = d.tv;
+      const prEl = $('enem-pr-rng');
+      if (prEl) { prEl.value = state.enem.probeVal; $('enem-probe-val').textContent = fmtNum(state.enem.probeVal); }
+
+      renderEnemCadernoSide();
+      awardPhaseCompletion('Modelagem ENEM cravada! Confira a resolução completa em 3 passos no Caderno Inteligente.');
+      return;
+    }
+
+    // Specific ENEM Error Diagnosis
+    Sound.error();
+    const u1 = vals[0];
+    let head = '🔍 Quase lá! Revise o passo algébrico';
+    let body = 'Veja a comparação abaixo para identificar onde houve o desvio.';
+    let wrongStep = `Sua resposta: ${fmtNum(u1)}`;
+    let rightStep = lv.hint;
+
+    if (lv.enemType === 'plans') {
+      if (Math.abs(u1 - d.yStar) < 0.1) {
+        head = '🎯 Você calculou o Custo (y), não a Quantidade (x)!';
+        body = `R$ ${d.yStar} é o valor pago no ponto de empate, mas o enunciado pediu a quantidade de GB (<strong>x</strong>).`;
+        wrongStep = `Respondeu y = ${d.yStar} (reais)`;
+        rightStep = `Resolva (${d.a1} − ${d.a2})x = ${d.b2} − ${d.b1} para achar x`;
+      } else if (Math.abs(u1 - Math.round((d.b2 - d.b1) / (d.a1 + d.a2))) < 0.5) {
+        head = '➕ Você somou as taxas em vez de subtrair!';
+        body = `Ao passar ${d.a2}x para o lado de ${d.a1}x, ele muda de sinal: fazemos ${d.a1}x − ${d.a2}x.`;
+        wrongStep = `Usou ${d.a1} + ${d.a2} = ${d.a1 + d.a2}`;
+        rightStep = `Subtraia: (${d.a1} − ${d.a2})x = ${d.b2 - d.b1}`;
+      }
+    } else if (lv.enemType === 'profit') {
+      if (Math.abs(u1 - d.yv) < 0.1) {
+        head = '⚠️ Clássica pegadinha do ENEM: xᵥ vs yᵥ!';
+        body = `Você calculou o <strong>lucro máximo yᵥ = R$ ${d.yv} mil</strong>, mas a pergunta pediu a <strong>quantidade xᵥ</strong> que gera esse lucro!`;
+        wrongStep = `Respondeu yᵥ = ${d.yv} (lucro máximo)`;
+        rightStep = `Calcule apenas xᵥ = −b / (2a) = −${d.b} / (2·(−${d.a}))`;
+      } else if (Math.abs(u1 + d.xv) < 0.1) {
+        head = '🔁 Sinal trocado na fórmula do vértice!';
+        body = `Como a = −${d.a} já é negativo, o sinal de menos do numerador cancela com o do denominador: (−) ÷ (−) = (+).`;
+        wrongStep = `xᵥ = −${d.xv} (quantidade negativa)`;
+        rightStep = `xᵥ = −${d.b} / (−${2 * d.a}) = +${d.xv}`;
+      } else if (Math.abs(u1 - 2 * d.xv) < 0.1) {
+        head = '➗ Esqueceu do fator 2 em −b / (2a)!';
+        body = `Você calculou −b / a = ${2 * d.xv}. Lembre que a fórmula do vértice divide por <strong>2a</strong>!`;
+        wrongStep = `−b / a = ${2 * d.xv}`;
+        rightStep = `xᵥ = −b / (2a) = ${d.b} / ${2 * d.a}`;
+      }
+    } else if (lv.enemType === 'fence') {
+      if (Math.abs(u1 - d.xv) < 0.1) {
+        head = '📏 Você achou a largura xᵥ, falta calcular a ÁREA yᵥ!';
+        body = `Perfeito: a largura ideal é xᵥ = ${d.xv} m! Agora multiplique pelo comprimento y = ${d.P} − 2·(${d.xv}) = ${d.ySide} m para achar a área máxima.`;
+        wrongStep = `Respondeu xᵥ = ${d.xv} m (lado)`;
+        rightStep = `Área máxima = ${d.xv} · ${d.ySide} m²`;
+      } else if (Math.abs(u1 - (d.P / 4) * (d.P / 4)) < 0.1) {
+        head = '🧱 Lembre do muro (são 3 lados, não 4)!';
+        body = `Você calculou como se cercasse os 4 lados (um quadrado de lado ${d.P / 4}). Com o muro protegendo um lado, usamos 2x + y = ${d.P}!`;
+        wrongStep = `Assumiu 4 lados → (${d.P / 4})² = ${(d.P / 4) ** 2} m²`;
+        rightStep = `Com 3 lados: A(x) = x(${d.P} − 2x) ⇒ largura ${d.xv} m × frente ${d.ySide} m`;
+      }
+    } else if (lv.enemType === 'breakeven') {
+      if (Math.abs(u1 - Math.round(d.cf / d.price)) < 0.6) {
+        head = '🍰 Faltou descontar o custo variável de cada bolo!';
+        body = `Você dividiu o custo fixo R$ ${d.cf} pelo preço de venda R$ ${d.price}, mas cada bolo custa R$ ${d.cv} para produzir.`;
+        wrongStep = `${d.cf} ÷ ${d.price} (ignorou o custo variável R$ ${d.cv})`;
+        rightStep = `Use a margem por bolo: ${d.price} − ${d.cv} = R$ ${d.margin} ⇒ ${d.cf} ÷ ${d.margin}`;
+      } else if (Math.abs(u1 - d.revStar) < 0.5) {
+        head = '💰 Você informou o valor em Reais, não a quantidade x!';
+        body = `R$ ${d.revStar} é o faturamento no empate. A pergunta pede quantos bolos (x) foram vendidos.`;
+        wrongStep = `Respondeu R$ ${d.revStar}`;
+        rightStep = `Divida o custo fixo pela margem: ${d.cf} ÷ ${d.margin}`;
+      }
+    } else if (lv.enemType === 'drain') {
+      if (Math.abs(u1 - d.rate) < 0.1) {
+        head = '💧 Você calculou a taxa por hora, falta o instante t!';
+        body = `${d.rate} L/h é quanto o reservatório perde a cada hora. Agora descubra em quantas horas o volume inicial (${d.v0} L) chega a zero!`;
+        wrongStep = `Respondeu a taxa = ${d.rate} L/h`;
+        rightStep = `Calcule t = V₀ ÷ taxa = ${d.v0} ÷ ${d.rate}`;
+      } else if (Math.abs(u1 - (d.tZero - d.t2)) < 0.1) {
+        head = '⏱️ Contou apenas o tempo APÓS a 2ª leitura!';
+        body = `Faltam ${d.tZero - d.t2} h após t = ${d.t2} h, porém a pergunta pede o instante t contado desde o início (t = 0).`;
+        wrongStep = `Respondeu o tempo restante (${d.tZero - d.t2} h)`;
+        rightStep = `Some o tempo já decorrido: ${d.t2} + ${d.tZero - d.t2} = ${d.tZero} h`;
+      }
+    } else if (lv.enemType === 'projectile') {
+      const u2 = vals[1];
+      wrongStep = `hₘáₓ = ${fmtNum(u1)} m, tₛₒₗₒ = ${fmtNum(u2)} s`;
+      if (Math.abs(u1 - d.tv) < 0.1) {
+        head = '🚀 Você colocou o tempo tᵥ no campo da Altura Máxima!';
+        body = `tᵥ = ${d.tv} s é o instante em que o foguete atinge o topo. Substitua t = ${d.tv} em h(t) para obter a altura em metros!`;
+        rightStep = `h(${d.tv}) = −5·(${d.tv})² + ${d.b}·(${d.tv}) = ${d.hMax} m`;
+      } else if (Math.abs(u2 - d.tv) < 0.1) {
+        head = '⏱️ Tempo de volta ao solo é o DOBRO de tᵥ!';
+        body = `Em t = ${d.tv} s o foguete está no ponto mais alto! Ele ainda precisa descer pelo mesmo tempo até tocar o chão.`;
+        rightStep = `Tempo total de voo = 2 · tᵥ = ${d.tSolo} s`;
+      }
+    }
+
+    showDiagnosis({ type: 'error', head, body, wrongStep, rightStep });
+  }
+
+  /* ============================================================
+     12. HIGH-DPI CANVAS RENDERER (60 FPS LOOP)
+     ============================================================ */
+  function resizeCanvas() {
+    const c = dom.canvas;
+    const rect = dom.canvasBox.getBoundingClientRect();
+    if (rect.width < 10) return;
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const targetH = dom.canvasBox.classList.contains('tall') ? (window.innerWidth < 640 ? 320 : 390) : (window.innerWidth < 640 ? 270 : 330);
+    c.width = Math.round(rect.width * dpr);
+    c.height = Math.round(targetH * dpr);
+    c.style.height = targetH + 'px';
+    state.w = rect.width;
+    state.h = targetH;
+    state.ctx = c.getContext('2d');
+    state.ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+
+  function roundRect(ctx, x, y, w, h, r) {
+    ctx.beginPath();
+    ctx.moveTo(x + r, y);
+    ctx.arcTo(x + w, y, x + w, y + h, r);
+    ctx.arcTo(x + w, y + h, x, y + h, r);
+    ctx.arcTo(x, y + h, x, y, r);
+    ctx.arcTo(x, y, x + w, y, r);
+    ctx.closePath();
+  }
+
+  /* ---------------- RENDER 1: PHYSICS BALANCE SCALE ---------------- */
+  function drawBalanceScale(ctx, dt, now) {
+    const b = state.bal;
+    const W = state.w;
+    const H = state.h;
+
+    // Update spring physics
+    if (now > b.tiltLockUntil) {
+      b.targetAngle = Math.sin(now * 0.0018) * 0.008; // gentle living breath
+    }
+    const stiffness = 120;
+    const damping = 9.5;
+    const force = (b.targetAngle - b.angle) * stiffness;
+    b.angVel += (force - b.angVel * damping) * dt;
+    b.angle += b.angVel * dt;
+
+    // Background subtle radial spotlight
+    const bgGrad = ctx.createRadialGradient(W / 2, H * 0.35, 20, W / 2, H * 0.5, W * 0.6);
+    bgGrad.addColorStop(0, '#FFFFFF');
+    bgGrad.addColorStop(1, '#F1F5F9');
+    ctx.fillStyle = bgGrad;
+    ctx.fillRect(0, 0, W, H);
+
+    // Subtle desk floor line
+    const baseY = H - 28;
+    ctx.strokeStyle = '#E2E8F0';
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.moveTo(30, baseY);
+    ctx.lineTo(W - 30, baseY);
+    ctx.stroke();
+
+    const cx = W / 2;
+    const pivotY = H * 0.34;
+    const armLen = Math.min(W * 0.31, 210);
+
+    // Flash aura around fulcrum on action/trap
+    if (now < b.flashUntil && b.flashColor) {
+      const alpha = (b.flashUntil - now) / 900;
+      ctx.save();
+      ctx.beginPath();
+      ctx.arc(cx, pivotY, 55, 0, Math.PI * 2);
+      ctx.fillStyle = b.flashColor === '#F59E0B'
+        ? `rgba(245, 158, 11, ${alpha * 0.32})`
+        : `rgba(16, 185, 129, ${alpha * 0.25})`;
+      ctx.fill();
+      ctx.restore();
+    }
+
+    // Golden pedestal stand
+    const standGrad = ctx.createLinearGradient(cx - 14, pivotY, cx + 14, baseY);
+    standGrad.addColorStop(0, '#FDE68A');
+    standGrad.addColorStop(0.5, '#D97706');
+    standGrad.addColorStop(1, '#92400E');
+    ctx.fillStyle = standGrad;
+    roundRect(ctx, cx - 8, pivotY + 6, 16, baseY - pivotY - 18, 6);
+    ctx.fill();
+
+    // Base plinth
+    const plinthGrad = ctx.createLinearGradient(cx - 75, baseY - 18, cx + 75, baseY);
+    plinthGrad.addColorStop(0, '#F59E0B');
+    plinthGrad.addColorStop(0.5, '#FDE68A');
+    plinthGrad.addColorStop(1, '#B45309');
+    ctx.fillStyle = plinthGrad;
+    roundRect(ctx, cx - 72, baseY - 16, 144, 16, 8);
+    ctx.fill();
+    ctx.strokeStyle = '#92400E';
+    ctx.lineWidth = 1.5;
+    ctx.stroke();
+
+    // Equality badge on pedestal
+    ctx.save();
+    ctx.fillStyle = Math.abs(b.angle) > 0.1 ? '#FEF3C7' : '#FFFFFF';
+    ctx.strokeStyle = Math.abs(b.angle) > 0.1 ? '#F59E0B' : '#CBD5E1';
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.arc(cx, pivotY + (baseY - pivotY) * 0.48, 20, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.stroke();
+    ctx.fillStyle = Math.abs(b.angle) > 0.1 ? '#D97706' : '#0F172A';
+    ctx.font = '800 20px Georgia, serif';
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillText(Math.abs(b.angle) > 0.1 ? '≠' : '=', cx, pivotY + (baseY - pivotY) * 0.48 + 1);
+    ctx.restore();
+
+    // Rotating Golden Beam
+    ctx.save();
+    ctx.translate(cx, pivotY);
+    ctx.rotate(b.angle);
+
+    const beamGrad = ctx.createLinearGradient(-armLen, -8, armLen, 8);
+    beamGrad.addColorStop(0, '#B45309');
+    beamGrad.addColorStop(0.25, '#FBBF24');
+    beamGrad.addColorStop(0.5, '#FEF3C7');
+    beamGrad.addColorStop(0.75, '#FBBF24');
+    beamGrad.addColorStop(1, '#B45309');
+    ctx.fillStyle = beamGrad;
+    roundRect(ctx, -armLen - 12, -7, (armLen + 12) * 2, 14, 7);
+    ctx.fill();
+    ctx.strokeStyle = '#92400E';
+    ctx.lineWidth = 1.5;
+    ctx.stroke();
+
+    // Center golden jewel pivot
+    ctx.beginPath();
+    ctx.arc(0, 0, 12, 0, Math.PI * 2);
+    ctx.fillStyle = '#F59E0B';
+    ctx.fill();
+    ctx.strokeStyle = '#78350F';
+    ctx.lineWidth = 2;
+    ctx.stroke();
+    ctx.beginPath();
+    ctx.arc(-3, -3, 3.5, 0, Math.PI * 2);
+    ctx.fillStyle = 'rgba(255,255,255,0.75)';
+    ctx.fill();
+    ctx.restore();
+
+    // Pan attachment points in world space
+    const leftX = cx - Math.cos(b.angle) * armLen;
+    const leftY = pivotY - Math.sin(b.angle) * armLen;
+    const rightX = cx + Math.cos(b.angle) * armLen;
+    const rightY = pivotY + Math.sin(b.angle) * armLen;
+    const chainLen = Math.min(H * 0.34, 112);
+
+    drawScalePan(ctx, leftX, leftY, chainLen, b.lx, b.lc, 'ESQUERDA');
+    drawScalePan(ctx, rightX, rightY, chainLen, b.rx, b.rc, 'DIREITA');
+
+    // Update & render sparkles
+    for (let i = b.particles.length - 1; i >= 0; i--) {
+      const pt = b.particles[i];
+      pt.x += pt.vx;
+      pt.y += pt.vy;
+      pt.vy += 0.08;
+      pt.life -= dt * 1.4;
+      if (pt.life <= 0) { b.particles.splice(i, 1); continue; }
+      ctx.globalAlpha = pt.life;
+      ctx.fillStyle = pt.color;
+      ctx.beginPath();
+      ctx.arc(pt.x, pt.y, pt.r * pt.life, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.globalAlpha = 1;
+    }
+  }
+
+  function decomposeConstant(cVal) {
+    // Neat visual breakdown of weight blocks so pans look tactile & never overflow
+    const sign = cVal >= 0 ? 1 : -1;
+    let rem = Math.abs(cVal);
+    const blocks = [];
+    while (rem >= 10 && blocks.length < 4) { blocks.push({ v: 10 * sign, w: 36, h: 24 }); rem -= 10; }
+    while (rem >= 5 && blocks.length < 6) { blocks.push({ v: 5 * sign, w: 30, h: 22 }); rem -= 5; }
+    if (rem > 4) {
+      blocks.push({ v: rem * sign, w: 32, h: 22 });
+    } else {
+      for (let i = 0; i < rem; i++) blocks.push({ v: 1 * sign, w: 22, h: 22 });
+    }
+    return blocks;
+  }
+
+  function drawScalePan(ctx, hookX, hookY, chainLen, xCount, cVal, sideLabel) {
+    const panW = Math.min(state.w * 0.34, 186);
+    const panY = hookY + chainLen;
+
+    // Hanging chains
+    ctx.strokeStyle = '#B45309';
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.moveTo(hookX, hookY);
+    ctx.lineTo(hookX - panW * 0.42, panY);
+    ctx.moveTo(hookX, hookY);
+    ctx.lineTo(hookX + panW * 0.42, panY);
+    ctx.stroke();
+
+    // Hook ring
+    ctx.fillStyle = '#F59E0B';
+    ctx.beginPath();
+    ctx.arc(hookX, hookY, 5, 0, Math.PI * 2);
+    ctx.fill();
+
+    // Pan tray (golden saucer)
+    const trayGrad = ctx.createLinearGradient(hookX - panW / 2, panY, hookX + panW / 2, panY + 14);
+    trayGrad.addColorStop(0, '#B45309');
+    trayGrad.addColorStop(0.5, '#FDE68A');
+    trayGrad.addColorStop(1, '#B45309');
+    ctx.fillStyle = trayGrad;
+    ctx.beginPath();
+    ctx.moveTo(hookX - panW / 2, panY);
+    ctx.lineTo(hookX + panW / 2, panY);
+    ctx.quadraticCurveTo(hookX + panW * 0.42, panY + 18, hookX, panY + 18);
+    ctx.quadraticCurveTo(hookX - panW * 0.42, panY + 18, hookX - panW / 2, panY);
+    ctx.closePath();
+    ctx.fill();
+    ctx.strokeStyle = '#92400E';
+    ctx.lineWidth = 1.5;
+    ctx.stroke();
+
+    // Place items on top of panY
+    const items = [];
+    for (let i = 0; i < xCount; i++) {
+      items.push({ type: 'x', w: 32, h: 32 });
+    }
+    if (cVal !== 0) {
+      decomposeConstant(cVal).forEach(blk => items.push({ type: 'c', ...blk }));
+    }
+
+    // Arrange items in up to 2 neat rows sitting flush on pan
+    const maxRowW = panW - 18;
+    const rows = [[]];
+    let curW = 0;
+    items.forEach(it => {
+      if (curW + it.w + 4 > maxRowW && rows[rows.length - 1].length > 0) {
+        rows.push([it]);
+        curW = it.w + 4;
+      } else {
+        rows[rows.length - 1].push(it);
+        curW += it.w + 4;
+      }
+    });
+
+    let baseRowY = panY - 2;
+    rows.forEach(row => {
+      const totalW = row.reduce((acc, it) => acc + it.w, 0) + (row.length - 1) * 5;
+      let rx = hookX - totalW / 2;
+      let maxH = 0;
+      row.forEach(it => {
+        const yTop = baseRowY - it.h;
+        if (it.type === 'x') {
+          drawCrystalX(ctx, rx, yTop, it.w, it.h);
+        } else {
+          drawWeightBlock(ctx, rx, yTop, it.w, it.h, it.v);
+        }
+        rx += it.w + 5;
+        if (it.h > maxH) maxH = it.h;
+      });
+      baseRowY -= (maxH + 4);
+    });
+
+    // Crisp algebraic summary pill below pan
+    const pillText = (xCount > 0 ? (xCount === 1 ? 'x' : `${xCount}x`) : '') +
+      (cVal !== 0 ? (xCount > 0 ? (cVal > 0 ? ` + ${cVal}` : ` − ${Math.abs(cVal)}`) : (cVal < 0 ? `−${Math.abs(cVal)}` : `${cVal}`)) : (xCount === 0 ? '0' : ''));
+    ctx.save();
+    ctx.font = '800 13px Georgia, serif';
+    const tw = Math.max(58, ctx.measureText(pillText).width + 20);
+    ctx.fillStyle = '#FFFFFF';
+    ctx.strokeStyle = '#CBD5E1';
+    ctx.lineWidth = 1.5;
+    roundRect(ctx, hookX - tw / 2, panY + 24, tw, 24, 12);
+    ctx.fill();
+    ctx.stroke();
+    ctx.fillStyle = '#0F172A';
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillText(pillText, hookX, panY + 36);
+    ctx.restore();
+  }
+
+  function drawCrystalX(ctx, x, y, w, h) {
+    ctx.save();
+    const grad = ctx.createLinearGradient(x, y, x + w, y + h);
+    grad.addColorStop(0, '#60A5FA');
+    grad.addColorStop(0.5, '#2563EB');
+    grad.addColorStop(1, '#1E40AF');
+    ctx.shadowColor = 'rgba(37, 99, 235, 0.35)';
+    ctx.shadowBlur = 8;
+    ctx.fillStyle = grad;
+    roundRect(ctx, x, y, w, h, 8);
+    ctx.fill();
+    ctx.shadowBlur = 0;
+
+    // Crystal top facet shine
+    ctx.fillStyle = 'rgba(255,255,255,0.28)';
+    roundRect(ctx, x + 3, y + 3, w - 6, h * 0.35, 5);
+    ctx.fill();
+
+    ctx.strokeStyle = '#1D4ED8';
+    ctx.lineWidth = 1.5;
+    roundRect(ctx, x, y, w, h, 8);
+    ctx.stroke();
+
+    ctx.fillStyle = '#FFFFFF';
+    ctx.font = 'italic 800 18px Georgia, serif';
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillText('x', x + w / 2, y + h / 2 + 1);
+    ctx.restore();
+  }
+
+  function drawWeightBlock(ctx, x, y, w, h, val) {
+    ctx.save();
+    const isNeg = val < 0;
+    const grad = ctx.createLinearGradient(x, y, x, y + h);
+    if (isNeg) {
+      grad.addColorStop(0, '#FB7185');
+      grad.addColorStop(1, '#E11D48');
+    } else {
+      grad.addColorStop(0, '#34D399');
+      grad.addColorStop(1, '#059669');
+    }
+    ctx.fillStyle = grad;
+    roundRect(ctx, x, y, w, h, 6);
+    ctx.fill();
+    ctx.strokeStyle = isNeg ? '#9F1239' : '#047857';
+    ctx.lineWidth = 1.4;
+    ctx.stroke();
+
+    ctx.fillStyle = '#FFFFFF';
+    ctx.font = '800 11.5px ui-monospace, monospace';
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillText(val > 0 ? `+${val}` : `−${Math.abs(val)}`, x + w / 2, y + h / 2 + 0.5);
+    ctx.restore();
+  }
+
+  /* ---------------- RENDER 2: COORDINATE GRID & MARBLESLIDES (1º EM & BOSS 9º) ---------------- */
+  function createGridMapper(W, H, xMin, xMax, yMin, yMax, pad = 34) {
+    const plotW = W - pad * 2;
+    const plotH = H - pad * 2;
+    return {
+      toPxX: x => pad + ((x - xMin) / (xMax - xMin)) * plotW,
+      toPxY: y => pad + ((yMax - y) / (yMax - yMin)) * plotH,
+      xMin, xMax, yMin, yMax, pad, plotW, plotH
+    };
+  }
+
+  function drawCoordGrid(ctx, map) {
+    const { xMin, xMax, yMin, yMax, toPxX, toPxY, pad, plotW, plotH } = map;
+    ctx.fillStyle = '#FFFFFF';
+    ctx.fillRect(0, 0, state.w, state.h);
+
+    // Grid lines
+    ctx.lineWidth = 1;
+    for (let x = Math.ceil(xMin); x <= Math.floor(xMax); x++) {
+      const px = toPxX(x);
+      ctx.strokeStyle = x === 0 ? '#64748B' : '#E8EEF6';
+      ctx.lineWidth = x === 0 ? 2 : 1;
+      ctx.beginPath();
+      ctx.moveTo(px, pad);
+      ctx.lineTo(px, pad + plotH);
+      ctx.stroke();
+    }
+    for (let y = Math.ceil(yMin); y <= Math.floor(yMax); y++) {
+      const py = toPxY(y);
+      ctx.strokeStyle = y === 0 ? '#64748B' : '#E8EEF6';
+      ctx.lineWidth = y === 0 ? 2 : 1;
+      ctx.beginPath();
+      ctx.moveTo(pad, py);
+      ctx.lineTo(pad + plotW, py);
+      ctx.stroke();
+    }
+
+    // Crisp axis labels
+    const ox = toPxX(0);
+    const oy = toPxY(0);
+    ctx.fillStyle = '#64748B';
+    ctx.font = '700 11px ui-monospace, monospace';
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'top';
+    for (let x = Math.ceil(xMin); x <= Math.floor(xMax); x++) {
+      if (x === 0) continue;
+      ctx.fillText(String(x), toPxX(x), Math.min(pad + plotH - 12, Math.max(pad + 4, oy + 5)));
+    }
+    ctx.textAlign = 'right';
+    ctx.textBaseline = 'middle';
+    for (let y = Math.ceil(yMin); y <= Math.floor(yMax); y++) {
+      if (y === 0) continue;
+      ctx.fillText(String(y), Math.max(pad + 18, Math.min(pad + plotW - 4, ox - 6)), toPxY(y));
+    }
+
+    // x and y axis letters
+    ctx.fillStyle = '#0F172A';
+    ctx.font = 'italic 800 14px Georgia, serif';
+    ctx.textAlign = 'right';
+    ctx.fillText('x', pad + plotW - 2, oy - 12);
+    ctx.textAlign = 'left';
+    ctx.fillText('y', ox + 8, pad + 10);
+  }
+
+  function drawStarShape(ctx, cx, cy, outerR, innerR, fill, stroke) {
+    ctx.beginPath();
+    for (let i = 0; i < 10; i++) {
+      const r = i % 2 === 0 ? outerR : innerR;
+      const ang = -Math.PI / 2 + (Math.PI / 5) * i;
+      const px = cx + Math.cos(ang) * r;
+      const py = cy + Math.sin(ang) * r;
+      if (i === 0) ctx.moveTo(px, py);
+      else ctx.lineTo(px, py);
+    }
+    ctx.closePath();
+    ctx.fillStyle = fill;
+    ctx.fill();
+    ctx.strokeStyle = stroke;
+    ctx.lineWidth = 1.6;
+    ctx.stroke();
+  }
+
+  function drawMarblesStage(ctx, dt, now) {
+    const lv = state.level;
+    const em = state.em;
+    const map = createGridMapper(state.w, state.h, -7, 7, -6.5, 6.5, 32);
+    drawCoordGrid(ctx, map);
+
+    // Clip to plot area for curve
+    ctx.save();
+    ctx.beginPath();
+    ctx.rect(map.pad, map.pad, map.plotW, map.plotH);
+    ctx.clip();
+
+    // Draw student's live function curve
+    ctx.beginPath();
+    let started = false;
+    for (let x = -7; x <= 7.01; x += 0.06) {
+      const y = evalEmFn(x);
+      if (Math.abs(y) > 16) { started = false; continue; }
+      const px = map.toPxX(x), py = map.toPxY(y);
+      if (!started) { ctx.moveTo(px, py); started = true; }
+      else ctx.lineTo(px, py);
+    }
+    ctx.strokeStyle = lv.fnType === 'linear' ? '#2563EB' : '#7C3AED';
+    ctx.lineWidth = 4;
+    ctx.lineCap = 'round';
+    ctx.stroke();
+
+    // Highlight live Y-intercept & Vertex helper dot
+    if (lv.fnType === 'linear') {
+      const iy = map.toPxY(em.b);
+      ctx.fillStyle = '#059669';
+      ctx.beginPath();
+      ctx.arc(map.toPxX(0), iy, 5.5, 0, Math.PI * 2);
+      ctx.fill();
+    } else if (Math.abs(em.a) > 1e-6) {
+      const xv = -em.b / (2 * em.a);
+      const yv = evalEmFn(xv);
+      ctx.fillStyle = 'rgba(124, 58, 237, 0.22)';
+      ctx.beginPath();
+      ctx.arc(map.toPxX(xv), map.toPxY(yv), 10, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.fillStyle = '#7C3AED';
+      ctx.beginPath();
+      ctx.arc(map.toPxX(xv), map.toPxY(yv), 4.5, 0, Math.PI * 2);
+      ctx.fill();
+    }
+    ctx.restore();
+
+    // Draw glowing energy stars
+    const pulse = 1 + Math.sin(now * 0.006) * 0.08;
+    lv.stars.forEach((st, idx) => {
+      const sx = map.toPxX(st.x);
+      const sy = map.toPxY(st.y);
+      const done = em.collected[idx];
+
+      ctx.save();
+      if (!done) {
+        // Glow halo
+        ctx.beginPath();
+        ctx.arc(sx, sy, (st.isVertex ? 20 : 16) * pulse, 0, Math.PI * 2);
+        ctx.fillStyle = st.isRoot ? 'rgba(16, 185, 129, 0.22)' : 'rgba(245, 158, 11, 0.22)';
+        ctx.fill();
+        if (st.isRoot) {
+          // Portal ring for roots
+          ctx.strokeStyle = '#059669';
+          ctx.lineWidth = 2.5;
+          ctx.beginPath();
+          ctx.arc(sx, sy, 13 * pulse, 0, Math.PI * 2);
+          ctx.stroke();
+        }
+        drawStarShape(ctx, sx, sy, (st.isVertex ? 13 : 11) * pulse, 5.2, '#FBBF24', '#B45309');
+      } else {
+        // Collected checkmark badge
+        ctx.fillStyle = '#D1FAE5';
+        ctx.strokeStyle = '#059669';
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.arc(sx, sy, 11, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.stroke();
+        ctx.fillStyle = '#047857';
+        ctx.font = '800 12px sans-serif';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText('✓', sx, sy + 1);
+      }
+
+      if (st.label) {
+        ctx.font = '800 11px sans-serif';
+        const lw = ctx.measureText(st.label).width + 12;
+        const ly = sy - 24;
+        ctx.fillStyle = 'rgba(255,255,255,0.92)';
+        ctx.strokeStyle = '#CBD5E1';
+        ctx.lineWidth = 1;
+        roundRect(ctx, sx - lw / 2, ly - 9, lw, 18, 6);
+        ctx.fill();
+        ctx.stroke();
+        ctx.fillStyle = '#0F172A';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(st.label, sx, ly);
+      }
+      ctx.restore();
+    });
+
+    // Update & draw rolling marble
+    if (em.rolling && em.marble) {
+      const m = em.marble;
+      const stepsPerFrame = Math.max(1, Math.round(dt * 68));
+      for (let s = 0; s < stepsPerFrame; s++) {
+        m.idx++;
+        if (m.idx >= m.path.length) {
+          finishMarbleRun();
+          break;
+        }
+        const pt = m.path[m.idx];
+        m.x = pt.x;
+        m.y = pt.y;
+        m.trail.push({ x: pt.x, y: pt.y });
+        if (m.trail.length > 22) m.trail.shift();
+
+        // Check star collisions
+        lv.stars.forEach((st, idx) => {
+          if (!em.collected[idx]) {
+            const dist = Math.hypot(m.x - st.x, m.y - st.y);
+            if (dist < 0.42) {
+              em.collected[idx] = true;
+              const gotCount = em.collected.filter(Boolean).length;
+              Sound.star(gotCount - 1);
+              const sx = map.toPxX(st.x), sy = map.toPxY(st.y);
+              for (let k = 0; k < 14; k++) {
+                const ang = (Math.PI * 2 * k) / 14;
+                em.particles.push({
+                  x: sx, y: sy,
+                  vx: Math.cos(ang) * (1.8 + Math.random() * 2.2),
+                  vy: Math.sin(ang) * (1.8 + Math.random() * 2.2),
+                  color: pick(['#F59E0B', '#FBBF24', '#34D399', '#60A5FA']),
+                  life: 1
+                });
+              }
+            }
+          }
+        });
+      }
+    }
+
+    if (em.marble) {
+      const m = em.marble;
+      // Luminous trail
+      m.trail.forEach((tp, idx) => {
+        const ratio = (idx + 1) / m.trail.length;
+        ctx.fillStyle = `rgba(37, 99, 235, ${ratio * 0.35})`;
+        ctx.beginPath();
+        ctx.arc(map.toPxX(tp.x), map.toPxY(tp.y), 3 + ratio * 6, 0, Math.PI * 2);
+        ctx.fill();
+      });
+
+      // Glowing Marble
+      const mx = map.toPxX(m.x), my = map.toPxY(m.y);
+      const mg = ctx.createRadialGradient(mx - 3, my - 3, 2, mx, my, 12);
+      mg.addColorStop(0, '#FFFFFF');
+      mg.addColorStop(0.4, '#60A5FA');
+      mg.addColorStop(1, '#1D4ED8');
+      ctx.save();
+      ctx.shadowColor = 'rgba(37, 99, 235, 0.55)';
+      ctx.shadowBlur = 12;
+      ctx.fillStyle = mg;
+      ctx.beginPath();
+      ctx.arc(mx, my, 10.5, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.restore();
+    }
+
+    // Particles
+    for (let i = em.particles.length - 1; i >= 0; i--) {
+      const pt = em.particles[i];
+      pt.x += pt.vx;
+      pt.y += pt.vy;
+      pt.life -= dt * 1.6;
+      if (pt.life <= 0) { em.particles.splice(i, 1); continue; }
+      ctx.globalAlpha = pt.life;
+      ctx.fillStyle = pt.color;
+      ctx.beginPath();
+      ctx.arc(pt.x, pt.y, 4 * pt.life, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.globalAlpha = 1;
+    }
+  }
+
+  /* ---------------- RENDER 3: BOSS 9º ANO PARABOLA (QUAD9) ---------------- */
+  function drawQuad9Stage(ctx, now) {
+    const lv = state.level;
+    const q = state.q9;
+    const xv = -lv.b / 2;
+    const yv = xv * xv + lv.b * xv + lv.c;
+    const yMin = Math.min(-5, Math.floor(yv - 2));
+    const yMax = Math.max(8, Math.ceil(Math.abs(lv.c) + 3));
+    const map = createGridMapper(state.w, state.h, -6.5, 7.5, yMin, yMax, 34);
+    drawCoordGrid(ctx, map);
+
+    // Clip & draw parabola y = x² + bx + c
+    ctx.save();
+    ctx.beginPath();
+    ctx.rect(map.pad, map.pad, map.plotW, map.plotH);
+    ctx.clip();
+
+    ctx.beginPath();
+    let started = false;
+    for (let x = -6.5; x <= 7.5; x += 0.05) {
+      const y = x * x + lv.b * x + lv.c;
+      const px = map.toPxX(x), py = map.toPxY(y);
+      if (!started) { ctx.moveTo(px, py); started = true; }
+      else ctx.lineTo(px, py);
+    }
+    ctx.strokeStyle = '#2563EB';
+    ctx.lineWidth = 3.5;
+    ctx.stroke();
+
+    // Glowing rings at the true roots on X axis (hinting visually!)
+    const pulse = 1 + Math.sin(now * 0.005) * 0.1;
+    [lv.r1, lv.r2].forEach(r => {
+      const rx = map.toPxX(r), ry = map.toPxY(0);
+      ctx.beginPath();
+      ctx.arc(rx, ry, 11 * pulse, 0, Math.PI * 2);
+      ctx.fillStyle = 'rgba(245, 158, 11, 0.22)';
+      ctx.fill();
+      ctx.strokeStyle = '#D97706';
+      ctx.lineWidth = 2;
+      ctx.setLineDash([3, 3]);
+      ctx.stroke();
+      ctx.setLineDash([]);
+    });
+    ctx.restore();
+
+    // Draw student's selected x1 and x2 pins on X axis
+    const pins = [
+      { x: q.x1, lbl: `x₁=${q.x1}`, col: '#2563EB' },
+      { x: q.x2, lbl: `x₂=${q.x2}`, col: '#059669' }
+    ];
+    pins.forEach((pin, idx) => {
+      const px = map.toPxX(pin.x);
+      const py = map.toPxY(0);
+      const yOnCurve = pin.x * pin.x + lv.b * pin.x + lv.c;
+      const isHit = yOnCurve === 0;
+
+      // Vertical guide to curve if not on x-axis
+      if (!isHit && yOnCurve >= yMin && yOnCurve <= yMax) {
+        ctx.strokeStyle = 'rgba(225, 29, 72, 0.45)';
+        ctx.lineWidth = 1.6;
+        ctx.setLineDash([4, 4]);
+        ctx.beginPath();
+        ctx.moveTo(px, py);
+        ctx.lineTo(px, map.toPxY(yOnCurve));
+        ctx.stroke();
+        ctx.setLineDash([]);
+      }
+
+      ctx.fillStyle = isHit ? '#10B981' : pin.col;
+      ctx.beginPath();
+      ctx.arc(px, py, 8, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.strokeStyle = '#FFFFFF';
+      ctx.lineWidth = 2.2;
+      ctx.stroke();
+
+      const offsetY = idx === 0 ? -24 : 24;
+      ctx.font = '800 11.5px ui-monospace, monospace';
+      const tw = ctx.measureText(pin.lbl).width + 12;
+      ctx.fillStyle = isHit ? '#ECFDF5' : '#FFFFFF';
+      ctx.strokeStyle = isHit ? '#10B981' : pin.col;
+      ctx.lineWidth = 1.5;
+      roundRect(ctx, px - tw / 2, py + offsetY - 10, tw, 20, 7);
+      ctx.fill();
+      ctx.stroke();
+      ctx.fillStyle = isHit ? '#047857' : pin.col;
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText(pin.lbl, px, py + offsetY);
+    });
+  }
+
+  /* ---------------- RENDER 4: ENEM INTERACTIVE GRAPHS ---------------- */
+  function drawEnemStage(ctx, now) {
+    const lv = state.level;
+    const d = lv.data;
+    const W = state.w;
+    const H = state.h;
+    const probeX = state.enem.probeVal;
+
+    ctx.fillStyle = '#FFFFFF';
+    ctx.fillRect(0, 0, W, H);
+
+    // Special split visualization for Fence Area Optimization (Phase 3)
+    if (lv.enemType === 'fence') {
+      drawEnemFenceSplit(ctx, d, probeX, W, H);
+      return;
+    }
+
+    const padL = 56, padR = 26, padT = 28, padB = 40;
+    const plotW = W - padL - padR;
+    const plotH = H - padT - padB;
+
+    let xMax = lv.probe.max;
+    let yMin = 0, yMax = 100;
+    let xUnit = '', yUnit = '';
+
+    if (lv.enemType === 'plans') {
+      yMax = Math.ceil((d.a1 * xMax + d.b1) * 1.1 / 10) * 10;
+      xUnit = 'GB'; yUnit = 'R$';
+    } else if (lv.enemType === 'profit') {
+      yMin = Math.min(-d.c - 5, -10);
+      yMax = Math.ceil(d.yv * 1.25 / 10) * 10;
+      xUnit = 'lotes'; yUnit = 'R$ mil';
+    } else if (lv.enemType === 'breakeven') {
+      yMax = Math.ceil((d.price * xMax) * 1.1 / 20) * 20;
+      xUnit = 'bolos'; yUnit = 'R$';
+    } else if (lv.enemType === 'drain') {
+      yMax = Math.ceil(d.v0 * 1.15 / 10) * 10;
+      xUnit = 'h'; yUnit = 'L';
+    } else if (lv.enemType === 'projectile') {
+      yMax = Math.ceil(d.hMax * 1.2 / 10) * 10;
+      xUnit = 's'; yUnit = 'm';
+    }
+
+    const tx = x => padL + (x / xMax) * plotW;
+    const ty = y => padT + ((yMax - y) / (yMax - yMin)) * plotH;
+
+    // Subtle grid
+    ctx.strokeStyle = '#EEF2F7';
+    ctx.lineWidth = 1;
+    for (let i = 0; i <= 5; i++) {
+      const gy = padT + (plotH * i) / 5;
+      ctx.beginPath(); ctx.moveTo(padL, gy); ctx.lineTo(padL + plotW, gy); ctx.stroke();
+      const valY = Math.round(yMax - ((yMax - yMin) * i) / 5);
+      ctx.fillStyle = '#64748B';
+      ctx.font = '700 11px ui-monospace, monospace';
+      ctx.textAlign = 'right';
+      ctx.textBaseline = 'middle';
+      ctx.fillText(String(valY), padL - 8, gy);
+    }
+    for (let i = 0; i <= 6; i++) {
+      const gx = padL + (plotW * i) / 6;
+      ctx.beginPath(); ctx.moveTo(gx, padT); ctx.lineTo(gx, padT + plotH); ctx.stroke();
+      const valX = Math.round((xMax * i) / 6);
+      ctx.fillStyle = '#64748B';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'top';
+      ctx.fillText(String(valX), gx, padT + plotH + 8);
+    }
+
+    // Axes
+    ctx.strokeStyle = '#475569';
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.moveTo(padL, padT); ctx.lineTo(padL, padT + plotH);
+    ctx.moveTo(padL, ty(0)); ctx.lineTo(padL + plotW, ty(0));
+    ctx.stroke();
+
+    // Axis unit labels
+    ctx.fillStyle = '#334155';
+    ctx.font = '800 11.5px sans-serif';
+    ctx.textAlign = 'left';
+    ctx.fillText(yUnit, padL + 6, padT + 4);
+    ctx.textAlign = 'right';
+    ctx.fillText(xUnit, padL + plotW, padT + plotH + 24);
+
+    // Draw curves per ENEM type
+    const drawCurve = (fn, color, width = 3.2) => {
+      ctx.beginPath();
+      for (let i = 0; i <= 120; i++) {
+        const xv = (xMax * i) / 120;
+        const yv = fn(xv);
+        const px = tx(xv), py = Math.max(padT, Math.min(padT + plotH, ty(yv)));
+        if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+      }
+      ctx.strokeStyle = color;
+      ctx.lineWidth = width;
+      ctx.stroke();
+    };
+
+    // Vertical probe line
+    const pPx = tx(probeX);
+    ctx.save();
+    ctx.strokeStyle = 'rgba(124, 58, 237, 0.45)';
+    ctx.lineWidth = 1.8;
+    ctx.setLineDash([5, 4]);
+    ctx.beginPath();
+    ctx.moveTo(pPx, padT);
+    ctx.lineTo(pPx, padT + plotH);
+    ctx.stroke();
+    ctx.restore();
+
+    if (lv.enemType === 'plans') {
+      drawCurve(x => d.a1 * x + d.b1, '#2563EB');
+      drawCurve(x => d.a2 * x + d.b2, '#7C3AED');
+      drawDotWithTag(ctx, pPx, ty(d.a1 * probeX + d.b1), '#2563EB', `A: R$${d.a1 * probeX + d.b1}`, -18);
+      drawDotWithTag(ctx, pPx, ty(d.a2 * probeX + d.b2), '#7C3AED', `B: R$${d.a2 * probeX + d.b2}`, 20);
+      if (state.enem.revealAnswer) {
+        drawStarShape(ctx, tx(d.xStar), ty(d.yStar), 11, 5, '#FBBF24', '#B45309');
+      }
+    } else if (lv.enemType === 'profit') {
+      drawCurve(x => -d.a * x * x + d.b * x - d.c, '#059669');
+      const curL = -d.a * probeX * probeX + d.b * probeX - d.c;
+      drawDotWithTag(ctx, pPx, ty(curL), '#059669', `(${probeX}, R$${curL}k)`, -18);
+      if (state.enem.revealAnswer) {
+        drawStarShape(ctx, tx(d.xv), ty(d.yv), 12, 5, '#FBBF24', '#B45309');
+      }
+    } else if (lv.enemType === 'breakeven') {
+      // Shade loss & profit zones subtly
+      ctx.fillStyle = 'rgba(225, 29, 72, 0.06)';
+      ctx.beginPath();
+      ctx.moveTo(tx(0), ty(d.cf));
+      ctx.lineTo(tx(d.xStar), ty(d.revStar));
+      ctx.lineTo(tx(0), ty(0));
+      ctx.closePath();
+      ctx.fill();
+
+      ctx.fillStyle = 'rgba(16, 185, 129, 0.08)';
+      ctx.beginPath();
+      ctx.moveTo(tx(d.xStar), ty(d.revStar));
+      ctx.lineTo(tx(xMax), ty(d.price * xMax));
+      ctx.lineTo(tx(xMax), ty(d.cv * xMax + d.cf));
+      ctx.closePath();
+      ctx.fill();
+
+      drawCurve(x => d.cv * x + d.cf, '#E11D48');
+      drawCurve(x => d.price * x, '#059669');
+      drawDotWithTag(ctx, pPx, ty(d.price * probeX), '#059669', `R: R$${d.price * probeX}`, -18);
+      drawDotWithTag(ctx, pPx, ty(d.cv * probeX + d.cf), '#E11D48', `C: R$${d.cv * probeX + d.cf}`, 20);
+      if (state.enem.revealAnswer) {
+        drawStarShape(ctx, tx(d.xStar), ty(d.revStar), 11, 5, '#FBBF24', '#B45309');
+      }
+    } else if (lv.enemType === 'drain') {
+      drawCurve(x => Math.max(0, d.v0 - d.rate * x), '#2563EB');
+      // Measured sensor points
+      drawDotWithTag(ctx, tx(d.t1), ty(d.v1), '#D97706', `(${d.t1}h, ${d.v1}L)`, -18);
+      drawDotWithTag(ctx, tx(d.t2), ty(d.v2), '#D97706', `(${d.t2}h, ${d.v2}L)`, -18);
+      const curV = Math.max(0, d.v0 - d.rate * probeX);
+      drawDotWithTag(ctx, pPx, ty(curV), '#7C3AED', `${curV}L`, 20);
+      if (state.enem.revealAnswer) {
+        drawStarShape(ctx, tx(d.tZero), ty(0), 11, 5, '#FBBF24', '#B45309');
+      }
+    } else if (lv.enemType === 'projectile') {
+      drawCurve(x => Math.max(0, -5 * x * x + d.b * x), '#7C3AED');
+      const curH = Math.max(0, -5 * probeX * probeX + d.b * probeX);
+      // Animated rocket icon at probe
+      const rx = pPx, ry = ty(curH);
+      ctx.fillStyle = '#F59E0B';
+      ctx.beginPath();
+      ctx.arc(rx, ry, 8, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.strokeStyle = '#FFFFFF';
+      ctx.lineWidth = 2;
+      ctx.stroke();
+      drawDotWithTag(ctx, rx, ry, '#7C3AED', `t=${fmtNum(probeX)}s → ${fmtNum(curH)}m`, -20);
+      if (state.enem.revealAnswer) {
+        drawStarShape(ctx, tx(d.tv), ty(d.hMax), 12, 5, '#FBBF24', '#B45309');
+        drawStarShape(ctx, tx(d.tSolo), ty(0), 11, 5, '#10B981', '#047857');
+      }
+    }
+  }
+
+  function drawDotWithTag(ctx, x, y, color, text, offsetY) {
+    ctx.save();
+    ctx.fillStyle = color;
+    ctx.beginPath();
+    ctx.arc(x, y, 5.5, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.strokeStyle = '#FFFFFF';
+    ctx.lineWidth = 2;
+    ctx.stroke();
+
+    ctx.font = '800 11px ui-monospace, monospace';
+    const tw = ctx.measureText(text).width + 12;
+    const clampedX = Math.max(tw / 2 + 8, Math.min(state.w - tw / 2 - 8, x));
+    const tyPos = Math.max(18, Math.min(state.h - 18, y + offsetY));
+    ctx.fillStyle = 'rgba(255,255,255,0.95)';
+    ctx.strokeStyle = color;
+    ctx.lineWidth = 1.4;
+    roundRect(ctx, clampedX - tw / 2, tyPos - 10, tw, 20, 7);
+    ctx.fill();
+    ctx.stroke();
+    ctx.fillStyle = color;
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillText(text, clampedX, tyPos);
+    ctx.restore();
+  }
+
+  function drawEnemFenceSplit(ctx, d, x, W, H) {
+    const midX = W * 0.48;
+    const ySide = d.P - 2 * x;
+    const area = x * ySide;
+
+    // Left half: Visual Brick Wall + Resizable Garden
+    ctx.fillStyle = '#F8FAFC';
+    ctx.fillRect(0, 0, midX, H);
+    ctx.strokeStyle = '#E2E8F0';
+    ctx.beginPath(); ctx.moveTo(midX, 0); ctx.lineTo(midX, H); ctx.stroke();
+
+    // Brick wall on top
+    const wallX = 24, wallW = midX - 48, wallY = 36;
+    ctx.fillStyle = '#B45309';
+    roundRect(ctx, wallX, wallY, wallW, 18, 4);
+    ctx.fill();
+    ctx.fillStyle = '#FEF3C7';
+    ctx.font = '800 11px sans-serif';
+    ctx.textAlign = 'center';
+    ctx.fillText('MURO EXISTENTE (sem cerca)', wallX + wallW / 2, wallY + 12);
+
+    // Dynamic rectangle scaled nicely
+    const maxRectW = wallW - 24;
+    const maxRectH = H - 120;
+    const scale = Math.min(maxRectW / (d.P * 0.85), maxRectH / (d.P * 0.52));
+    const rw = Math.max(26, ySide * scale);
+    const rh = Math.max(22, x * scale);
+    const rx = wallX + (wallW - rw) / 2;
+    const ry = wallY + 18;
+
+    ctx.fillStyle = 'rgba(16, 185, 129, 0.18)';
+    ctx.fillRect(rx, ry, rw, rh);
+    ctx.strokeStyle = '#059669';
+    ctx.lineWidth = 3.5;
+    ctx.beginPath();
+    ctx.moveTo(rx, ry);
+    ctx.lineTo(rx, ry + rh);
+    ctx.lineTo(rx + rw, ry + rh);
+    ctx.lineTo(rx + rw, ry);
+    ctx.stroke();
+
+    // Dimensions labels
+    ctx.fillStyle = '#047857';
+    ctx.font = '800 13px sans-serif';
+    ctx.textAlign = 'center';
+    ctx.fillText(`Área = ${area} m²`, rx + rw / 2, ry + rh / 2 + 4);
+    ctx.fillStyle = '#2563EB';
+    ctx.fillText(`x = ${x} m`, rx - 28, ry + rh / 2 + 4);
+    ctx.fillStyle = '#059669';
+    ctx.fillText(`y = ${ySide} m`, rx + rw / 2, ry + rh + 18);
+
+    // Right half: Area Parabola A(x) = -2x² + Px
+    const padL = midX + 46, padR = 20, padT = 32, padB = 42;
+    const plotW = W - padL - padR;
+    const plotH = H - padT - padB;
+    const xMax = d.P / 2;
+    const yMax = Math.ceil(d.yv * 1.18 / 10) * 10;
+    const tx = xv => padL + (xv / xMax) * plotW;
+    const ty = yv => padT + ((yMax - yv) / yMax) * plotH;
+
+    ctx.strokeStyle = '#475569';
+    ctx.lineWidth = 1.8;
+    ctx.beginPath();
+    ctx.moveTo(padL, padT); ctx.lineTo(padL, padT + plotH);
+    ctx.lineTo(padL + plotW, padT + plotH);
+    ctx.stroke();
+
+    ctx.beginPath();
+    for (let i = 0; i <= 100; i++) {
+      const xv = (xMax * i) / 100;
+      const av = xv * (d.P - 2 * xv);
+      if (i === 0) ctx.moveTo(tx(xv), ty(av));
+      else ctx.lineTo(tx(xv), ty(av));
+    }
+    ctx.strokeStyle = '#059669';
+    ctx.lineWidth = 3.2;
+    ctx.stroke();
+
+    drawDotWithTag(ctx, tx(x), ty(area), '#2563EB', `A(${x})=${area}`, -18);
+    if (state.enem.revealAnswer) {
+      drawStarShape(ctx, tx(d.xv), ty(d.yv), 12, 5, '#FBBF24', '#B45309');
+    }
+    ctx.fillStyle = '#334155';
+    ctx.font = '800 11px sans-serif';
+    ctx.textAlign = 'center';
+    ctx.fillText('Gráfico da Área A(x)', padL + plotW / 2, 18);
+    ctx.fillText('largura x (m)', padL + plotW / 2, H - 12);
+  }
+
+  /* ============================================================
+     13. MAIN ANIMATION LOOP & EVENT LISTENERS
+     ============================================================ */
+  function loop(ts) {
+    if (!state.lastTs) state.lastTs = ts;
+    const dt = Math.min(0.05, (ts - state.lastTs) / 1000);
+    state.lastTs = ts;
+
+    if (state.ctx && state.level) {
+      const lv = state.level;
+      if (lv.mode === 'balance' || (lv.mode === 'translator' && state.trans.stage === 'solve')) {
+        drawBalanceScale(state.ctx, dt, ts);
+      } else if (lv.mode === 'marbles') {
+        drawMarblesStage(state.ctx, dt, ts);
+      } else if (lv.mode === 'quad9') {
+        drawQuad9Stage(state.ctx, ts);
+      } else if (lv.mode === 'enem') {
+        drawEnemStage(state.ctx, ts);
+      }
+    }
+    requestAnimationFrame(loop);
+  }
+
+  // Bind Global UI Controls
+  document.querySelectorAll('.grade-pill').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const g = btn.dataset.grade;
+      if (g === state.grade) return;
+      Sound.clink();
+      // Jump to first incomplete phase of that grade, or 0
+      const nextP = state.completed[g].findIndex(done => !done);
+      loadLevel(g, nextP === -1 ? 0 : nextP);
+    });
+  });
+
+  dom.btnRefresh.addEventListener('click', () => { Sound.clink(); loadLevel(state.grade, state.phase); });
+  dom.btnNewProblem.addEventListener('click', () => { Sound.clink(); loadLevel(state.grade, state.phase); });
+
+  dom.btnSound.addEventListener('click', () => {
+    const on = Sound.toggle();
+    dom.btnSound.textContent = on ? '🔊' : '🔇';
+  });
+
+  dom.btnHint.addEventListener('click', () => {
+    const hidden = dom.hintBox.classList.toggle('hidden');
+    dom.btnHint.textContent = hidden ? '💡 Ver dica estratégica' : '🙈 Ocultar dica';
+    Sound.clink();
+  });
+
+  window.addEventListener('resize', resizeCanvas);
+  window.addEventListener('keydown', e => {
+    if (e.target && (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA')) return;
+    if (e.key === 'r' || e.key === 'R') {
+      Sound.clink();
+      loadLevel(state.grade, state.phase);
+    } else if (e.key === 'Enter' && state.level && state.level.mode === 'marbles' && !state.em.rolling) {
+      launchMarble();
+    }
+  });
+
+  // Boot!
+  loadLevel('grade9', 0);
+  requestAnimationFrame(loop);
+})();
+</script>
+</body>
+</html>

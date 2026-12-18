@@ -1,0 +1,3990 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>ARQUIVO PROIBIDO · Detetive das Épocas</title>
+<style>
+  :root {
+    --ivory-header: #F6F0E2;
+    --ivory-border: #D9CCB3;
+    --parchment: #FBF7ED;
+    --parchment-deep: #F2E8D2;
+    --parchment-edge: #D5C4A1;
+    --desk-bg: #23272B;
+    --desk-wood: #2C2722;
+    --desk-panel: #1C1F22;
+    --ink: #221D17;
+    --ink-soft: #594E40;
+    --ink-muted: #7C6E5B;
+    --terracotta: #B63A29;
+    --terracotta-dark: #8E291B;
+    --terracotta-soft: #F9E5E1;
+    --amber: #C9821E;
+    --amber-bg: #FEF4DB;
+    --amber-border: #E5B454;
+    --emerald: #26734D;
+    --emerald-bg: #E3F3EA;
+    --emerald-border: #69B58C;
+    --brass: #B8934A;
+    --shadow-paper: 0 10px 28px rgba(0, 0, 0, 0.38), 0 2px 6px rgba(0, 0, 0, 0.22);
+    --shadow-card: 0 4px 12px rgba(24, 18, 10, 0.14);
+    --font-serif: Georgia, 'Palatino Linotype', 'Book Antiqua', 'Times New Roman', serif;
+    --font-sans: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+    --font-mono: 'Courier New', Courier, ui-monospace, monospace;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  html, body {
+    height: 100%;
+    background: var(--desk-bg);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+
+  /* ==================== TOP BAR ==================== */
+  .topbar {
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    background: linear-gradient(180deg, #FAF5E9 0%, var(--ivory-header) 100%);
+    border-bottom: 2px solid var(--ivory-border);
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.16);
+    padding: 0 18px;
+    min-height: 62px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    flex-wrap: wrap;
+  }
+
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    user-select: none;
+  }
+
+  .brand-emblem {
+    width: 38px;
+    height: 38px;
+    flex-shrink: 0;
+    filter: drop-shadow(0 2px 3px rgba(90, 40, 20, 0.22));
+  }
+
+  .brand-title {
+    font-family: var(--font-serif);
+    font-size: 1.08rem;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    color: var(--ink);
+    line-height: 1.1;
+  }
+
+  .brand-sub {
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    color: var(--terracotta);
+    text-transform: uppercase;
+  }
+
+  /* Grade Selector Pills */
+  .grade-pills {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    background: #EAE0CA;
+    padding: 4px;
+    border-radius: 999px;
+    border: 1px solid #D1C1A3;
+  }
+
+  .grade-btn {
+    border: none;
+    background: transparent;
+    color: var(--ink-soft);
+    font-family: var(--font-sans);
+    font-size: 0.82rem;
+    font-weight: 700;
+    padding: 6px 14px;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+  }
+
+  .grade-btn:hover {
+    color: var(--ink);
+    background: rgba(255, 255, 255, 0.45);
+  }
+
+  .grade-btn.active {
+    background: var(--terracotta);
+    color: #FFFDF8;
+    box-shadow: 0 2px 6px rgba(142, 41, 27, 0.35);
+  }
+
+  .grade-check {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 15px;
+    height: 15px;
+    border-radius: 50%;
+    background: var(--emerald);
+    color: #fff;
+    font-size: 0.65rem;
+  }
+
+  /* Right Header Controls */
+  .header-meta {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+
+  .case-progress-pill {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: #FFFBF1;
+    border: 1px solid var(--ivory-border);
+    border-radius: 10px;
+    padding: 5px 11px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: var(--ink);
+  }
+
+  .case-dots {
+    display: flex;
+    gap: 5px;
+    align-items: center;
+  }
+
+  .case-dot {
+    width: 11px;
+    height: 11px;
+    border-radius: 50%;
+    border: 1.5px solid #B5A282;
+    background: transparent;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    padding: 0;
+  }
+
+  .case-dot:hover {
+    transform: scale(1.2);
+    border-color: var(--terracotta);
+  }
+
+  .case-dot.current {
+    background: var(--amber);
+    border-color: var(--amber);
+    box-shadow: 0 0 0 3px rgba(201, 130, 30, 0.22);
+  }
+
+  .case-dot.solved {
+    background: var(--emerald);
+    border-color: var(--emerald);
+  }
+
+  .rank-badge {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    background: linear-gradient(135deg, #2D261E 0%, #3E3327 100%);
+    color: #F7E8C3;
+    border: 1px solid #8D6E35;
+    border-radius: 10px;
+    padding: 5px 11px;
+    font-size: 0.78rem;
+    font-weight: 700;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.14);
+  }
+
+  .rank-xp {
+    color: #F5C35A;
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+  }
+
+  .icon-btn {
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+    border: 1px solid var(--ivory-border);
+    background: #FFFBF1;
+    color: var(--ink);
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.18s ease;
+  }
+
+  .icon-btn:hover {
+    background: #EFE4CE;
+    border-color: var(--brass);
+  }
+
+  .icon-btn.muted {
+    color: var(--ink-muted);
+    opacity: 0.72;
+  }
+
+  /* ==================== MAIN WORKSPACE (65% / 35%) ==================== */
+  .workspace {
+    display: grid;
+    grid-template-columns: minmax(0, 1.85fr) minmax(335px, 1fr);
+    min-height: calc(100vh - 62px);
+  }
+
+  /* ==================== LEFT DESK (SLATE-WOOD) ==================== */
+  .desk {
+    position: relative;
+    background:
+      radial-gradient(ellipse at 48% 12%, rgba(236, 198, 128, 0.13) 0%, transparent 58%),
+      repeating-linear-gradient(
+        90deg,
+        rgba(255, 255, 255, 0.012) 0px,
+        rgba(255, 255, 255, 0.012) 2px,
+        transparent 2px,
+        transparent 18px
+      ),
+      linear-gradient(160deg, #272B30 0%, #222325 55%, #27221E 100%);
+    padding: 18px 22px 26px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  /* Case Banner on Desk */
+  .desk-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    background: rgba(18, 20, 22, 0.52);
+    border: 1px solid rgba(184, 147, 74, 0.28);
+    border-radius: 12px;
+    padding: 11px 15px;
+    color: #F4ECD9;
+  }
+
+  .case-meta-line {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 4px;
+  }
+
+  .file-code {
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    background: rgba(182, 58, 41, 0.24);
+    color: #FFABA0;
+    border: 1px solid rgba(224, 102, 85, 0.45);
+    padding: 2px 7px;
+    border-radius: 4px;
+  }
+
+  .era-tag {
+    font-size: 0.72rem;
+    font-weight: 600;
+    color: #E4CA8D;
+    letter-spacing: 0.03em;
+  }
+
+  .case-title {
+    font-family: var(--font-serif);
+    font-size: 1.24rem;
+    font-weight: 700;
+    color: #FFF9EC;
+    line-height: 1.2;
+  }
+
+  .case-mission {
+    font-size: 0.84rem;
+    color: #D5CCB9;
+    margin-top: 3px;
+    line-height: 1.38;
+  }
+
+  .case-mission strong {
+    color: #F4C86A;
+  }
+
+  /* 3-Step Indicator */
+  .step-strip {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-shrink: 0;
+  }
+
+  .step-chip {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    padding: 5px 10px;
+    border-radius: 999px;
+    font-size: 0.74rem;
+    font-weight: 700;
+    background: rgba(255, 255, 255, 0.06);
+    color: #9DA3AA;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    transition: all 0.25s ease;
+  }
+
+  .step-chip .num {
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.12);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.68rem;
+  }
+
+  .step-chip.active {
+    background: rgba(201, 130, 30, 0.22);
+    color: #FFD98A;
+    border-color: rgba(229, 180, 84, 0.65);
+  }
+
+  .step-chip.active .num {
+    background: var(--amber);
+    color: #1D160B;
+  }
+
+  .step-chip.done {
+    background: rgba(38, 115, 77, 0.28);
+    color: #9EE2BD;
+    border-color: rgba(105, 181, 140, 0.55);
+  }
+
+  .step-chip.done .num {
+    background: var(--emerald);
+    color: #fff;
+  }
+
+  /* ==================== STAGE 1: PARCHMENT PRIMARY SOURCE ==================== */
+  .document-sheet {
+    position: relative;
+    background:
+      radial-gradient(circle at 12% 14%, rgba(255, 255, 255, 0.55) 0%, transparent 45%),
+      radial-gradient(circle at 90% 88%, rgba(188, 154, 102, 0.22) 0%, transparent 50%),
+      linear-gradient(180deg, #FCF8EE 0%, #F4EBD6 100%);
+    border: 1px solid #CBB68E;
+    border-radius: 6px;
+    padding: 18px 22px 16px;
+    box-shadow: var(--shadow-paper);
+    color: var(--ink);
+    overflow: hidden;
+  }
+
+  .document-sheet::before {
+    content: "";
+    position: absolute;
+    inset: 6px;
+    border: 1px solid rgba(154, 126, 82, 0.28);
+    border-radius: 3px;
+    pointer-events: none;
+  }
+
+  .doc-top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+    border-bottom: 1.5px double #C6B18B;
+    padding-bottom: 10px;
+    margin-bottom: 12px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .doc-type-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.09em;
+    color: var(--terracotta);
+    border: 1.5px solid rgba(182, 58, 41, 0.45);
+    padding: 2px 8px;
+    border-radius: 3px;
+    margin-bottom: 4px;
+    background: rgba(182, 58, 41, 0.05);
+  }
+
+  .doc-title {
+    font-family: var(--font-serif);
+    font-size: 1.08rem;
+    font-weight: 700;
+    color: #1F1912;
+  }
+
+  .doc-source-line {
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-size: 0.8rem;
+    color: var(--ink-soft);
+    margin-top: 2px;
+  }
+
+  .clue-counter {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 3px;
+    flex-shrink: 0;
+  }
+
+  .clue-counter-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: #2C251C;
+    color: #FCE8B8;
+    font-size: 0.76rem;
+    font-weight: 700;
+    padding: 5px 11px;
+    border-radius: 999px;
+  }
+
+  .clue-counter-pill.complete {
+    background: var(--emerald);
+    color: #FFFFFF;
+  }
+
+  .doc-intro {
+    font-family: var(--font-serif);
+    font-size: 0.88rem;
+    line-height: 1.48;
+    color: #362C21;
+    margin-bottom: 12px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .excerpts-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .excerpt-btn {
+    position: relative;
+    text-align: left;
+    background: rgba(255, 252, 244, 0.85);
+    border: 1.5px dashed #BCA57B;
+    border-radius: 7px;
+    padding: 11px 12px 11px 13px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    font-family: var(--font-serif);
+    color: var(--ink);
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .excerpt-btn:hover:not(:disabled) {
+    background: #FFF9E6;
+    border-color: var(--amber);
+    border-style: solid;
+    transform: translateY(-2px);
+    box-shadow: 0 5px 14px rgba(130, 86, 20, 0.16);
+  }
+
+  .excerpt-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+  }
+
+  .excerpt-tag {
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    color: #7D5E2F;
+    background: #EFE3C8;
+    padding: 2px 6px;
+    border-radius: 4px;
+  }
+
+  .excerpt-loupe {
+    font-size: 0.72rem;
+    font-family: var(--font-sans);
+    font-weight: 600;
+    color: var(--amber);
+    opacity: 0.85;
+  }
+
+  .excerpt-text {
+    font-size: 0.86rem;
+    line-height: 1.44;
+    color: #251E16;
+  }
+
+  .excerpt-btn.found-true {
+    background: linear-gradient(135deg, #FFF7DF 0%, #FDF0C6 100%);
+    border: 2px solid var(--amber);
+    box-shadow: 0 3px 10px rgba(201, 130, 30, 0.22);
+    cursor: default;
+  }
+
+  .excerpt-btn.found-true .excerpt-tag {
+    background: var(--emerald);
+    color: #fff;
+  }
+
+  .excerpt-btn.found-false {
+    background: #EFEAE1;
+    border: 1.5px solid #C9B9AD;
+    opacity: 0.64;
+    cursor: default;
+  }
+
+  .excerpt-btn.found-false .excerpt-text {
+    text-decoration: line-through;
+    color: #6B5D53;
+  }
+
+  .excerpt-btn.found-false .excerpt-tag {
+    background: #A9574C;
+    color: #fff;
+  }
+
+  .excerpt-pin-note {
+    margin-top: 2px;
+    background: #2C241B;
+    color: #FCE9BD;
+    font-family: var(--font-sans);
+    font-size: 0.74rem;
+    font-weight: 600;
+    padding: 5px 8px;
+    border-radius: 5px;
+    border-left: 3px solid var(--amber);
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    animation: popIn 0.25s ease;
+  }
+
+  .doc-feedback {
+    margin-top: 11px;
+    border-radius: 7px;
+    padding: 9px 12px;
+    font-size: 0.82rem;
+    line-height: 1.4;
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    position: relative;
+    z-index: 1;
+    animation: fadeSlide 0.22s ease;
+  }
+
+  .doc-feedback.info {
+    background: rgba(184, 147, 74, 0.14);
+    border: 1px solid rgba(184, 147, 74, 0.35);
+    color: #49381F;
+  }
+
+  .doc-feedback.warn {
+    background: var(--terracotta-soft);
+    border: 1px solid #DF9A8F;
+    color: #7D2115;
+  }
+
+  .doc-feedback.ok {
+    background: var(--emerald-bg);
+    border: 1px solid var(--emerald-border);
+    color: #1B5438;
+  }
+
+  .doc-footer {
+    margin-top: 10px;
+    padding-top: 7px;
+    border-top: 1px solid rgba(176, 152, 114, 0.35);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-size: 0.76rem;
+    color: var(--ink-muted);
+    position: relative;
+    z-index: 1;
+  }
+
+  /* ==================== STAGE 2: CAUSE & EFFECT DOMINO CHAIN ==================== */
+  .chain-board {
+    background: rgba(20, 23, 27, 0.72);
+    border: 1.5px solid rgba(184, 147, 74, 0.32);
+    border-radius: 12px;
+    padding: 15px 17px;
+    color: #F4ECD9;
+    transition: all 0.3s ease;
+  }
+
+  .chain-board.locked {
+    opacity: 0.62;
+  }
+
+  .chain-board.active-glow {
+    border-color: var(--amber-border);
+    box-shadow: 0 0 0 2px rgba(229, 180, 84, 0.16), 0 8px 24px rgba(0, 0, 0, 0.28);
+  }
+
+  .chain-board.solved-glow {
+    border-color: var(--emerald-border);
+    background: rgba(22, 37, 30, 0.78);
+  }
+
+  .chain-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 12px;
+    flex-wrap: wrap;
+  }
+
+  .chain-title-group {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+  }
+
+  .stage-pill {
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    padding: 3px 8px;
+    border-radius: 5px;
+    background: rgba(201, 130, 30, 0.24);
+    color: #FFD98A;
+    border: 1px solid rgba(229, 180, 84, 0.5);
+  }
+
+  .stage-pill.done {
+    background: rgba(38, 115, 77, 0.34);
+    color: #A2E5C1;
+    border-color: var(--emerald-border);
+  }
+
+  .chain-title {
+    font-family: var(--font-serif);
+    font-size: 1rem;
+    font-weight: 700;
+    color: #FFF8EA;
+  }
+
+  .chain-hint {
+    font-size: 0.76rem;
+    color: #BEB5A4;
+  }
+
+  .clear-slots-btn {
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    background: rgba(255, 255, 255, 0.06);
+    color: #E3D9C6;
+    font-size: 0.74rem;
+    font-weight: 600;
+    padding: 4px 10px;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: all 0.18s ease;
+  }
+
+  .clear-slots-btn:hover:not(:disabled) {
+    background: rgba(255, 255, 255, 0.14);
+    color: #fff;
+  }
+
+  .clear-slots-btn:disabled {
+    opacity: 0.35;
+    cursor: default;
+  }
+
+  /* 3 Domino Slots */
+  .domino-slots-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 26px minmax(0, 1fr) 26px minmax(0, 1fr);
+    align-items: stretch;
+    gap: 6px;
+    margin-bottom: 13px;
+  }
+
+  .domino-arrow {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #8F8573;
+    transition: color 0.3s ease;
+  }
+
+  .domino-arrow.lit {
+    color: #7CD6A4;
+  }
+
+  .domino-slot {
+    min-height: 92px;
+    border-radius: 9px;
+    border: 2px dashed rgba(212, 189, 146, 0.38);
+    background: rgba(255, 250, 238, 0.04);
+    padding: 8px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    transition: all 0.2s ease;
+    position: relative;
+  }
+
+  .domino-slot.drag-over {
+    border-color: #F4C86A;
+    background: rgba(244, 200, 106, 0.13);
+    transform: scale(1.02);
+  }
+
+  .domino-slot.filled {
+    border-style: solid;
+    border-color: var(--brass);
+    background: rgba(251, 245, 232, 0.08);
+    padding: 5px;
+  }
+
+  .domino-slot.slot-error {
+    border-color: #E06655;
+    background: rgba(182, 58, 41, 0.18);
+  }
+
+  .domino-slot.slot-ok {
+    border-color: var(--emerald-border);
+    background: rgba(38, 115, 77, 0.2);
+  }
+
+  .slot-label {
+    font-family: var(--font-mono);
+    font-size: 0.67rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    color: #E4C98E;
+    text-transform: uppercase;
+    margin-bottom: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .slot-placeholder {
+    font-size: 0.76rem;
+    color: #9A9385;
+    text-align: center;
+    margin: auto 0;
+    padding: 8px 4px;
+  }
+
+  /* Domino Cards Tray */
+  .domino-tray {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .domino-card {
+    background: linear-gradient(180deg, #FCF7EC 0%, #EFE3CA 100%);
+    border: 1.5px solid #C6AE82;
+    border-radius: 8px;
+    padding: 9px 10px;
+    color: var(--ink);
+    cursor: grab;
+    transition: all 0.18s ease;
+    display: flex;
+    align-items: flex-start;
+    gap: 9px;
+    text-align: left;
+    box-shadow: 0 3px 8px rgba(0, 0, 0, 0.24);
+    user-select: none;
+    width: 100%;
+  }
+
+  .domino-card:hover:not(.locked-card) {
+    transform: translateY(-2px);
+    border-color: var(--amber);
+    box-shadow: 0 6px 14px rgba(0, 0, 0, 0.32);
+  }
+
+  .domino-card:active:not(.locked-card) {
+    cursor: grabbing;
+  }
+
+  .domino-card.in-slot {
+    height: 100%;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+    padding: 7px 8px;
+  }
+
+  .domino-card.locked-card {
+    cursor: default;
+    background: linear-gradient(180deg, #EDF8F2 0%, #DDF0E6 100%);
+    border-color: var(--emerald-border);
+  }
+
+  .domino-card-icon {
+    width: 32px;
+    height: 32px;
+    border-radius: 7px;
+    background: #2C251C;
+    color: #F6D07A;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    padding: 5px;
+  }
+
+  .domino-card.locked-card .domino-card-icon {
+    background: var(--emerald);
+    color: #fff;
+  }
+
+  .domino-card-title {
+    font-size: 0.78rem;
+    font-weight: 800;
+    color: #201A13;
+    line-height: 1.22;
+    margin-bottom: 2px;
+  }
+
+  .domino-card-desc {
+    font-size: 0.72rem;
+    color: #4D4235;
+    line-height: 1.3;
+  }
+
+  .chain-feedback {
+    margin-top: 10px;
+    border-radius: 8px;
+    padding: 9px 12px;
+    font-size: 0.81rem;
+    line-height: 1.42;
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    animation: fadeSlide 0.22s ease;
+  }
+
+  .chain-feedback.paradox {
+    background: rgba(182, 58, 41, 0.22);
+    border: 1px solid rgba(224, 102, 85, 0.55);
+    color: #FFD7D1;
+  }
+
+  .chain-feedback.success {
+    background: rgba(38, 115, 77, 0.26);
+    border: 1px solid rgba(105, 181, 140, 0.55);
+    color: #CCF3DE;
+  }
+
+  /* ==================== RIGHT DOSSIER (35% PARCHMENT CARD) ==================== */
+  .dossier {
+    position: relative;
+    background:
+      linear-gradient(90deg, rgba(120, 95, 60, 0.14) 0px, transparent 14px),
+      linear-gradient(180deg, #FCF8EE 0%, #F4EBD7 100%);
+    border-left: 3px solid #C8B28C;
+    padding: 18px 20px 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    overflow-y: auto;
+  }
+
+  .dossier-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 2px solid #D9C8A6;
+    padding-bottom: 10px;
+  }
+
+  .dossier-title {
+    font-family: var(--font-serif);
+    font-size: 1.04rem;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--ink);
+  }
+
+  .dossier-subtitle {
+    font-size: 0.74rem;
+    color: var(--ink-muted);
+    margin-top: 2px;
+  }
+
+  .wax-seal-mini {
+    width: 40px;
+    height: 40px;
+    flex-shrink: 0;
+  }
+
+  /* Social Impact Meters */
+  .dossier-section {
+    background: rgba(255, 253, 247, 0.72);
+    border: 1px solid #DFD1B4;
+    border-radius: 10px;
+    padding: 12px 13px;
+  }
+
+  .section-label {
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+    margin-bottom: 9px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .meters-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .meter-row {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+  }
+
+  .meter-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 0.77rem;
+    font-weight: 700;
+    color: var(--ink);
+  }
+
+  .meter-name {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .meter-name svg {
+    width: 15px;
+    height: 15px;
+    color: var(--ink-soft);
+  }
+
+  .meter-status {
+    font-size: 0.7rem;
+    font-weight: 700;
+    padding: 1px 7px;
+    border-radius: 999px;
+    background: #EAE0CB;
+    color: #5E513F;
+    transition: all 0.3s ease;
+  }
+
+  .meter-status.up {
+    background: #DDF2E6;
+    color: #1D6440;
+  }
+
+  .meter-status.down {
+    background: #FADFD9;
+    color: #9E2A1C;
+  }
+
+  .meter-status.alert {
+    background: #FCECC7;
+    color: #8C5509;
+  }
+
+  .meter-track {
+    height: 8px;
+    border-radius: 999px;
+    background: #E7DCC5;
+    overflow: hidden;
+    position: relative;
+  }
+
+  .meter-fill {
+    height: 100%;
+    border-radius: 999px;
+    background: #8D7C62;
+    transition: width 0.55s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.35s ease;
+  }
+
+  .meter-fill.up { background: linear-gradient(90deg, #2E8A5C, #47AE78); }
+  .meter-fill.down { background: linear-gradient(90deg, #B63A29, #DA5744); }
+  .meter-fill.alert { background: linear-gradient(90deg, #C9821E, #E7A93D); }
+
+  /* Pinned Clues Panel */
+  .pinned-list {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+  }
+
+  .pinned-slot {
+    border: 1.5px dashed #CEBC9B;
+    border-radius: 7px;
+    padding: 8px 10px;
+    font-size: 0.76rem;
+    color: var(--ink-muted);
+    background: rgba(242, 232, 210, 0.42);
+    display: flex;
+    align-items: center;
+    gap: 7px;
+  }
+
+  .pinned-slot.pinned {
+    border-style: solid;
+    border-color: var(--amber-border);
+    background: var(--amber-bg);
+    color: #462D07;
+    font-weight: 600;
+    animation: popIn 0.28s ease;
+  }
+
+  /* ==================== STAGE 3: VERDICT ==================== */
+  .verdict-box {
+    position: relative;
+    background: #FFFDF8;
+    border: 1.5px solid #D5C29E;
+    border-radius: 10px;
+    padding: 13px 14px;
+    transition: all 0.25s ease;
+  }
+
+  .verdict-box.locked {
+    opacity: 0.58;
+  }
+
+  .verdict-box.ready {
+    border-color: var(--terracotta);
+    box-shadow: 0 0 0 3px rgba(182, 58, 41, 0.12);
+  }
+
+  .verdict-question {
+    font-family: var(--font-serif);
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: var(--ink);
+    margin-bottom: 10px;
+    line-height: 1.35;
+  }
+
+  .verdict-options {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    margin-bottom: 12px;
+  }
+
+  .verdict-opt {
+    text-align: left;
+    background: #FBF6EA;
+    border: 1.5px solid #D8C7A6;
+    border-radius: 8px;
+    padding: 9px 11px;
+    cursor: pointer;
+    font-family: var(--font-sans);
+    font-size: 0.81rem;
+    font-weight: 600;
+    line-height: 1.35;
+    color: var(--ink);
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    transition: all 0.18s ease;
+  }
+
+  .verdict-opt:hover:not(:disabled) {
+    border-color: var(--terracotta);
+    background: #FFFDF7;
+  }
+
+  .verdict-opt.selected {
+    border-color: var(--terracotta);
+    background: #FDECE9;
+    box-shadow: 0 2px 6px rgba(182, 58, 41, 0.16);
+  }
+
+  .verdict-opt.wrong-opt {
+    border-color: #C98B83;
+    background: #F4EAE8;
+    color: #7D544E;
+    text-decoration: line-through;
+    opacity: 0.72;
+  }
+
+  .verdict-opt.correct-opt {
+    border-color: var(--emerald);
+    background: var(--emerald-bg);
+    color: #164C31;
+  }
+
+  .opt-radio {
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    border: 2px solid #A89474;
+    flex-shrink: 0;
+    margin-top: 1px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .verdict-opt.selected .opt-radio {
+    border-color: var(--terracotta);
+    background: var(--terracotta);
+    box-shadow: inset 0 0 0 3px #fff;
+  }
+
+  .verdict-opt.correct-opt .opt-radio {
+    border-color: var(--emerald);
+    background: var(--emerald);
+    box-shadow: inset 0 0 0 3px #fff;
+  }
+
+  .stamp-btn {
+    width: 100%;
+    border: none;
+    border-radius: 9px;
+    padding: 13px 16px;
+    background: linear-gradient(180deg, #C74432 0%, var(--terracotta) 55%, var(--terracotta-dark) 100%);
+    color: #FFFDF8;
+    font-family: var(--font-sans);
+    font-size: 0.9rem;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    cursor: pointer;
+    box-shadow: 0 5px 14px rgba(142, 41, 27, 0.38), inset 0 1px 0 rgba(255, 255, 255, 0.22);
+    transition: all 0.18s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+  }
+
+  .stamp-btn:hover:not(:disabled) {
+    transform: translateY(-1px);
+    box-shadow: 0 7px 18px rgba(142, 41, 27, 0.45);
+  }
+
+  .stamp-btn:active:not(:disabled) {
+    transform: translateY(1px);
+  }
+
+  .stamp-btn:disabled {
+    background: #C4B8A4;
+    color: #F4EFE4;
+    box-shadow: none;
+    cursor: not-allowed;
+  }
+
+  .verdict-feedback {
+    margin-top: 9px;
+    border-radius: 7px;
+    padding: 8px 10px;
+    font-size: 0.79rem;
+    line-height: 1.4;
+    background: var(--terracotta-soft);
+    border: 1px solid #DF9A8F;
+    color: #7D2115;
+    animation: fadeSlide 0.2s ease;
+  }
+
+  /* Rubber Stamp Overlay */
+  .rubber-stamp {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    pointer-events: none;
+    transform: rotate(-11deg);
+    animation: stampSlam 0.42s cubic-bezier(0.22, 1.35, 0.48, 1) forwards;
+    z-index: 6;
+  }
+
+  /* ==================== NOTEBOOK SYNTHESIS DOSSIER ==================== */
+  .synthesis-card {
+    background:
+      repeating-linear-gradient(
+        180deg,
+        transparent 0px,
+        transparent 25px,
+        rgba(176, 152, 114, 0.14) 26px
+      ),
+      #FFFDF6;
+    border: 2px solid var(--emerald);
+    border-radius: 10px;
+    padding: 13px 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    box-shadow: 0 6px 18px rgba(38, 115, 77, 0.14);
+    animation: fadeSlide 0.32s ease;
+  }
+
+  .synthesis-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-family: var(--font-serif);
+    font-size: 0.94rem;
+    font-weight: 800;
+    color: #164C31;
+    border-bottom: 1.5px solid #B7DEC8;
+    padding-bottom: 6px;
+  }
+
+  .notebook-block {
+    background: rgba(255, 255, 255, 0.85);
+    border-left: 3.5px solid var(--brass);
+    border-radius: 0 6px 6px 0;
+    padding: 7px 10px;
+    font-size: 0.79rem;
+    line-height: 1.42;
+    color: var(--ink);
+  }
+
+  .notebook-block.causa { border-left-color: var(--amber); }
+  .notebook-block.conseq { border-left-color: var(--emerald); }
+  .notebook-block.enem {
+    border-left-color: var(--terracotta);
+    background: #FDF5F3;
+  }
+
+  .nb-tag {
+    display: block;
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    font-weight: 800;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+    margin-bottom: 3px;
+  }
+
+  .notebook-block.causa .nb-tag { color: #9A5F0E; }
+  .notebook-block.conseq .nb-tag { color: #1E6440; }
+  .notebook-block.enem .nb-tag { color: var(--terracotta); }
+
+  .keyword-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    margin-top: 5px;
+  }
+
+  .kw-pill {
+    font-size: 0.69rem;
+    font-weight: 700;
+    background: #F4DFD9;
+    color: #7D2115;
+    padding: 2px 7px;
+    border-radius: 999px;
+  }
+
+  .next-case-btn {
+    width: 100%;
+    border: none;
+    border-radius: 9px;
+    padding: 12px 14px;
+    background: linear-gradient(180deg, #2E8A5C 0%, var(--emerald) 100%);
+    color: #fff;
+    font-size: 0.88rem;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(38, 115, 77, 0.34);
+    transition: all 0.18s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+  }
+
+  .next-case-btn:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 6px 16px rgba(38, 115, 77, 0.42);
+  }
+
+  /* ==================== MODALS (VICTORY & FLASH ENEM) ==================== */
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 14, 12, 0.76);
+    backdrop-filter: blur(4px);
+    z-index: 80;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 18px;
+    animation: fadeIn 0.22s ease;
+  }
+
+  .modal-card {
+    background: linear-gradient(180deg, #FCF8EE 0%, #F3E9D3 100%);
+    border: 2px solid #C6AE82;
+    border-radius: 14px;
+    max-width: 720px;
+    width: 100%;
+    max-height: 90vh;
+    overflow-y: auto;
+    padding: 24px 26px;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+    position: relative;
+    color: var(--ink);
+  }
+
+  .modal-close {
+    position: absolute;
+    top: 14px;
+    right: 14px;
+    width: 32px;
+    height: 32px;
+    border-radius: 8px;
+    border: 1px solid #D3C19E;
+    background: #FFFBF0;
+    color: var(--ink);
+    font-size: 1.1rem;
+    cursor: pointer;
+  }
+
+  .victory-top {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    border-bottom: 2px double #CEBC98;
+    padding-bottom: 16px;
+    margin-bottom: 16px;
+  }
+
+  .victory-seal {
+    width: 86px;
+    height: 86px;
+    flex-shrink: 0;
+    animation: stampSlam 0.5s ease;
+  }
+
+  .victory-title {
+    font-family: var(--font-serif);
+    font-size: 1.48rem;
+    font-weight: 800;
+    color: var(--ink);
+  }
+
+  .victory-stats {
+    display: flex;
+    gap: 10px;
+    margin-top: 8px;
+    flex-wrap: wrap;
+  }
+
+  .stat-chip {
+    background: #2C251C;
+    color: #FBE6B4;
+    font-size: 0.78rem;
+    font-weight: 700;
+    padding: 5px 11px;
+    border-radius: 999px;
+  }
+
+  .mastered-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 18px;
+  }
+
+  .mastered-item {
+    background: rgba(255, 253, 247, 0.85);
+    border: 1px solid #DBCBAC;
+    border-left: 4px solid var(--emerald);
+    border-radius: 8px;
+    padding: 9px 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .mastered-item-title {
+    font-family: var(--font-serif);
+    font-weight: 700;
+    font-size: 0.88rem;
+    color: var(--ink);
+  }
+
+  .mastered-item-concept {
+    font-size: 0.78rem;
+    color: #1D603D;
+    font-weight: 600;
+  }
+
+  .victory-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .btn-primary {
+    flex: 1;
+    min-width: 180px;
+    border: none;
+    border-radius: 9px;
+    padding: 12px 16px;
+    background: linear-gradient(180deg, #C74432 0%, var(--terracotta) 100%);
+    color: #fff;
+    font-weight: 800;
+    font-size: 0.86rem;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(142, 41, 27, 0.3);
+  }
+
+  .btn-secondary {
+    flex: 1;
+    min-width: 170px;
+    border: 1.5px solid #B8934A;
+    border-radius: 9px;
+    padding: 11px 15px;
+    background: #FFF9EB;
+    color: #3D2D14;
+    font-weight: 800;
+    font-size: 0.85rem;
+    cursor: pointer;
+  }
+
+  .btn-secondary:hover {
+    background: #F7EBCE;
+  }
+
+  /* Flash ENEM Review Mode */
+  .flash-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 14px;
+    padding-right: 36px;
+  }
+
+  .flash-timer-bar {
+    height: 7px;
+    border-radius: 999px;
+    background: #E2D5BA;
+    overflow: hidden;
+    margin-bottom: 15px;
+  }
+
+  .flash-timer-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--terracotta), var(--amber));
+    transition: width 0.25s linear;
+  }
+
+  .flash-clue-box {
+    background: #FFFDF8;
+    border: 1.5px solid #D3C09D;
+    border-radius: 10px;
+    padding: 15px 16px;
+    font-family: var(--font-serif);
+    font-size: 0.98rem;
+    line-height: 1.5;
+    margin-bottom: 14px;
+    color: var(--ink);
+  }
+
+  .flash-options {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .flash-opt {
+    text-align: left;
+    padding: 11px 14px;
+    border-radius: 8px;
+    border: 1.5px solid #D4C19F;
+    background: #FAF4E6;
+    font-size: 0.86rem;
+    font-weight: 700;
+    color: var(--ink);
+    cursor: pointer;
+    transition: all 0.16s ease;
+  }
+
+  .flash-opt:hover:not(:disabled) {
+    border-color: var(--terracotta);
+    background: #FFFDF8;
+  }
+
+  .flash-opt.ok {
+    background: var(--emerald-bg);
+    border-color: var(--emerald);
+    color: #164C31;
+  }
+
+  .flash-opt.bad {
+    background: var(--terracotta-soft);
+    border-color: var(--terracotta);
+    color: #7D2115;
+  }
+
+  /* ==================== ANIMATIONS ==================== */
+  @keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    20% { transform: translateX(-6px); }
+    40% { transform: translateX(6px); }
+    60% { transform: translateX(-4px); }
+    80% { transform: translateX(4px); }
+  }
+
+  .animate-shake {
+    animation: shake 0.36s ease;
+  }
+
+  @keyframes popIn {
+    0% { transform: scale(0.92); opacity: 0; }
+    100% { transform: scale(1); opacity: 1; }
+  }
+
+  @keyframes fadeSlide {
+    0% { transform: translateY(6px); opacity: 0; }
+    100% { transform: translateY(0); opacity: 1; }
+  }
+
+  @keyframes fadeIn {
+    0% { opacity: 0; }
+    100% { opacity: 1; }
+  }
+
+  @keyframes stampSlam {
+    0% { transform: scale(2.1) rotate(-22deg); opacity: 0; }
+    65% { transform: scale(0.92) rotate(-10deg); opacity: 1; }
+    100% { transform: scale(1) rotate(-11deg); opacity: 1; }
+  }
+
+  .hidden { display: none !important; }
+
+  /* ==================== RESPONSIVE ==================== */
+  @media (max-width: 1020px) {
+    .workspace {
+      grid-template-columns: 1fr;
+    }
+    .dossier {
+      border-left: none;
+      border-top: 3px solid #C8B28C;
+    }
+  }
+
+  @media (max-width: 720px) {
+    .topbar {
+      padding: 8px 12px;
+    }
+    .desk {
+      padding: 12px;
+    }
+    .excerpts-grid {
+      grid-template-columns: 1fr;
+    }
+    .domino-slots-row {
+      grid-template-columns: 1fr;
+    }
+    .domino-arrow {
+      transform: rotate(90deg);
+      height: 18px;
+    }
+    .domino-tray {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
+</head>
+<body>
+
+<!-- ==================== TOP HEADER BAR ==================== -->
+<header class="topbar">
+  <div class="brand">
+    <svg class="brand-emblem" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+      <circle cx="22" cy="22" r="17" fill="#B63A29" stroke="#8A2417" stroke-width="2"/>
+      <circle cx="22" cy="22" r="13" fill="none" stroke="#F6D07A" stroke-width="1.3" stroke-dasharray="2.5 2"/>
+      <circle cx="21" cy="20" r="7.5" fill="#FBF7ED" stroke="#2D241B" stroke-width="2.2"/>
+      <line x1="26.5" y1="25.5" x2="38" y2="37" stroke="#2D241B" stroke-width="4.5" stroke-linecap="round"/>
+      <line x1="26.5" y1="25.5" x2="38" y2="37" stroke="#D9A84E" stroke-width="2" stroke-linecap="round"/>
+      <path d="M18 18.5C19 16.8 21.5 16.5 23 17.5" stroke="#B63A29" stroke-width="1.6" stroke-linecap="round"/>
+    </svg>
+    <div>
+      <div class="brand-title">ARQUIVO PROIBIDO</div>
+      <div class="brand-sub">Detetive das Épocas · Fontes &amp; ENEM</div>
+    </div>
+  </div>
+
+  <nav class="grade-pills" aria-label="Selecionar Série">
+    <button class="grade-btn active" data-grade="9ano">9º Ano</button>
+    <button class="grade-btn" data-grade="1em">1º EM</button>
+    <button class="grade-btn" data-grade="enem">ENEM</button>
+  </nav>
+
+  <div class="header-meta">
+    <div class="case-progress-pill">
+      <span id="caseProgressText">Caso 1 de 5</span>
+      <div class="case-dots" id="caseDots"></div>
+    </div>
+
+    <div class="rank-badge" title="Patente e Experiência do Investigador">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <path d="M12 2L15 8.2L22 9.2L17 14L18.2 21L12 17.7L5.8 21L7 14L2 9.2L9 8.2L12 2Z" fill="#F5C35A" stroke="#C9821E" stroke-width="1.5"/>
+      </svg>
+      <span id="rankLabel">Aprendiz</span>
+      <span class="rank-xp" id="xpLabel">0 XP</span>
+    </div>
+
+    <button class="icon-btn" id="flashQuickBtn" title="Modo Revisão Rápida (Flash ENEM)" aria-label="Revisão Rápida">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+        <path d="M13 2L4 14H11L10 22L20 10H13L13 2Z" fill="#C9821E" stroke="#8C5509" stroke-width="1.6" stroke-linejoin="round"/>
+      </svg>
+    </button>
+
+    <button class="icon-btn" id="soundToggle" title="Ativar / Silenciar Efeitos Sonoros" aria-label="Som">
+      <svg id="soundIconOn" width="18" height="18" viewBox="0 0 24 24" fill="none">
+        <path d="M11 5L6 9H2V15H6L11 19V5Z" fill="currentColor"/>
+        <path d="M15.5 8.5C16.8 9.8 16.8 14.2 15.5 15.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+        <path d="M18.8 5.8C21.4 8.4 21.4 15.6 18.8 18.2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+      </svg>
+      <svg id="soundIconOff" class="hidden" width="18" height="18" viewBox="0 0 24 24" fill="none">
+        <path d="M11 5L6 9H2V15H6L11 19V5Z" fill="currentColor"/>
+        <line x1="16" y1="9" x2="22" y2="15" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+        <line x1="22" y1="9" x2="16" y2="15" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+      </svg>
+    </button>
+  </div>
+</header>
+
+<!-- ==================== MAIN DESK + DOSSIER ==================== -->
+<main class="workspace">
+
+  <!-- LEFT 65%: INVESTIGATIVE DESK -->
+  <section class="desk" aria-label="Mesa de Investigação">
+    <div class="desk-header">
+      <div>
+        <div class="case-meta-line">
+          <span class="file-code" id="fileCode">DOSSIÊ #BR-1937</span>
+          <span class="era-tag" id="eraTag">Brasil · Era Vargas</span>
+        </div>
+        <h1 class="case-title" id="caseTitle">Carregando caso...</h1>
+        <p class="case-mission" id="caseMission"></p>
+      </div>
+      <div class="step-strip">
+        <div class="step-chip active" id="stepChip1"><span class="num">1</span> Lupa</div>
+        <div class="step-chip" id="stepChip2"><span class="num">2</span> Causa→Efeito</div>
+        <div class="step-chip" id="stepChip3"><span class="num">3</span> Veredito</div>
+      </div>
+    </div>
+
+    <!-- ETAPA 1: PRIMARY SOURCE DOCUMENT -->
+    <article class="document-sheet" id="documentSheet">
+      <div class="doc-top">
+        <div>
+          <div class="doc-type-badge" id="docTypeBadge">FONTE PRIMÁRIA</div>
+          <h2 class="doc-title" id="docTitle"></h2>
+          <div class="doc-source-line" id="docSource"></div>
+        </div>
+        <div class="clue-counter">
+          <div class="clue-counter-pill" id="clueCounterPill">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none">
+              <circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="2.3"/>
+              <line x1="16.5" y1="16.5" x2="21" y2="21" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"/>
+            </svg>
+            <span id="clueCounterText">0 / 2 pistas reais</span>
+          </div>
+        </div>
+      </div>
+
+      <p class="doc-intro" id="docIntro"></p>
+
+      <div class="excerpts-grid" id="excerptsGrid"></div>
+
+      <div class="doc-feedback info" id="docFeedback">
+        <span>🔎</span>
+        <span id="docFeedbackText">Clique nos <strong>2 trechos historicamente verdadeiros</strong> que comprovam o processo investigado. Cuidado com anacronismos e pegadinhas!</span>
+      </div>
+
+      <div class="doc-footer">
+        <span id="docSignature"></span>
+        <span>Arquivo Histórico · Consulta Restrita</span>
+      </div>
+    </article>
+
+    <!-- ETAPA 2: CAUSE & EFFECT DOMINO CHAIN -->
+    <section class="chain-board locked" id="chainBoard" aria-label="Cadeia de Causa e Efeito">
+      <div class="chain-head">
+        <div class="chain-title-group">
+          <span class="stage-pill" id="chainStagePill">Etapa 2</span>
+          <div>
+            <div class="chain-title">Cadeia de Causa e Efeito</div>
+            <div class="chain-hint" id="chainHint">Encontre as 2 pistas no documento acima para liberar a montagem causal.</div>
+          </div>
+        </div>
+        <button class="clear-slots-btn" id="clearSlotsBtn" disabled>↺ Limpar Ordem</button>
+      </div>
+
+      <div class="domino-slots-row" id="dominoSlotsRow">
+        <div class="domino-slot" data-slot="0" id="slot0">
+          <div class="slot-label"><span>1. CAUSA</span><span>Raiz</span></div>
+          <div class="slot-placeholder">Clique ou arraste um cartão</div>
+        </div>
+        <div class="domino-arrow" id="arrow0" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+            <path d="M4 12H19M19 12L13 6M19 12L13 18" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <div class="domino-slot" data-slot="1" id="slot1">
+          <div class="slot-label"><span>2. ESTOPIM / EFEITO</span><span>Virada</span></div>
+          <div class="slot-placeholder">Clique ou arraste um cartão</div>
+        </div>
+        <div class="domino-arrow" id="arrow1" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+            <path d="M4 12H19M19 12L13 6M19 12L13 18" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <div class="domino-slot" data-slot="2" id="slot2">
+          <div class="slot-label"><span>3. CONSEQUÊNCIA</span><span>Impacto</span></div>
+          <div class="slot-placeholder">Clique ou arraste um cartão</div>
+        </div>
+      </div>
+
+      <div class="domino-tray" id="dominoTray"></div>
+      <div class="chain-feedback hidden" id="chainFeedback"></div>
+    </section>
+  </section>
+
+  <!-- RIGHT 35%: PARCHMENT DOSSIER CARD -->
+  <aside class="dossier" aria-label="Dossiê do Investigador">
+    <div class="dossier-head">
+      <div>
+        <div class="dossier-title">Dossiê do Caso</div>
+        <div class="dossier-subtitle">Impacto social e veredito histórico</div>
+      </div>
+      <svg class="wax-seal-mini" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+        <path d="M24 3C28 3 30 6 34 7C38 8 42 10 43 14C44 18 42 21 43 25C44 29 42 34 38 37C35 39 32 42 27 43C23 44 19 42 15 41C11 40 7 37 6 33C5 29 7 25 6 21C5 17 7 12 11 9C15 6 19 3 24 3Z" fill="#B63A29"/>
+        <circle cx="24" cy="23.5" r="13.5" fill="#9E2D1E" stroke="#E0887A" stroke-width="1.2"/>
+        <path d="M24 14L26.5 20L33 20.6L28 24.8L29.5 31L24 27.6L18.5 31L20 24.8L15 20.6L21.5 20L24 14Z" fill="#F8D98E"/>
+      </svg>
+    </div>
+
+    <!-- LIVE SOCIAL IMPACT METERS -->
+    <div class="dossier-section">
+      <div class="section-label">
+        <span>Medidores de Impacto Social</span>
+        <span id="meterSyncTag" style="color:var(--amber);">Aguardando pistas</span>
+      </div>
+      <div class="meters-grid" id="metersGrid"></div>
+    </div>
+
+    <!-- PINNED CLUES -->
+    <div class="dossier-section">
+      <div class="section-label">
+        <span>Pistas Pinadas no Documento</span>
+        <span id="pinnedCountLabel">0 / 2</span>
+      </div>
+      <div class="pinned-list" id="pinnedList"></div>
+    </div>
+
+    <!-- ETAPA 3: VERDICT -->
+    <div class="verdict-box locked" id="verdictBox">
+      <div class="section-label" style="margin-bottom:6px;">
+        <span>Etapa 3 · Veredito do Investigador</span>
+        <span id="verdictStatusTag">Bloqueado</span>
+      </div>
+      <div class="verdict-question" id="verdictQuestion">Qual conceito histórico sintetiza este caso?</div>
+      <div class="verdict-options" id="verdictOptions"></div>
+      <button class="stamp-btn" id="stampBtn" disabled>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+          <path d="M5 20H19V17H5V20ZM7 15H17C17 12.8 15.6 11.4 13.7 11L14.5 6.8C14.8 5.2 13.6 3.8 12 3.8C10.4 3.8 9.2 5.2 9.5 6.8L10.3 11C8.4 11.4 7 12.8 7 15Z" fill="currentColor"/>
+        </svg>
+        CARIMBAR VEREDITO ✓
+      </button>
+      <div class="verdict-feedback hidden" id="verdictFeedback"></div>
+      <div class="rubber-stamp hidden" id="rubberStamp" aria-hidden="true">
+        <svg width="136" height="62" viewBox="0 0 150 68" fill="none">
+          <rect x="4" y="4" width="142" height="60" rx="7" fill="rgba(182,58,41,0.11)" stroke="#B63A29" stroke-width="3.5"/>
+          <rect x="9" y="9" width="132" height="50" rx="4" fill="none" stroke="#B63A29" stroke-width="1.3" stroke-dasharray="4 2"/>
+          <text x="75" y="33" text-anchor="middle" font-family="Courier New, monospace" font-weight="900" font-size="16" fill="#B63A29" letter-spacing="1.5">CASO RESOLVIDO</text>
+          <text x="75" y="49" text-anchor="middle" font-family="Courier New, monospace" font-weight="700" font-size="9.5" fill="#8E291B" letter-spacing="1.8">ARQUIVO VERIFICADO ✓</text>
+        </svg>
+      </div>
+    </div>
+
+    <!-- NOTEBOOK SYNTHESIS DOSSIER (UNLOCKS AFTER STAMP) -->
+    <div class="synthesis-card hidden" id="synthesisCard">
+      <div class="synthesis-head">
+        <span>📓 Dossiê de Síntese (Caderno)</span>
+        <span style="font-size:0.72rem;font-family:var(--font-mono);color:var(--emerald);">CONCLUÍDO</span>
+      </div>
+      <div class="notebook-block causa">
+        <span class="nb-tag">📌 Causa</span>
+        <span id="synCausa"></span>
+      </div>
+      <div class="notebook-block conseq">
+        <span class="nb-tag">⚡ Consequência</span>
+        <span id="synConseq"></span>
+      </div>
+      <div class="notebook-block enem">
+        <span class="nb-tag">🎯 Como cai no ENEM / Prova</span>
+        <div id="synEnem"></div>
+        <div class="keyword-pills" id="synKeywords"></div>
+      </div>
+      <button class="next-case-btn" id="nextCaseBtn">PRÓXIMO CASO →</button>
+    </div>
+  </aside>
+
+</main>
+
+<!-- ==================== VICTORY / REVIEW MODAL ==================== -->
+<div class="modal-backdrop hidden" id="modalBackdrop" role="dialog" aria-modal="true">
+  <div class="modal-card" id="modalContent"></div>
+</div>
+
+<script>
+(() => {
+  'use strict';
+
+  /* =========================================================================
+     1. INLINE SVG ICON LIBRARY (100% SELF-CONTAINED)
+     ========================================================================= */
+  const ICONS = {
+    crown: `<svg viewBox="0 0 24 24" fill="none"><path d="M3 18L5 8L9.5 12L12 5L14.5 12L19 8L21 18H3Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><line x1="4" y1="20.5" x2="20" y2="20.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>`,
+    elite: `<svg viewBox="0 0 24 24" fill="none"><path d="M6 17V9C6 6.8 7.8 5 10 5H14C16.2 5 18 6.8 18 9V17" stroke="currentColor" stroke-width="2"/><line x1="3" y1="17" x2="21" y2="17" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><line x1="6" y1="13" x2="18" y2="13" stroke="currentColor" stroke-width="1.8"/></svg>`,
+    people: `<svg viewBox="0 0 24 24" fill="none"><circle cx="9" cy="8" r="3" stroke="currentColor" stroke-width="2"/><circle cx="16.5" cy="9.5" r="2.5" stroke="currentColor" stroke-width="2"/><path d="M3.5 19C3.5 15.8 6 14 9 14C12 14 14.5 15.8 14.5 19" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M14.5 19C14.8 16.5 16.5 15.2 18.8 15.2C20 15.2 21 15.7 21.5 16.6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>`,
+    economy: `<svg viewBox="0 0 24 24" fill="none"><path d="M4 19H20" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M6 15L10 11L13.5 13.5L19 7" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M15.5 7H19V10.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
+    scroll: `<svg viewBox="0 0 24 24" fill="none"><path d="M6 4H17C18.7 4 20 5.3 20 7V18C20 19.1 19.1 20 18 20H7C5.3 20 4 18.7 4 17V6C4 4.9 4.9 4 6 4Z" stroke="currentColor" stroke-width="2"/><line x1="8" y1="9" x2="16" y2="9" stroke="currentColor" stroke-width="1.8"/><line x1="8" y1="13" x2="15" y2="13" stroke="currentColor" stroke-width="1.8"/><line x1="8" y1="16.5" x2="12" y2="16.5" stroke="currentColor" stroke-width="1.8"/></svg>`,
+    radio: `<svg viewBox="0 0 24 24" fill="none"><rect x="3" y="8" width="18" height="12" rx="2" stroke="currentColor" stroke-width="2"/><line x1="7" y1="8" x2="16" y2="3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="15.5" cy="14" r="2.5" stroke="currentColor" stroke-width="1.8"/><line x1="6.5" y1="12" x2="10.5" y2="12" stroke="currentColor" stroke-width="1.8"/><line x1="6.5" y1="15.5" x2="10.5" y2="15.5" stroke="currentColor" stroke-width="1.8"/></svg>`,
+    crash: `<svg viewBox="0 0 24 24" fill="none"><path d="M3 7L9 13L13 9L21 17" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M16 17H21V12" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
+    factory: `<svg viewBox="0 0 24 24" fill="none"><path d="M3 20V10L9 13V10L15 13V6H21V20H3Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><rect x="7" y="16" width="2.5" height="2" fill="currentColor"/><rect x="12" y="16" width="2.5" height="2" fill="currentColor"/></svg>`,
+    ship: `<svg viewBox="0 0 24 24" fill="none"><path d="M3 16L5.5 20H18.5L21 16H3Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M12 4V16M12 5L18 11H12" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>`,
+    wall: `<svg viewBox="0 0 24 24" fill="none"><rect x="3" y="5" width="18" height="14" rx="1.5" stroke="currentColor" stroke-width="2"/><line x1="3" y1="10" x2="21" y2="10" stroke="currentColor" stroke-width="1.8"/><line x1="3" y1="14.5" x2="21" y2="14.5" stroke="currentColor" stroke-width="1.8"/><line x1="9" y1="5" x2="9" y2="10" stroke="currentColor" stroke-width="1.8"/><line x1="15" y1="10" x2="15" y2="14.5" stroke="currentColor" stroke-width="1.8"/><line x1="10" y1="14.5" x2="10" y2="19" stroke="currentColor" stroke-width="1.8"/></svg>`,
+    gavel: `<svg viewBox="0 0 24 24" fill="none"><path d="M14 4L20 10L17 13L11 7L14 4Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><line x1="12.5" y1="10.5" x2="5" y2="18" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"/><line x1="13" y1="20" x2="21" y2="20" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>`,
+    ballot: `<svg viewBox="0 0 24 24" fill="none"><rect x="4" y="9" width="16" height="11" rx="2" stroke="currentColor" stroke-width="2"/><path d="M9 12L11.5 14.5L15.5 10.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M8 9V5H16V9" stroke="currentColor" stroke-width="2"/></svg>`,
+    temple: `<svg viewBox="0 0 24 24" fill="none"><path d="M3 9L12 4L21 9H3Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><line x1="6" y1="9" x2="6" y2="18" stroke="currentColor" stroke-width="2"/><line x1="10" y1="9" x2="10" y2="18" stroke="currentColor" stroke-width="2"/><line x1="14" y1="9" x2="14" y2="18" stroke="currentColor" stroke-width="2"/><line x1="18" y1="9" x2="18" y2="18" stroke="currentColor" stroke-width="2"/><line x1="3" y1="19" x2="21" y2="19" stroke="currentColor" stroke-width="2.2"/></svg>`,
+    scales: `<svg viewBox="0 0 24 24" fill="none"><line x1="12" y1="4" x2="12" y2="20" stroke="currentColor" stroke-width="2"/><line x1="5" y1="8" x2="19" y2="8" stroke="currentColor" stroke-width="2"/><path d="M5 8L3 13H7L5 8Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M19 8L17 13H21L19 8Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><line x1="8" y1="20" x2="16" y2="20" stroke="currentColor" stroke-width="2"/></svg>`,
+    flame: `<svg viewBox="0 0 24 24" fill="none"><path d="M12 3C14.5 6.2 17 9 17 13C17 16.5 14.8 19.5 12 20.5C9.2 19.5 7 16.5 7 13C7 10.5 8.2 8.2 9.5 6.8C9.8 8.5 10.8 9.2 11.2 9.2C11.5 6.8 11.8 4.8 12 3Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>`,
+    clock: `<svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="8.5" stroke="currentColor" stroke-width="2"/><path d="M12 7.5V12L15.5 14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>`,
+    globe: `<svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="8.5" stroke="currentColor" stroke-width="2"/><ellipse cx="12" cy="12" rx="4" ry="8.5" stroke="currentColor" stroke-width="1.7"/><line x1="3.5" y1="12" x2="20.5" y2="12" stroke="currentColor" stroke-width="1.7"/></svg>`,
+    chains: `<svg viewBox="0 0 24 24" fill="none"><rect x="4" y="9" width="7" height="6" rx="3" stroke="currentColor" stroke-width="2"/><rect x="13" y="9" width="7" height="6" rx="3" stroke="currentColor" stroke-width="2"/><line x1="9.5" y1="12" x2="14.5" y2="12" stroke="currentColor" stroke-width="2"/></svg>`,
+    shield: `<svg viewBox="0 0 24 24" fill="none"><path d="M12 3L19 6V12C19 16.2 16 19.3 12 21C8 19.3 5 16.2 5 12V6L12 3Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>`,
+    wheat: `<svg viewBox="0 0 24 24" fill="none"><line x1="12" y1="20" x2="12" y2="5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M12 14C9 14 7 12 7 9.5C9.5 9.5 11.5 11.5 12 14Z" stroke="currentColor" stroke-width="1.8"/><path d="M12 11C15 11 17 9 17 6.5C14.5 6.5 12.5 8.5 12 11Z" stroke="currentColor" stroke-width="1.8"/></svg>`
+  };
+
+  /* =========================================================================
+     2. WEB AUDIO SYNTHESIZER (SUBTLE MUSEUM-DETECTIVE SFX)
+     ========================================================================= */
+  const SFX = (() => {
+    let ctx = null;
+    let muted = false;
+
+    function ensureCtx() {
+      if (muted) return null;
+      if (!ctx) {
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (AC) ctx = new AC();
+      }
+      if (ctx && ctx.state === 'suspended') {
+        ctx.resume().catch(() => {});
+      }
+      return ctx;
+    }
+
+    function playTone(freq, duration, type = 'sine', gainVal = 0.08, delay = 0) {
+      const c = ensureCtx();
+      if (!c) return;
+      const now = c.currentTime + delay;
+      const osc = c.createOscillator();
+      const gain = c.createGain();
+      osc.type = type;
+      osc.frequency.setValueAtTime(freq, now);
+      gain.gain.setValueAtTime(0.0001, now);
+      gain.gain.exponentialRampToValueAtTime(gainVal, now + 0.015);
+      gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+      osc.connect(gain);
+      gain.connect(c.destination);
+      osc.start(now);
+      osc.stop(now + duration + 0.02);
+    }
+
+    function paperRustle() {
+      const c = ensureCtx();
+      if (!c) return;
+      const len = Math.floor(c.sampleRate * 0.09);
+      const buf = c.createBuffer(1, len, c.sampleRate);
+      const data = buf.getChannelData(0);
+      for (let i = 0; i < len; i++) {
+        data[i] = (Math.random() * 2 - 1) * Math.exp(-i / (len * 0.35));
+      }
+      const src = c.createBufferSource();
+      src.buffer = buf;
+      const filter = c.createBiquadFilter();
+      filter.type = 'bandpass';
+      filter.frequency.value = 1800;
+      filter.Q.value = 1.2;
+      const gain = c.createGain();
+      gain.gain.value = 0.09;
+      src.connect(filter);
+      filter.connect(gain);
+      gain.connect(c.destination);
+      src.start();
+    }
+
+    function cluePin() {
+      paperRustle();
+      playTone(587.33, 0.16, 'triangle', 0.09, 0.02);
+      playTone(880, 0.22, 'sine', 0.08, 0.09);
+    }
+
+    function wrongClue() {
+      playTone(190, 0.14, 'sawtooth', 0.05, 0);
+      playTone(155, 0.2, 'triangle', 0.07, 0.08);
+    }
+
+    function cardPlace() {
+      playTone(320, 0.08, 'triangle', 0.08, 0);
+      playTone(460, 0.06, 'sine', 0.05, 0.03);
+    }
+
+    function chainSuccess() {
+      playTone(523.25, 0.16, 'triangle', 0.08, 0);
+      playTone(659.25, 0.18, 'triangle', 0.08, 0.08);
+      playTone(783.99, 0.26, 'sine', 0.09, 0.16);
+    }
+
+    function stampSlam() {
+      const c = ensureCtx();
+      if (!c) return;
+      // Heavy rubber stamp thump
+      const now = c.currentTime;
+      const osc = c.createOscillator();
+      const gain = c.createGain();
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(140, now);
+      osc.frequency.exponentialRampToValueAtTime(42, now + 0.13);
+      gain.gain.setValueAtTime(0.24, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.16);
+      osc.connect(gain);
+      gain.connect(c.destination);
+      osc.start(now);
+      osc.stop(now + 0.17);
+      // Warm brass confirmation chord
+      playTone(523.25, 0.25, 'triangle', 0.07, 0.12);
+      playTone(659.25, 0.28, 'triangle', 0.07, 0.17);
+      playTone(1046.5, 0.42, 'sine', 0.08, 0.22);
+    }
+
+    function victoryFanfare() {
+      const notes = [523.25, 659.25, 783.99, 1046.5];
+      notes.forEach((n, i) => playTone(n, 0.35, 'triangle', 0.08, i * 0.1));
+    }
+
+    return {
+      paperRustle,
+      cluePin,
+      wrongClue,
+      cardPlace,
+      chainSuccess,
+      stampSlam,
+      victoryFanfare,
+      toggleMute() {
+        muted = !muted;
+        return muted;
+      },
+      isMuted() {
+        return muted;
+      }
+    };
+  })();
+
+  /* =========================================================================
+     3. CURRICULUM DATABASE: 3 TRACKS x 5 COMPLETE HISTORICAL CASES (15 CASES)
+     ========================================================================= */
+  const TRACKS = {
+    '9ano': {
+      name: '9º Ano',
+      subtitle: 'Brasil República & Mundo Contemporâneo',
+      nextGrade: '1em',
+      cases: [
+        {
+          id: '9a-1',
+          code: 'DOSSIÊ #BR-1937-A',
+          era: 'Brasil · Era Vargas (1937–1945)',
+          title: 'Era Vargas e o Estado Novo',
+          mission: 'Descubra como o regime de 1937 combinou <strong>centralização autoritária</strong> com <strong>controle dos trabalhadores</strong>.',
+          docType: 'DECRETO & MEMORANDO DO DIP',
+          docTitle: 'Diretrizes do Palácio do Catete — Novembro de 1937',
+          docSource: 'Arquivo Reservado da Presidência / Departamento de Imprensa e Propaganda',
+          docIntro: 'Aos interventores estaduais e chefes de censura: com a nova ordem institucional proclamada no país, cumpram-se imediatamente as diretrizes abaixo:',
+          docSignature: 'Palácio do Catete, Rio de Janeiro — 1937',
+          excerpts: [
+            {
+              id: 'c1',
+              isTrue: true,
+              text: '“Fica dissolvido o Congresso Nacional sob a nova Constituição outorgada (“Polaca”); todo jornal, teatro ou emissora deverá passar pelo crivo prévio do DIP.”',
+              pinLabel: 'Constituição “Polaca” + censura prévia (DIP)',
+              impact: {
+                estado: { val: 92, mood: 'up', label: '↑ Hipertrofiado' },
+                elite: { val: 45, mood: 'alert', label: '⚡ Subordinada' }
+              }
+            },
+            {
+              id: 'c2',
+              isTrue: true,
+              text: '“Difunda-se na Hora do Brasil a concessão de leis trabalhistas sob tutela do Estado, vinculando os sindicatos ao Ministério do Trabalho e exaltando o chefe da nação.”',
+              pinLabel: 'Trabalhismo + populismo + sindicatos atrelados',
+              impact: {
+                povo: { val: 64, mood: 'alert', label: '⚡ Tutelado' },
+                economia: { val: 72, mood: 'up', label: '↑ Indústria Base' }
+              }
+            },
+            {
+              id: 'd1',
+              isTrue: false,
+              text: '“Garante-se a liberdade plena de greve e a autonomia total dos sindicatos operários sem qualquer interferência do governo federal.”',
+              rejectReason: 'Pegadinha conceitual: no Estado Novo, greves eram proibidas e os sindicatos ficaram atrelados ao Ministério do Trabalho (peleguismo).'
+            },
+            {
+              id: 'd2',
+              isTrue: false,
+              text: '“Os cidadãos deverão votar por urna eletrônica em eleições diretas para presidente já no primeiro semestre de 1938.”',
+              rejectReason: 'Anacronismo duplo: o Estado Novo cancelou eleições diretas e a urna eletrônica só surgiu no Brasil em 1996!'
+            }
+          ],
+          chain: [
+            { id: 's0', icon: 'scroll', title: 'Crise política e Plano Cohen', desc: 'Polarização dos anos 1930 e documento forjado contra “ameaça comunista”.' },
+            { id: 's1', icon: 'gavel', title: 'Golpe e Constituição “Polaca”', desc: 'Vargas fecha o Congresso em 1937, outorga a Carta autoritária e cria o DIP.' },
+            { id: 's2', icon: 'radio', title: 'Ditadura com Trabalhismo Populista', desc: 'Censura política convive com propaganda oficial e leis trabalhistas tuteladas.' }
+          ],
+          paradoxHints: {
+            default: 'Paradoxo histórico! O Plano Cohen serviu de pretexto ANTES do golpe de 1937 — só depois da outorga da “Polaca” o Estado Novo consolidou censura e trabalhismo populista.'
+          },
+          verdictQuestion: 'Qual interpretação histórica sintetiza o funcionamento do Estado Novo?',
+          verdictOptions: [
+            { text: 'Autoritarismo centralizador e censura do DIP combinados ao trabalhismo populista', correct: true },
+            { text: 'Democracia parlamentarista com plena autonomia sindical e liberdade de imprensa', correct: false, trap: 'O Estado Novo foi uma ditadura (1937–1945) que fechou o Congresso e instituiu censura prévia.' },
+            { text: 'Retorno integral da República Oligárquica do Café com Leite sob controle estadual', correct: false, trap: 'Vargas combateu justamente o poder autônomo das oligarquias estaduais, nomeando interventores.' }
+          ],
+          synthesis: {
+            causa: 'Polarização política dos anos 1930 (AIB × ANL) e uso do falso “Plano Cohen” como pretexto para impedir a sucessão presidencial de 1938.',
+            consequencia: 'Ditadura centralizadora (Constituição de 1937), censura via DIP, impulso à industrialização de base e consolidação do trabalhismo tutelado (CLT em 1943).',
+            enem: 'O ENEM cobra a <strong>dupla face do Estado Novo</strong>: repressão política somada à propaganda estatal e direitos trabalhistas usados como instrumento de legitimação. <strong>Evite a pegadinha:</strong> os direitos não foram “presente gratuito” nem houve liberdade sindical.',
+            keywords: ['Constituição Polaca', 'DIP', 'Populismo', 'Trabalhismo', 'Peleguismo']
+          }
+        },
+        {
+          id: '9a-2',
+          code: 'DOSSIÊ #BR-1929-C',
+          era: 'Mundo & Brasil · Crise Econômica (1929)',
+          title: 'Crise de 1929 e o Café no Brasil',
+          mission: 'Investigue como a <strong>Quebra da Bolsa de Nova York</strong> abalou o modelo agroexportador brasileiro.',
+          docType: 'BOLETIM ECONÔMICO & OFÍCIO',
+          docTitle: 'Relatório do Porto de Santos e Conselho do Café (1931)',
+          docSource: 'Câmara de Comércio de Santos / Ministério da Fazenda',
+          docIntro: 'Senhores exportadores: diante da retração súbita do mercado internacional desde outubro de 1929, registramos os fatos econômicos verificados:',
+          docSignature: 'Porto de Santos, São Paulo — 1931',
+          excerpts: [
+            {
+              id: 'c1',
+              isTrue: true,
+              text: '“Com a falência de bancos nos EUA após a Quinta-Feira Negra, os importadores suspenderam compras e o preço da saca de café despencou mais de 60%.”',
+              pinLabel: 'Quebra de NY derrubou exportação e preço do café',
+              impact: {
+                economia: { val: 22, mood: 'down', label: '↓ Colapso Agro' },
+                elite: { val: 28, mood: 'down', label: '↓ Cafeicultores' }
+              }
+            },
+            {
+              id: 'c2',
+              isTrue: true,
+              text: '“Para conter a queda catastrófica da cotação, o governo passou a comprar e queimar milhões de sacas excedentes, enquanto capitais migram para fábricas internas.”',
+              pinLabel: 'Queima de estoques + estímulo à indústria nacional',
+              impact: {
+                estado: { val: 76, mood: 'up', label: '↑ Intervencionismo' },
+                povo: { val: 42, mood: 'alert', label: '⚡ Desemprego Urbano' }
+              }
+            },
+            {
+              id: 'd1',
+              isTrue: false,
+              text: '“A crise de 1929 resultou da falta de terras férteis em São Paulo e de uma seca que impediu a colheita de café no Brasil.”',
+              rejectReason: 'Inversão econômica: o problema NÃO foi escassez, e sim SUPERPRODUÇÃO mundial somada à queda do consumo após a quebra de Nova York.'
+            },
+            {
+              id: 'd2',
+              isTrue: false,
+              text: '“Sem compradores para o café, o Brasil superou a crise imediatamente exportando soja transgênica e minério para a União Europeia.”',
+              rejectReason: 'Anacronismo: nem a União Europeia (1993) nem a soja transgênica existiam em 1929–1931!'
+            }
+          ],
+          chain: [
+            { id: 's0', icon: 'wheat', title: 'Superprodução e Especulação', desc: 'Produção nos EUA e lavouras de café crescem muito acima da capacidade de consumo.' },
+            { id: 's1', icon: 'crash', title: 'Quebra da Bolsa de Nova York', desc: 'Em 1929, crédito internacional seca e exportações brasileiras de café desabam.' },
+            { id: 's2', icon: 'factory', title: 'Queima de Café e Industrialização', desc: 'Oligarquia cafeeira perde hegemonia e o país acelera a substituição de importações.' }
+          ],
+          paradoxHints: {
+            default: 'Paradoxo histórico! A queima de café e a industrialização não causaram o crash de 1929 — primeiro veio a superprodução, depois a quebra de NY, e só então a reação brasileira.'
+          },
+          verdictQuestion: 'Qual processo estrutural decorreu da Crise de 1929 no Brasil?',
+          verdictOptions: [
+            { text: 'Crise do modelo agroexportador cafeeiro e impulso à industrialização por substituição de importações', correct: true },
+            { text: 'Consolidação definitiva do liberalismo clássico sem intervenção estatal na economia', correct: false, trap: 'A Crise de 1929 abalou justamente o liberalismo clássico, levando ao intervencionismo (New Deal nos EUA e compra de café no Brasil).' },
+            { text: 'Fechamento de todas as indústrias nacionais para priorizar a mineração de ouro', correct: false, trap: 'Com menos dólares para importar produtos prontos, a indústria nacional justamente ganhou fôlego!' }
+          ],
+          synthesis: {
+            causa: 'Superprodução sem controle, especulação financeira na Bolsa de Nova York e extrema dependência brasileira de um único produto (café).',
+            consequencia: 'Enfraquecimento político da oligarquia cafeeira (favorecendo a Revolução de 1930), intervenção estatal na economia e avanço da indústria nacional.',
+            enem: 'Relacione a <strong>Grande Depressão</strong> à crítica ao liberalismo clássico (Keynesianismo / New Deal) e à <strong>substituição de importações</strong> no Brasil. <strong>Pegadinha:</strong> o café foi queimado por excesso de oferta para segurar preços, não por praga agrícola.',
+            keywords: ['Superprodução', 'Quebra de 1929', 'Queima de Café', 'Substituição de Importações']
+          }
+        },
+        {
+          id: '9a-3',
+          code: 'DOSSIÊ #BR-1944-F',
+          era: 'Mundo & Brasil · 2ª Guerra Mundial (1939–1945)',
+          title: 'Segunda Guerra Mundial e a FEB',
+          mission: 'Analise por que o Brasil entrou na guerra ao lado dos Aliados e qual <strong>contradição política</strong> isso gerou em casa.',
+          docType: 'TELEGRAMA DIPLOMÁTICO & JORNAL',
+          docTitle: 'Despacho da Campanha da Itália — Monte Castelo (1944)',
+          docSource: 'Correspondência de Guerra / Imprensa do Rio de Janeiro',
+          docIntro: 'Atenção à redação: seguem os registros oficiais sobre o envio dos pracinhas da Força Expedicionária Brasileira ao teatro europeu:',
+          docSignature: 'Frente Italiana / Rio de Janeiro — 1944',
+          excerpts: [
+            {
+              id: 'c1',
+              isTrue: true,
+              text: '“Após o torpedeamento de navios mercantes brasileiros por submarinos do Eixo no Atlântico e acordos com os EUA (incluindo a siderúrgica CSN), o Brasil declarou guerra em 1942.”',
+              pinLabel: 'Ataques no Atlântico + alinhamento aos Aliados (CSN)',
+              impact: {
+                economia: { val: 76, mood: 'up', label: '↑ Siderurgia CSN' },
+                estado: { val: 58, mood: 'alert', label: '⚡ Pressão Externa' }
+              }
+            },
+            {
+              id: 'c2',
+              isTrue: true,
+              text: '“A cobra fumou na Itália: pracinhas da FEB combatem o totalitarismo nazifascista pela democracia, escancarando a contradição de vivermos sob a ditadura do Estado Novo.”',
+              pinLabel: 'FEB luta por democracia × ditadura interna de Vargas',
+              impact: {
+                povo: { val: 74, mood: 'up', label: '↑ Mobilização Civil' },
+                estado: { val: 30, mood: 'down', label: '↓ Crise do Regime' }
+              }
+            },
+            {
+              id: 'd1',
+              isTrue: false,
+              text: '“Por afinidade ideológica inicial, o Brasil enviou tropas para reforçar o exército do Eixo na invasão da Polônia em 1939.”',
+              rejectReason: 'Erro factual grave: embora Vargas tenha mantido inicialmente uma “equidistância pragmática”, o Brasil entrou na guerra ao lado dos ALIADOS, contra o Eixo.'
+            },
+            {
+              id: 'd2',
+              isTrue: false,
+              text: '“A participação da FEB foi decidida em plebiscito aberto convocado pelo Congresso Nacional durante a Guerra Fria.”',
+              rejectReason: 'Anacronismo e erro factual: o Congresso estava fechado pelo Estado Novo e a Guerra Fria só começou após 1945.'
+            }
+          ],
+          chain: [
+            { id: 's0', icon: 'ship', title: 'Expansionismo do Eixo e Ataques Navais', desc: 'Regimes totalitários ampliam a guerra e submarinos afundam navios brasileiros.' },
+            { id: 's1', icon: 'shield', title: 'Brasil nos Aliados e Envio da FEB', desc: 'Acordos com os EUA (base de Natal, CSN) e envio de 25 mil pracinhas à Itália.' },
+            { id: 's2', icon: 'ballot', title: 'Contradição e Queda do Estado Novo', desc: 'Lutar contra o fascismo lá fora esvazia a legitimidade da ditadura de Vargas (1945).' }
+          ],
+          paradoxHints: {
+            default: 'Paradoxo histórico! O desgaste do Estado Novo não provocou o afundamento dos navios — primeiro vieram os ataques do Eixo, depois a ida da FEB e por fim a contradição democrática em 1945.'
+          },
+          verdictQuestion: 'Qual foi o principal reflexo político interno da participação brasileira na 2ª Guerra?',
+          verdictOptions: [
+            { text: 'O combate ao totalitarismo na Europa expôs a contradição do Estado Novo e acelerou a redemocratização de 1945', correct: true },
+            { text: 'A vitória militar permitiu a Vargas perpetuar a ditadura do Estado Novo até a década de 1960', correct: false, trap: 'Exatamente o oposto: a contradição política acelerou a deposição de Vargas em outubro de 1945.' },
+            { text: 'O Brasil manteve neutralidade absoluta durante todo o conflito sem enviar soldados ao exterior', correct: false, trap: 'O Brasil foi o único país sul-americano a enviar tropas terrestres (FEB) à frente europeia.' }
+          ],
+          synthesis: {
+            causa: 'Avanço totalitário do Eixo, ataques a navios mercantes brasileiros e negociação diplomática de Vargas com os EUA (financiamento da CSN).',
+            consequencia: 'Vitórias da FEB na Itália (como Monte Castelo) e intensa pressão democrática interna que levou ao fim do Estado Novo em 1945.',
+            enem: 'Foco clássico de prova: a <strong>contradição ideológica</strong> de uma ditadura (Estado Novo) lutar ao lado das democracias contra o nazifascismo, além da <strong>política da boa vizinhança</strong> dos EUA.',
+            keywords: ['Totalitarismo', 'FEB', 'CSN', 'Contradição do Estado Novo', 'Redemocratização 1945']
+          }
+        },
+        {
+          id: '9a-4',
+          code: 'DOSSIÊ #INT-1961-M',
+          era: 'Mundo Contemporâneo · Guerra Fria (1947–1991)',
+          title: 'Guerra Fria e o Muro de Berlim',
+          mission: 'Identifique a lógica da <strong>ordem bipolar</strong> entre EUA e URSS e o significado do Muro de Berlim.',
+          docType: 'DESPACHO DIPLOMÁTICO CONFIDENCIAL',
+          docTitle: 'Relatório de Inteligência — Setor de Berlim (Agosto de 1961)',
+          docSource: 'Chancelaria Diplomática / Observatório Internacional',
+          docIntro: 'Atenção, analista: na madrugada de 13 de agosto, barreiras de concreto e arame dividiram a capital alemã. Avalie os dados de campo:',
+          docSignature: 'Berlim — Agosto de 1961 · Sigilo Máximo',
+          excerpts: [
+            {
+              id: 'c1',
+              isTrue: true,
+              text: '“Sob a Doutrina Truman e alianças rivais (OTAN × Pacto de Varsóvia), EUA e URSS evitam guerra nuclear direta, disputando hegemonia via corrida espacial e conflitos periféricos.”',
+              pinLabel: 'Bipolaridade, dissuasão nuclear e corrida espacial',
+              impact: {
+                estado: { val: 88, mood: 'alert', label: '⚡ Blocos Rivais' },
+                economia: { val: 74, mood: 'up', label: '↑ Indústria Bélica' }
+              }
+            },
+            {
+              id: 'c2',
+              isTrue: true,
+              text: '“A Alemanha Oriental ergueu o Muro de Berlim para estancar a fuga contínua de trabalhadores e cidadãos do lado socialista para o setor capitalista ocidental.”',
+              pinLabel: 'Muro de Berlim materializa a Cortina de Ferro',
+              impact: {
+                povo: { val: 24, mood: 'down', label: '↓ Famílias Divididas' },
+                elite: { val: 65, mood: 'alert', label: '⚡ Disputa Ideológica' }
+              }
+            },
+            {
+              id: 'd1',
+              isTrue: false,
+              text: '“O conflito recebeu o nome de Guerra Fria por ter sido travado com bombardeios nucleares diretos entre exércitos dos EUA e da URSS durante o inverno europeu.”',
+              rejectReason: 'Pegadinha clássica! Chama-se “Fria” justamente porque NÃO houve combate militar direto entre as duas superpotências devido ao risco de destruição nuclear mútua.'
+            },
+            {
+              id: 'd2',
+              isTrue: false,
+              text: '“O Muro de Berlim foi construído pela União Europeia para cobrar tarifas alfandegárias sobre produtos negociados em euro.”',
+              rejectReason: 'Anacronismo total: o euro só entrou em circulação em 1999/2002, muito depois da queda do Muro em 1989!'
+            }
+          ],
+          chain: [
+            { id: 's0', icon: 'globe', title: 'Fim da 2ª Guerra e Bipolaridade', desc: 'Europa destruída deixa EUA (capitalismo) e URSS (socialismo) como superpotências rivais.' },
+            { id: 's1', icon: 'shield', title: 'Doutrina Truman e Blocos Militares', desc: 'Plano Marshall, OTAN e Pacto de Varsóvia dividem o planeta em zonas de influência.' },
+            { id: 's2', icon: 'wall', title: 'Muro de Berlim e Corrida Espacial', desc: 'Tensão indireta cristaliza a divisão ideológica e impulsiona disputas tecnológicas.' }
+          ],
+          paradoxHints: {
+            default: 'Paradoxo histórico! O Muro de Berlim (1961) foi consequência da consolidação dos blocos rivais — primeiro terminou a 2ª Guerra, depois formaram-se as alianças (Doutrina Truman/OTAN) e só então ergueu-se o Muro.'
+          },
+          verdictQuestion: 'Qual conceito define com precisão a dinâmica central da Guerra Fria?',
+          verdictOptions: [
+            { text: 'Ordem mundial bipolar marcada por disputa ideológica, dissuasão nuclear e conflitos indiretos', correct: true },
+            { text: 'Guerra convencional direta entre tropas norte-americanas e soviéticas em território europeu', correct: false, trap: 'EUA e URSS evitaram confronto direto (equilíbrio do terror), atuando em guerras periféricas como Coreia e Vietnã.' },
+            { text: 'Mundo multipolar liderado pacificamente pela Liga das Nações após a Primeira Guerra', correct: false, trap: 'A Liga das Nações foi do entreguerras; a Guerra Fria (pós-1945) foi bipolar, não multipolar.' }
+          ],
+          synthesis: {
+            causa: 'Vacância de poder na Europa após 1945 e choque entre os projetos capitalista (EUA) e socialista (URSS).',
+            consequencia: 'Corrida armamentista e espacial, divisão da Alemanha (Muro de Berlim, 1961–1989) e apoio a regimes autoritários em países periféricos (incluindo América Latina).',
+            enem: 'Atenção máxima às <strong>guerras por procuração</strong> (Coreia, Vietnã), <strong>propaganda cultural/espacial</strong> e à influência dos EUA nas ditaduras latino-americanas. <strong>Evite a pegadinha:</strong> “Fria” ≠ combate no inverno.',
+            keywords: ['Bipolaridade', 'Doutrina Truman', 'OTAN × Pacto de Varsóvia', 'Muro de Berlim', 'Corrida Espacial']
+          }
+        },
+        {
+          id: '9a-5',
+          code: 'DOSSIÊ #BR-1968-AI5',
+          era: 'Brasil · Ditadura Militar (1964–1985)',
+          title: 'Ditadura Militar e o AI-5 (1968)',
+          mission: 'Apure como o <strong>AI-5</strong> aprofundou a repressão e por que a crise do regime abriu caminho às <strong>Diretas Já</strong>.',
+          docType: 'ATO INSTITUCIONAL & BILHETE DE REDAÇÃO',
+          docTitle: 'Extrato do AI-5 e Memorando da Censura (Dezembro de 1968)',
+          docSource: 'Diário Oficial / Redação de Jornal Sob Censura Prévia',
+          docIntro: 'Cópia arquivada em 13 de dezembro de 1968. Analise as medidas oficiais e o impacto sobre economia e liberdades civis:',
+          docSignature: 'Brasília / São Paulo — Dezembro de 1968',
+          excerpts: [
+            {
+              id: 'c1',
+              isTrue: true,
+              text: '“O AI-5 autoriza o fechamento do Congresso, suspende o habeas corpus para crimes políticos e institucionaliza a censura prévia sob o sistema bipartidário (ARENA × MDB).”',
+              pinLabel: 'AI-5: fim do habeas corpus, censura e bipartidarismo',
+              impact: {
+                estado: { val: 94, mood: 'up', label: '↑ Poder Discricionário' },
+                povo: { val: 18, mood: 'down', label: '↓ Direitos Suspensos' }
+              }
+            },
+            {
+              id: 'c2',
+              isTrue: true,
+              text: '“O ‘Milagre Econômico’ elevou o PIB com obras faraônicas e empréstimos externos, mas arrochou salários e concentrou renda — crise que depois fortaleceu as Diretas Já.”',
+              pinLabel: 'Milagre Econômico: PIB alto + desigualdade e dívida',
+              impact: {
+                economia: { val: 58, mood: 'alert', label: '⚡ Dívida & Concentração' },
+                elite: { val: 82, mood: 'up', label: '↑ Concentração Renda' }
+              }
+            },
+            {
+              id: 'd1',
+              isTrue: false,
+              text: '“O Ato Institucional nº 5 restabeleceu eleições presidenciais diretas e ampliou a liberdade de criação artística nos festivais de música.”',
+              rejectReason: 'Inversão histórica: o AI-5 inaugurou os “Anos de Chumbo”, intensificando a censura a jornais, músicas, teatro e cassações políticas.'
+            },
+            {
+              id: 'd2',
+              isTrue: false,
+              text: '“Durante o Milagre Econômico, o governo eliminou completamente a dívida externa brasileira e promoveu intensa distribuição de renda aos operários.”',
+              rejectReason: 'Pegadinha clássica do ENEM! O “Milagre” aumentou a dívida externa e a concentração de renda (“fazer o bolo crescer para depois dividir”).'
+            }
+          ],
+          chain: [
+            { id: 's0', icon: 'people', title: 'Protestos de 1968 e Passeata dos 100 Mil', desc: 'Estudantes, artistas e trabalhadores ampliam oposição; Câmara recusa cassar deputado.' },
+            { id: 's1', icon: 'gavel', title: 'Edição do AI-5 (“Anos de Chumbo”)', desc: 'Regime endurece com censura prévia, suspensão do habeas corpus e perseguição política.' },
+            { id: 's2', icon: 'ballot', title: 'Crise Econômica e Campanha Diretas Já', desc: 'Fim do “Milagre” e inflação somam-se à mobilização popular pela redemocratização.' }
+          ],
+          paradoxHints: {
+            default: 'Paradoxo histórico! As Diretas Já (1983–1984) vieram no ocaso do regime, NÃO antes do AI-5 — primeiro cresceram os protestos de 1968, depois veio o AI-5, e por fim a luta pela redemocratização.'
+          },
+          verdictQuestion: 'Qual síntese explica corretamente o período pós-AI-5 na Ditadura Militar?',
+          verdictOptions: [
+            { text: 'Endurecimento repressivo (censura e suspensão de direitos) associado a crescimento concentrador de renda', correct: true },
+            { text: 'Abertura democrática imediata com pluripartidarismo livre e estabilidade inflacionária plena', correct: false, trap: 'O AI-5 fechou o regime; a abertura “lenta, gradual e segura” só começou a partir de meados dos anos 1970.' },
+            { text: 'Regime parlamentarista que manteve intocadas todas as garantias individuais da Constituição', correct: false, trap: 'O regime era presidencialista autoritário e suspendeu garantias fundamentais como o habeas corpus.' }
+          ],
+          synthesis: {
+            causa: 'Recrudescimento das mobilizações sociais de 1968 (estudantes, greves) e fortalecimento da chamada “linha dura” militar.',
+            consequencia: 'Auge da censura e repressão (DOI-CODI), endividamento externo após o Milagre Econômico e posterior pressão popular pela anistia e Diretas Já.',
+            enem: 'Cai muito a relação entre <strong>censura × cultura de resistência</strong> (MPB, metáforas) e as <strong>contradições do Milagre Econômico</strong> (PIB cresceu, mas desigualdade e dívida dispararam).',
+            keywords: ['AI-5', 'Censura Prévia', 'Bipartidarismo', 'Milagre Econômico', 'Diretas Já']
+          }
+        }
+      ]
+    },
+
+    '1em': {
+      name: '1º EM',
+      subtitle: 'Antiguidade à Era Moderna & Brasil Colônia',
+      nextGrade: 'enem',
+      cases: [
+        {
+          id: '1e-1',
+          code: 'DOSSIÊ #GR-450AC',
+          era: 'Antiguidade Clássica · Grécia (Séc. V a.C.)',
+          title: 'Democracia Ateniense na Antiguidade',
+          mission: 'Verifique como funcionava a participação na <strong>Ágora</strong> e <strong>quem ficava de fora</strong> da cidadania ateniense.',
+          docType: 'ATA DA ECLÉSIA (ASSEMBLEIA)',
+          docTitle: 'Registro de Deliberação Pública na Ágora de Atenas',
+          docSource: 'Estela de Mármore · Pólis de Atenas (Século V a.C.)',
+          docIntro: 'Sob o arcontado da cidade, convocam-se os cidadãos à praça pública para deliberar sobre leis e defesa naval da pólis:',
+          docSignature: 'Ágora de Atenas — Período Clássico',
+          excerpts: [
+            {
+              id: 'c1',
+              isTrue: true,
+              text: '“Cada cidadão tem direito igual à palavra (isegoria) e vota pessoalmente as decisões na Eclésia, sem delegar poder a partidos ou representantes permanentes.”',
+              pinLabel: 'Democracia direta e debate público na Ágora',
+              impact: {
+                estado: { val: 78, mood: 'up', label: '↑ Pólis Deliberativa' },
+                elite: { val: 62, mood: 'alert', label: '⚡ Oratória Pública' }
+              }
+            },
+            {
+              id: 'c2',
+              isTrue: true,
+              text: '“Apenas homens livres, maiores de idade e filhos de pai e mãe atenienses votam; mulheres, estrangeiros (metecos) e escravizados permanecem excluídos da cidadania.”',
+              pinLabel: 'Cidadania restrita: exclui mulheres, metecos e escravos',
+              impact: {
+                povo: { val: 26, mood: 'down', label: '↓ Maioria Excluída' },
+                economia: { val: 74, mood: 'alert', label: '⚡ Base Escravista' }
+              }
+            },
+            {
+              id: 'd1',
+              isTrue: false,
+              text: '“Por ser o berço da democracia, Atenas garantiu voto universal e igualdade política plena a todos os habitantes da cidade, incluindo mulheres e escravizados.”',
+              rejectReason: 'A pegadinha nº 1 sobre Grécia! Cerca de 80% a 90% da população de Atenas NÃO era cidadã.'
+            },
+            {
+              id: 'd2',
+              isTrue: false,
+              text: '“As leis atenienses eram elaboradas exclusivamente por um rei absolutista que governava por direito divino sem consultar a Assembleia.”',
+              rejectReason: 'Anacronismo: o absolutismo de direito divino pertence à Europa Moderna (sécs. XVI–XVIII), não à Atenas democrática.'
+            }
+          ],
+          chain: [
+            { id: 's0', icon: 'chains', title: 'Reformas de Clístenes e Trabalho Escravo', desc: 'Abertura política dos demos e expansão da escravidão garantem tempo livre aos cidadãos.' },
+            { id: 's1', icon: 'temple', title: 'Assembleia Direta na Ágora (Eclésia)', desc: 'Homens livres nascidos em Atenas debatem e votam pessoalmente as leis da pólis.' },
+            { id: 's2', icon: 'scales', title: 'Democracia Direta, porém Excludente', desc: 'Cidadania ativa coexiste com exclusão estrutural de mulheres, metecos e escravizados.' }
+          ],
+          paradoxHints: {
+            default: 'Paradoxo histórico! A democracia excludente é a consequência das instituições da Ágora — primeiro ocorreram as reformas de Clístenes e a base escravista, depois consolidou-se a Eclésia.'
+          },
+          verdictQuestion: 'Como a historiografia caracteriza a Democracia Ateniense clássica?',
+          verdictOptions: [
+            { text: 'Democracia direta exercida na Ágora, mas marcada por cidadania restrita e base escravista', correct: true },
+            { text: 'Democracia representativa universal baseada em partidos políticos e sufrágio feminino', correct: false, trap: 'Atenas praticava democracia DIRETA (não representativa) e excluía mulheres, metecos e escravizados.' },
+            { text: 'Teocracia militarizada na qual sacerdotes decidiam secretamente as leis da pólis', correct: false, trap: 'A política ateniense era laica e pública (debatida na Ágora), não uma teocracia secreta.' }
+          ],
+          synthesis: {
+            causa: 'Conflitos sociais anteriores, reformas de Sólon e Clístenes e trabalho escravo que liberava os cidadãos para o ócio político.',
+            consequencia: 'Invenção da participação política direta e da noção de espaço público (Ágora), mas restrita a uma minoria masculina nativa.',
+            enem: 'O ENEM adora <strong>comparar a democracia antiga (direta e excludente) com a moderna (representativa e universal)</strong>. <strong>Pegadinha fatal:</strong> nunca diga que Atenas tinha cidadania universal!',
+            keywords: ['Democracia Direta', 'Ágora / Eclésia', 'Cidadania Excludente', 'Metecos', 'Escravidão']
+          }
+        },
+        {
+          id: '1e-2',
+          code: 'DOSSIÊ #EU-1348-B',
+          era: 'Baixa Idade Média · Europa (Sécs. XI–XIV)',
+          title: 'Crise do Feudalismo e Renascimento Comercial',
+          mission: 'Conecte a <strong>Peste Negra</strong>, o crescimento dos <strong>burgos</strong> e o fortalecimento dos reis nacionais.',
+          docType: 'CRÔNICA DE BURGO & REGISTRO DE FEIRA',
+          docTitle: 'Livro de Contas de um Mercador de Flandres (1352)',
+          docSource: 'Guilda de Comerciantes · Rota das Feiras de Champagne',
+          docIntro: 'Anotações de viagem após os anos sombrios da grande mortandade nos campos e do reaquecimento das cidades muradas:',
+          docSignature: 'Burgo de Bruges — Século XIV',
+          excerpts: [
+            {
+              id: 'c1',
+              isTrue: true,
+              text: '“A Peste Negra dizimou um terço da Europa: faltam braços servis nos feudos, camponeses se revoltam (jacqueries) e senhores perdem o controle sobre a produção.”',
+              pinLabel: 'Peste Negra e revoltas camponesas abalam o feudo',
+              impact: {
+                elite: { val: 28, mood: 'down', label: '↓ Nobreza Feudal' },
+                povo: { val: 34, mood: 'alert', label: '⚡ Mortandade & Fuga' }
+              }
+            },
+            {
+              id: 'c2',
+              isTrue: true,
+              text: '“Nos burgos reanimados pelo comércio, nós mercadores financiamos o rei em troca de moeda única, pesos padronizados e estradas livres de pedágios feudais.”',
+              pinLabel: 'Burguesia apoia o rei contra fragmentação feudal',
+              impact: {
+                economia: { val: 78, mood: 'up', label: '↑ Comércio & Moeda' },
+                estado: { val: 82, mood: 'up', label: '↑ Poder Real' }
+              }
+            },
+            {
+              id: 'd1',
+              isTrue: false,
+              text: '“A crise feudal foi provocada pela instalação de grandes fábricas a vapor movidas a carvão mineral no interior dos castelos medievais.”',
+              rejectReason: 'Anacronismo de 400 anos! Máquinas a vapor surgiram na Revolução Industrial Inglesa (século XVIII).'
+            },
+            {
+              id: 'd2',
+              isTrue: false,
+              text: '“Com o Renascimento Comercial, a moeda desapareceu da Europa e todos os burgueses retornaram à servidão rural.”',
+              rejectReason: 'Inversão histórica: o Renascimento Comercial reativou a circulação monetária, bancos e cidades (burgos).'
+            }
+          ],
+          chain: [
+            { id: 's0', icon: 'wheat', title: 'Fome, Guerras e Peste Negra (Séc. XIV)', desc: 'Esgotamento agrícola e epidemia derrubam drasticamente a população servil.' },
+            { id: 's1', icon: 'scales', title: 'Revoltas Servis e Expansão dos Burgos', desc: 'Servos fogem para cidades; comércio e burguesia ganham força econômica.' },
+            { id: 's2', icon: 'crown', title: 'Aliança Rei–Burguesia e Estados Nacionais', desc: 'Poder fragmentado dos feudos cede espaço às Monarquias Centralizadas.' }
+          ],
+          paradoxHints: {
+            default: 'Paradoxo histórico! As Monarquias Nacionais não causaram a Peste Negra — primeiro veio a crise do séc. XIV, depois o êxodo para os burgos e, dessa aliança burguesa, o fortalecimento dos reis.'
+          },
+          verdictQuestion: 'Qual transformação estrutural marca a passagem da Baixa Idade Média para a Idade Moderna?',
+          verdictOptions: [
+            { text: 'Crise da servidão feudal combinada à ascensão burguesa e à centralização monárquica', correct: true },
+            { text: 'Desaparecimento das cidades europeias e consolidação definitiva do poder dos senhores feudais', correct: false, trap: 'O movimento foi oposto: as cidades (burgos) cresceram e os senhores feudais perderam autonomia para o rei.' },
+            { text: 'Implantação imediata do socialismo utópico nas feiras comerciais de Champagne', correct: false, trap: 'Anacronismo: o socialismo só surge no século XIX com a sociedade industrial.' }
+          ],
+          synthesis: {
+            causa: 'Limites da produção feudal, Grande Fome, Guerra dos Cem Anos e Peste Negra (século XIV), somados à retomada do comércio desde as Cruzadas.',
+            consequencia: 'Declínio das obrigações servis, fortalecimento urbano/burguês e formação das Monarquias Nacionais centralizadas.',
+            enem: 'Fique atento à <strong>aliança entre reis e burguesia</strong>: burgueses queriam unificação de moedas/impostos e segurança; o rei queria recursos para manter exército próprio e submeter a nobreza.',
+            keywords: ['Peste Negra', 'Crise do Séc. XIV', 'Burgos', 'Renascimento Comercial', 'Centralização Monárquica']
+          }
+        },
+        {
+          id: '1e-3',
+          code: 'DOSSIÊ #IB-1494-T',
+          era: 'Idade Moderna · Expansão Marítima (Sécs. XV–XVI)',
+          title: 'Grandes Navegações e Mercantilismo',
+          mission: 'Decifre os princípios do <strong>Mercantilismo</strong> e a lógica da partilha ibérica no <strong>Tratado de Tordesilhas</strong>.',
+          docType: 'CARTA RÉGIA ULTRAMARINA',
+          docTitle: 'Regimento da Casa da Índia e Navegações (Lisboa, 1495)',
+          docSource: 'Arquivo da Torre do Tombo · Coroa Portuguesa',
+          docIntro: 'Aos capitães de caravelas e feitores reais: que a navegação do mar oceano siga estritamente os princípios econômicos e diplomáticos da Coroa:',
+          docSignature: 'Lisboa, Reino de Portugal — 1495',
+          excerpts: [
+            {
+              id: 'c1',
+              isTrue: true,
+              text: '“A riqueza do Reino mede-se pelo acúmulo de ouro e prata (metalismo); exporte-se mais do que se importa sob monopólio real para garantir balança comercial favorável.”',
+              pinLabel: 'Mercantilismo: metalismo, monopólio e balança favorável',
+              impact: {
+                estado: { val: 88, mood: 'up', label: '↑ Coroa Interventora' },
+                economia: { val: 82, mood: 'up', label: '↑ Acúmulo Metálico' }
+              }
+            },
+            {
+              id: 'c2',
+              isTrue: true,
+              text: '“Pelo Tratado de Tordesilhas (1494), o meridiano a 370 léguas de Cabo Verde divide as terras descobertas entre Portugal (leste) e Espanha (oeste).”',
+              pinLabel: 'Tratado de Tordesilhas partilha o mundo ibérico',
+              impact: {
+                elite: { val: 76, mood: 'up', label: '↑ Mercadores Reais' },
+                povo: { val: 28, mood: 'down', label: '↓ Povos Conquistados' }
+              }
+            },
+            {
+              id: 'd1',
+              isTrue: false,
+              text: '“A Coroa adota o livre-cambismo pleno, proibindo qualquer intervenção estatal ou cobrança de impostos alfandegários sobre o comércio marítimo.”',
+              rejectReason: 'Pegadinha clássica! O Mercantilismo é o OPOSTO do liberalismo econômico: exigia forte intervenção estatal, protecionismo e monopólios.'
+            },
+            {
+              id: 'd2',
+              isTrue: false,
+              text: '“O Tratado de Tordesilhas foi assinado por Inglaterra, França e Holanda para garantir livre navegação igualitária a todas as nações.”',
+              rejectReason: 'Erro histórico: Tordesilhas foi um acordo exclusivo entre Portugal e Espanha, contestado justamente por França, Inglaterra e Holanda!'
+            }
+          ],
+          chain: [
+            { id: 's0', icon: 'crown', title: 'Monopólio Oriental e Centralização Ibérica', desc: 'Especiarias encarecem no Mediterrâneo; Portugal unifica-se cedo e investe na náutica.' },
+            { id: 's1', icon: 'ship', title: 'Expansão Atlântica e Tordesilhas (1494)', desc: 'Caravelas buscam nova rota às Índias; Portugal e Espanha dividem o ultramar.' },
+            { id: 's2', icon: 'globe', title: 'Mercantilismo e Sistema Colonial', desc: 'Europa acumula metais preciosos e impõe o Pacto Colonial sobre América e África.' }
+          ],
+          paradoxHints: {
+            default: 'Paradoxo histórico! O sistema colonial não precedeu a centralização ibérica — primeiro vieram a busca por especiarias e a unificação precoce, depois as navegações/Tordesilhas e, enfim, o Mercantilismo colonial.'
+          },
+          verdictQuestion: 'Qual conjunto de práticas econômicas orientou as Grandes Navegações ibéricas?',
+          verdictOptions: [
+            { text: 'Mercantilismo: intervenção estatal, metalismo, balança comercial favorável e monopólio colonial', correct: true },
+            { text: 'Liberalismo econômico clássico com livre concorrência e ausência do Estado nas colônias', correct: false, trap: 'O liberalismo só surgiu no século XVIII (Adam Smith) justamente como crítica ao Mercantilismo.' },
+            { text: 'Feudalismo agrário autossuficiente baseado em trocas sem uso de moedas ou navegação', correct: false, trap: 'As navegações integraram o comércio global monetarizado e marcaram o capitalismo comercial.' }
+          ],
+          synthesis: {
+            causa: 'Pioneirismo político de Portugal (Revolução de Avis), posição geográfica atlântica e busca por romper o monopólio ítalo-otomano das especiarias.',
+            consequencia: 'Deslocamento do eixo econômico do Mediterrâneo para o Atlântico, conquista da América e consolidação do Mercantilismo.',
+            enem: 'Domine os 4 pilares do <strong>Mercantilismo</strong>: metalismo (bulionismo), balança comercial favorável, protecionismo alfandegário e <strong>Pacto Colonial</strong> (exclusivo metropolitano).',
+            keywords: ['Mercantilismo', 'Metalismo', 'Balança Favorável', 'Tratado de Tordesilhas', 'Pioneirismo Português']
+          }
+        },
+        {
+          id: '1e-4',
+          code: 'DOSSIÊ #BR-1645-E',
+          era: 'Brasil Colônia · Economia Açucareira (Sécs. XVI–XVII)',
+          title: 'Engenho Colonial e Escravidão no Brasil',
+          mission: 'Analise a estrutura da <strong>plantation açucareira</strong> e o papel ativo da <strong>resistência negra</strong>.',
+          docType: 'INVENTÁRIO DE ENGENHO & RELATO OFICIAL',
+          docTitle: 'Autos do Engenho Real e Notícias da Serra da Barriga (1645)',
+          docSource: 'Cartório Colonial · Capitanias da Bahia e Pernambuco',
+          docIntro: 'Registro fiscal da produção de açúcar e comunicado às autoridades locais sobre a situação nas senzalas e matas do interior:',
+          docSignature: 'Recôncavo Baiano / Pernambuco — Século XVII',
+          excerpts: [
+            {
+              id: 'c1',
+              isTrue: true,
+              text: '“O engenho opera em regime de plantation: vasto latifúndio monocultor de cana voltado à exportação europeia, sustentado pelo tráfico atlântico de africanos escravizados.”',
+              pinLabel: 'Plantation: latifúndio + monocultura + escravidão + exportação',
+              impact: {
+                elite: { val: 88, mood: 'up', label: '↑ Senhores de Engenho' },
+                economia: { val: 80, mood: 'up', label: '↑ Lucro Metropolitano' }
+              }
+            },
+            {
+              id: 'c2',
+              isTrue: true,
+              text: '“Multiplicam-se fugas, sabotagens e a formação de comunidades autônomas como o Quilombo dos Palmares, que resiste há décadas com agricultura e defesa própria.”',
+              pinLabel: 'Resistência ativa: fugas e Quilombo dos Palmares',
+              impact: {
+                povo: { val: 20, mood: 'down', label: '↓ Violência Escravista' },
+                estado: { val: 54, mood: 'alert', label: '⚡ Ameaça à Ordem' }
+              }
+            },
+            {
+              id: 'd1',
+              isTrue: false,
+              text: '“Os africanos escravizados aceitaram com passividade e harmonia a rotina das senzalas, inexistindo focos organizados de resistência.”',
+              rejectReason: 'Mito historiográfico totalmente superado! A resistência foi constante: fugas, quilombos (como Palmares), irmandades, sincretismo e negociações.'
+            },
+            {
+              id: 'd2',
+              isTrue: false,
+              text: '“A economia açucareira colonial baseava-se em pequenas propriedades familiares policultoras com trabalho assalariado voltado apenas ao mercado interno.”',
+              rejectReason: 'Erro estrutural: a plantation colonial era LATIFÚNDIO monocultor, escravista e voltado à EXPORTAÇÃO.'
+            }
+          ],
+          chain: [
+            { id: 's0', icon: 'ship', title: 'Interesse Metropolitano no Açúcar', desc: 'Produto valioso na Europa e solo de massapê no Nordeste atraem capital colonial.' },
+            { id: 's1', icon: 'chains', title: 'Plantation e Tráfico Atlântico', desc: 'Latifúndios monocultores consolidam o lucrativo comércio de pessoas escravizadas.' },
+            { id: 's2', icon: 'flame', title: 'Sociedade Desigual e Quilombos', desc: 'Hierarquia patriarcal (Casa-Grande × Senzala) convive com intensa resistência negra.' }
+          ],
+          paradoxHints: {
+            default: 'Paradoxo histórico! Os quilombos foram reação à escravidão de plantation — primeiro veio a escolha econômica do açúcar, depois a implantação da plantation/tráfico, gerando a sociedade desigual e a resistência quilombola.'
+          },
+          verdictQuestion: 'Qual conceito resume a estrutura produtiva e social do Brasil açucareiro?',
+          verdictOptions: [
+            { text: 'Sistema de plantation escravista inserido no Pacto Colonial, marcado por protagonismo da resistência negra', correct: true },
+            { text: 'Democracia racial harmônica baseada em pequenas fazendas livres e trabalho assalariado', correct: false, trap: 'O mito da “democracia racial” mascara a brutal violência escravista e a hierarquia colonial.' },
+            { text: 'Economia industrial urbana independente da metrópole portuguesa', correct: false, trap: 'O Brasil Colônia era essencialmente agrário e subordinado ao exclusivo metropolitano.' }
+          ],
+          synthesis: {
+            causa: 'Necessidade portuguesa de tornar a colonização lucrativa via produto tropical valorizado na Europa (açúcar) e lucros do tráfico negreiro.',
+            consequencia: 'Concentração fundiária (latifúndio), sociedade patriarcal escravista e forte resistência africana (quilombos, preservação cultural e religiosa).',
+            enem: 'O ENEM enfatiza o <strong>protagonismo dos escravizados</strong> (fugas, quilombos como Palmares, cultura afro-brasileira) e a <strong>função lucrativa do tráfico atlântico</strong> para a metrópole.',
+            keywords: ['Plantation', 'Latifúndio', 'Tráfico Atlântico', 'Quilombo dos Palmares', 'Resistência Negra']
+          }
+        },
+        {
+          id: '1e-5',
+          code: 'DOSSIÊ #FR-1789-R',
+          era: 'Era das Revoluções · França (1789)',
+          title: 'Iluminismo e Revolução Francesa',
+          mission: 'Apure como a <strong>crise do Antigo Regime</strong> e o <strong>Iluminismo</strong> derrubaram os privilégios estamentais.',
+          docType: 'PANFLETO DO TERCEIRO ESTADO & DECLARAÇÃO',
+          docTitle: 'Caderno de Queixas e Declaração de Agosto de 1789',
+          docSource: 'Assembleia Nacional Constituinte · Paris, 1789',
+          docIntro: 'Cidadãos de Paris! Após a tomada da fortaleza da Bastilha, registramos as denúncias do Terceiro Estado e os novos princípios da Nação:',
+          docSignature: 'Paris, França — Agosto de 1789',
+          excerpts: [
+            {
+              id: 'c1',
+              isTrue: true,
+              text: '“Enquanto o Clero (1º Estado) e a Nobreza (2º Estado) gozam de isenção de impostos, o Terceiro Estado sustenta sozinho a Coroa falida em meio à fome e más colheitas.”',
+              pinLabel: 'Crise fiscal e privilégios tributários do Antigo Regime',
+              impact: {
+                povo: { val: 16, mood: 'down', label: '↓ Fome & Impostos' },
+                economia: { val: 22, mood: 'down', label: '↓ Tesouro Falido' }
+              }
+            },
+            {
+              id: 'c2',
+              isTrue: true,
+              text: '“Inspirados no Iluminismo, proclamamos na Declaração de 1789 que os homens nascem livres e iguais em direitos, substituindo o súdito pelo cidadão perante a lei.”',
+              pinLabel: 'Iluminismo: igualdade jurídica e fim do absolutismo',
+              impact: {
+                estado: { val: 30, mood: 'down', label: '↓ Queda Absolutismo' },
+                elite: { val: 84, mood: 'up', label: '↑ Ascensão Burguesa' }
+              }
+            },
+            {
+              id: 'd1',
+              isTrue: false,
+              text: '“A Revolução Francesa foi iniciada pelo próprio rei Luís XVI para restaurar o feudalismo e eliminar o poder dos burgueses.”',
+              rejectReason: 'Inversão histórica: Luís XVI tentava preservar o absolutismo; a revolução derrubou os privilégios feudais e levou à queda da monarquia absolutista.'
+            },
+            {
+              id: 'd2',
+              isTrue: false,
+              text: '“A Declaração dos Direitos do Homem e do Cidadão de 1789 concedeu imediatamente direito ao voto para todas as mulheres e aboliu a propriedade privada.”',
+              rejectReason: 'Pegadinha clássica do ENEM! A Declaração consagrou a propriedade como direito sagrado e excluiu mulheres da cidadania política (motivando Olympe de Gouges em 1791).'
+            }
+          ],
+          chain: [
+            { id: 's0', icon: 'scales', title: 'Crise Fiscal, Privilégios e Iluminismo', desc: 'Gastos da corte, guerras e fome contrastam com isenções da nobreza e ideias iluministas.' },
+            { id: 's1', icon: 'flame', title: 'Estados Gerais e Queda da Bastilha', desc: 'Terceiro Estado rompe com o voto por ordem e o povo toma a Bastilha em 14/07/1789.' },
+            { id: 's2', icon: 'scroll', title: 'Fim do Antigo Regime e Declaração de 1789', desc: 'Abolição dos direitos feudais e difusão mundial dos ideais liberais e constitucionais.' }
+          ],
+          paradoxHints: {
+            default: 'Paradoxo histórico! A Declaração de 1789 não causou a crise fiscal de Luís XVI — primeiro veio a crise estamental/iluminista, depois o impasse nos Estados Gerais e a Bastilha, culminando na Declaração.'
+          },
+          verdictQuestion: 'Qual significado histórico sintetiza a Revolução Francesa de 1789?',
+          verdictOptions: [
+            { text: 'Ruptura com o Antigo Regime absolutista-estamental e afirmação burguesa da igualdade jurídica iluminista', correct: true },
+            { text: 'Revolta camponesa que reinstaurou a servidão feudal e fortaleceu os privilégios do Clero', correct: false, trap: 'Os decretos de agosto de 1789 aboliram justamente os privilégios feudais e o dízimo eclesiástico.' },
+            { text: 'Revolução socialista proletária que coletivizou todas as propriedades privadas da França', correct: false, trap: 'Foi uma revolução de caráter burguês-liberal; a Declaração de 1789 defendeu expressamente a propriedade privada.' }
+          ],
+          synthesis: {
+            causa: 'Desigualdade estamental (1º e 2º Estados isentos de tributos), crise financeira/agrícola e críticas iluministas ao absolutismo.',
+            consequencia: 'Queda do Antigo Regime, Declaração dos Direitos do Homem e do Cidadão, ascensão da burguesia e inspiração para independências na América.',
+            enem: 'Cobra-se muito os <strong>limites da cidadania de 1789</strong> (Olympe de Gouges e a exclusão feminina; escravidão colonial contestada no Haiti) e o fim da sociedade de nascimento.',
+            keywords: ['Antigo Regime', 'Terceiro Estado', 'Iluminismo', 'Queda da Bastilha', 'Igualdade Jurídica']
+          }
+        }
+      ]
+    },
+
+    'enem': {
+      name: 'ENEM',
+      subtitle: 'Alta Incidência · Comparação Crítica & Pegadinhas',
+      nextGrade: '9ano',
+      cases: [
+        {
+          id: 'en-1',
+          code: 'DOSSIÊ #ENEM-1789/98',
+          era: 'Brasil Colônia · Crise do Pacto Colonial',
+          title: 'Inconfidência Mineira × Conjuração Baiana',
+          mission: 'Compare os dois movimentos emancipacionistas e identifique a diferença entre <strong>projeto elitista</strong> e <strong>projeto popular</strong>.',
+          docType: 'AUTOS COMPARATIVOS DA DEVASSA',
+          docTitle: 'Processos de Vila Rica (1789) e Salvador (1798)',
+          docSource: 'Tribunal da Relação · Devassas Coloniais da Coroa',
+          docIntro: 'Análise comparada das duas conspirações contra o domínio português no final do século XVIII. Identifique as evidências corretas:',
+          docSignature: 'Vila Rica (1789) / Salvador (1798)',
+          excerpts: [
+            {
+              id: 'c1',
+              isTrue: true,
+              text: '“Em Minas Gerais (1789), a queda do ouro e a ameaça da Derrama mobilizaram elites mineradoras e letradas contra o Pacto Colonial, sem consenso para abolir a escravidão.”',
+              pinLabel: 'Minas (1789): Derrama + elite local + sem abolição',
+              impact: {
+                elite: { val: 38, mood: 'alert', label: '⚡ Elite Endividada' },
+                estado: { val: 82, mood: 'up', label: '↑ Pressão Fiscal' }
+              }
+            },
+            {
+              id: 'c2',
+              isTrue: true,
+              text: '“Em Salvador (1798), alfaiates, soldados e homens negros livres e escravizados espalharam panfletos exigindo república, igualdade racial e abolição imediata da escravatura.”',
+              pinLabel: 'Bahia (1798): base popular + igualdade + abolicionismo',
+              impact: {
+                povo: { val: 78, mood: 'up', label: '↑ Protagonismo Popular' },
+                economia: { val: 34, mood: 'down', label: '↓ Carestia & Crise' }
+              }
+            },
+            {
+              id: 'd1',
+              isTrue: false,
+              text: '“Tanto a Inconfidência Mineira quanto a Conjuração Baiana foram lideradas apenas por ricos proprietários que defendiam manter a escravidão intacta.”',
+              rejectReason: 'Pegadinha clássica do ENEM! A Conjuração Baiana (Revolta dos Alfaiates) teve forte participação popular/negra e defendeu abertamente o fim da escravidão.'
+            },
+            {
+              id: 'd2',
+              isTrue: false,
+              text: '“A conspiração de Tiradentes provocou o esgotamento das minas de ouro, obrigando Portugal a criar a Derrama como punição posterior.”',
+              rejectReason: 'Inversão causal! Primeiro o ouro escasseou e Portugal ameaçou cobrar a Derrama; só DEPOIS os mineiros conspiraram.'
+            }
+          ],
+          chain: [
+            { id: 's0', icon: 'economy', title: 'Queda do Ouro e Rigidez do Pacto Colonial', desc: 'Mineração entra em declínio, tributos pesam e ideias iluministas chegam à colônia.' },
+            { id: 's1', icon: 'flame', title: 'Derrama (MG) e Carestia Popular (BA)', desc: 'Ameaça de cobrança forçada em Minas e crise social em Salvador deflagram conspirações.' },
+            { id: 's2', icon: 'gavel', title: 'Repressão Exemplar e Projetos Distintos', desc: 'Coroa pune duramente os líderes populares, expondo o abismo entre elites e povo.' }
+          ],
+          paradoxHints: {
+            default: 'Paradoxo histórico! A conspiração não causou a queda do ouro — primeiro o ouro escasseou sob o Pacto Colonial, depois veio a ameaça da Derrama (MG) / carestia (BA), e por fim a repressão exemplar!'
+          },
+          verdictQuestion: 'Qual contraste entre Minas (1789) e Bahia (1798) é o mais cobrado no ENEM?',
+          verdictOptions: [
+            { text: 'Ambas contestaram o Pacto Colonial, mas Minas teve perfil elitista enquanto a Bahia foi popular e abolicionista', correct: true },
+            { text: 'A Inconfidência Mineira foi abolicionista radical e a Conjuração Baiana defendeu a monarquia portuguesa', correct: false, trap: 'Inverteu os dois movimentos! A Bahia (1798) foi republicana, popular e abolicionista.' },
+            { text: 'Os dois movimentos conquistaram a independência imediata do Brasil já em 1799', correct: false, trap: 'Ambos foram delatados e reprimidos pela Coroa; a independência só ocorreu em 1822.' }
+          ],
+          synthesis: {
+            causa: 'Crise do sistema colonial português, influência do Iluminismo/Independência dos EUA (MG) e da Revolução Francesa/Haiti (BA).',
+            consequencia: 'Repressão severa (Tiradentes em MG; enforcamento de líderes negros e populares na BA), evidenciando o desgaste do exclusivo metropolitano.',
+            enem: 'Questão recorrente: <strong>comparação social</strong>! Em MG, elite com medo de perder escravos; na BA (Revolta dos Alfaiates), participação de negros, mulatos e artesãos com pauta abolicionista e igualitária.',
+            keywords: ['Pacto Colonial', 'Derrama', 'Caráter Elitista (MG)', 'Caráter Popular/Abolicionista (BA)']
+          }
+        },
+        {
+          id: 'en-2',
+          code: 'DOSSIÊ #ENEM-1812-I',
+          era: 'Mundo Contemporâneo · Inglaterra (Sécs. XVIII–XIX)',
+          title: 'Revolução Industrial Inglesa',
+          mission: 'Identifique como os <strong>cercamentos</strong> e o <strong>tempo do relógio</strong> transformaram o trabalho e geraram resistência operária.',
+          docType: 'REGULAMENTO FABRIL & PETIÇÃO OPERÁRIA',
+          docTitle: 'Normas da Fiação Têxtil de Manchester (1815 / 1838)',
+          docSource: 'Arquivo Industrial Britânico · Comitê Operário',
+          docIntro: 'Confronto entre o regulamento interno de uma fábrica têxtil e o manifesto clandestino de trabalhadores ingleses:',
+          docSignature: 'Manchester, Inglaterra — Início do Século XIX',
+          excerpts: [
+            {
+              id: 'c1',
+              isTrue: true,
+              text: '“Expulsos das terras comunais pelos cercamentos (enclosures), camponeses migram em massa às cidades e vendem sua força de trabalho por salários mínimos nas fábricas.”',
+              pinLabel: 'Cercamentos → êxodo rural e mão de obra assalariada',
+              impact: {
+                elite: { val: 90, mood: 'up', label: '↑ Burguesia Industrial' },
+                economia: { val: 86, mood: 'up', label: '↑ Produção em Massa' }
+              }
+            },
+            {
+              id: 'c2',
+              isTrue: true,
+              text: '“Multa-se quem atrasar 5 minutos ao apito do relógio fabril; diante de jornadas de 16h, operários quebram máquinas (ludismo) e exigem voto na Carta do Povo (cartismo).”',
+              pinLabel: 'Tempo do relógio + resistência (ludismo e cartismo)',
+              impact: {
+                povo: { val: 20, mood: 'down', label: '↓ Superexploração' },
+                estado: { val: 62, mood: 'alert', label: '⚡ Conflito de Classe' }
+              }
+            },
+            {
+              id: 'd1',
+              isTrue: false,
+              text: '“A introdução das máquinas a vapor devolveu ao trabalhador a autonomia sobre seu próprio ritmo, regulado livremente pelo nascer do sol e pelas estações.”',
+              rejectReason: 'Pegadinha clássica do ENEM (E. P. Thompson)! A fábrica destruiu o “tempo da natureza” e impôs a disciplina rígida do tempo do relógio.'
+            },
+            {
+              id: 'd2',
+              isTrue: false,
+              text: '“Já na Primeira Revolução Industrial, todas as fábricas inglesas garantiam jornada máxima de 8 horas, férias pagas e proibição do trabalho infantil.”',
+              rejectReason: 'Anacronismo: essas conquistas só vieram após décadas de organização sindical e lutas operárias; no início havia trabalho infantil e jornadas de 14h–16h.'
+            }
+          ],
+          chain: [
+            { id: 's0', icon: 'wheat', title: 'Cercamentos, Capitais e Carvão', desc: 'Enclosures expulsam camponeses; Inglaterra acumula capital comercial e reservas minerais.' },
+            { id: 's1', icon: 'clock', title: 'Fábrica e Disciplina do Relógio', desc: 'Mecanização separa trabalhador das ferramentas e impõe ritmo cronometrado e exaustivo.' },
+            { id: 's2', icon: 'factory', title: 'Urbanização e Movimentos Operários', desc: 'Cidades incham sem saneamento e nasce a consciência de classe (ludismo e cartismo).' }
+          ],
+          paradoxHints: {
+            default: 'Paradoxo histórico! O ludismo e o cartismo não causaram os cercamentos rurais — primeiro os enclosures criaram a mão de obra urbana, depois veio a disciplina fabril, gerando a reação operária.'
+          },
+          verdictQuestion: 'Qual transformação social melhor sintetiza a Revolução Industrial no ENEM?',
+          verdictOptions: [
+            { text: 'Expropriação camponesa (cercamentos), submissão ao tempo do relógio fabril e emergência da resistência operária', correct: true },
+            { text: 'Fortalecimento das oficinas artesanais medievais com controle total do artesão sobre todo o produto', correct: false, trap: 'A maquinofatura eliminou o controle integral do artesão, impondo divisão parcelada do trabalho.' },
+            { text: 'Redução imediata das desigualdades sociais e retorno da população urbana ao campo', correct: false, trap: 'Houve intenso êxodo rural, urbanização precária e ampliação do abismo entre burguesia e proletariado.' }
+          ],
+          synthesis: {
+            causa: 'Pioneirismo inglês: cercamentos (mão de obra livre), acúmulo de capitais coloniais, estabilidade burguesa pós-Revolução Gloriosa e carvão/ferro.',
+            consequencia: 'Passagem do tempo da natureza ao tempo do relógio, alienação do trabalho, urbanização acelerada e lutas operárias (ludismo, cartismo, sindicatos).',
+            enem: 'Tema queridinho do ENEM: <strong>E. P. Thompson e o “tempo do relógio”</strong> (disciplina fabril), além da diferença entre <strong>ludismo</strong> (quebra de máquinas) e <strong>cartismo</strong> (reivindicação política de voto).',
+            keywords: ['Cercamentos (Enclosures)', 'Tempo do Relógio', 'Êxodo Rural', 'Ludismo', 'Cartismo']
+          }
+        },
+        {
+          id: 'en-3',
+          code: 'DOSSIÊ #ENEM-1850/88',
+          era: 'Brasil Império · Transição do Trabalho (1850–1888)',
+          title: 'Abolição Tardia e Lei de Terras',
+          mission: 'Revele a conexão estratégica entre o <strong>fim do tráfico (1850)</strong>, a <strong>Lei de Terras</strong> e a exclusão pós-1888.',
+          docType: 'COMPILAÇÃO JURÍDICA & IMPRENSA ABOLICIONISTA',
+          docTitle: 'Leis Imperiais de 1850 e Editorial de Maio de 1888',
+          docSource: 'Coleção de Leis do Império / Gazeta Abolicionista',
+          docIntro: 'Examine simultaneamente a legislação de 1850 e o desfecho da abolição em 13 de maio de 1888:',
+          docSignature: 'Rio de Janeiro, Império do Brasil — 1850 / 1888',
+          excerpts: [
+            {
+              id: 'c1',
+              isTrue: true,
+              text: '“No mesmo ano em que a Lei Eusébio de Queirós proibiu o tráfico sob pressão inglesa, a Lei de Terras (1850) determinou que terras públicas só podem ser obtidas por compra.”',
+              pinLabel: 'Lei de Terras (1850) bloqueia posse a libertos e pobres',
+              impact: {
+                elite: { val: 88, mood: 'up', label: '↑ Monopólio Fundiário' },
+                estado: { val: 72, mood: 'alert', label: '⚡ Pressão Inglesa' }
+              }
+            },
+            {
+              id: 'c2',
+              isTrue: true,
+              text: '“Fugas em massa das fazendas, ações dos Caifazes e pressão popular tornaram o cativeiro insustentável; a Lei Áurea (1888) veio sem terras, indenização ou política de inclusão.”',
+              pinLabel: 'Resistência negra força abolição, mas sem inserção social',
+              impact: {
+                povo: { val: 34, mood: 'alert', label: '⚡ Liberdade Sem Terra' },
+                economia: { val: 64, mood: 'up', label: '↑ Trabalho Assalariado' }
+              }
+            },
+            {
+              id: 'd1',
+              isTrue: false,
+              text: '“A Lei Áurea foi um ato isolado de benevolência da Princesa Isabel, acompanhado imediatamente de ampla reforma agrária e indenização aos ex-escravizados.”',
+              rejectReason: 'Pegadinha nº 1 de Brasil Império no ENEM! A abolição resultou de intensa resistência negra e abolicionista — e NÃO houve reforma agrária nem reparação.'
+            },
+            {
+              id: 'd2',
+              isTrue: false,
+              text: '“A Lei de Terras de 1850 teve como objetivo distribuir lotes rurais gratuitamente aos trabalhadores libertos e imigrantes pobres.”',
+              rejectReason: 'Exatamente o contrário! Ao exigir compra em dinheiro por altos preços, a Lei de Terras impediu libertos e imigrantes de virarem pequenos proprietários, forçando-os a trabalhar nas fazendas.'
+            }
+          ],
+          chain: [
+            { id: 's0', icon: 'ship', title: 'Pressão Inglesa e Fim do Tráfico (1850)', desc: 'Bill Aberdeen e Lei Eusébio de Queirós anunciam o esgotamento futuro da escravidão.' },
+            { id: 's1', icon: 'chains', title: 'Lei de Terras e Resistência Negra', desc: 'Elite blinda a propriedade rural enquanto fugas coletivas e abolicionistas desmontam o cativeiro.' },
+            { id: 's2', icon: 'scales', title: 'Abolição Tardia (1888) Sem Inclusão', desc: 'Fim legal da escravidão ocorre sem acesso à terra ou cidadania plena, gerando exclusão estrutural.' }
+          ],
+          paradoxHints: {
+            default: 'Paradoxo histórico! A Lei Áurea (1888) não causou a Lei de Terras de 1850 — a elite aprovou a Lei de Terras 38 anos ANTES justamente prevendo o fim do trabalho escravo!'
+          },
+          verdictQuestion: 'Por que o ENEM relaciona diretamente a Lei de Terras (1850) à Abolição de 1888?',
+          verdictOptions: [
+            { text: 'Para mostrar que a abolição foi conquistada pela resistência negra, mas combinada a mecanismos jurídicos de exclusão fundiária e social', correct: true },
+            { text: 'Para demonstrar que o Império garantiu reforma agrária e plena igualdade socioeconômica aos libertos', correct: false, trap: 'Não houve reforma agrária nem políticas públicas de inserção; o racismo estrutural e a concentração de terra persistiram.' },
+            { text: 'Para provar que a escravidão acabou apenas por iniciativa externa, sem participação dos escravizados', correct: false, trap: 'Os escravizados foram protagonistas ativos (fugas em massa, quilombos urbanos, compra de alforrias, imprensa negra).' }
+          ],
+          synthesis: {
+            causa: 'Pressão britânica (Bill Aberdeen), avanço do capitalismo assalariado e luta incessante de escravizados e abolicionistas (como Luiz Gama e André Rebouças).',
+            consequencia: 'Brasil foi o último país das Américas a abolir a escravidão (1888), mantendo latifúndio (Lei de Terras) e marginalização da população negra.',
+            enem: 'Conecte <strong>1850 (Eusébio de Queirós + Lei de Terras)</strong> a <strong>1888</strong>: a elite bloqueou o acesso à terra antes mesmo de libertar os escravizados. <strong>Descarte sempre</strong> alternativas que tratem a Lei Áurea como “presente da Coroa”.',
+            keywords: ['Lei de Terras (1850)', 'Bill Aberdeen', 'Resistência Negra', 'Abolição Tardia', 'Exclusão Pós-Abolição']
+          }
+        },
+        {
+          id: 'en-4',
+          code: 'DOSSIÊ #ENEM-1885-AF',
+          era: 'Século XIX · Imperialismo / Neocolonialismo',
+          title: 'Partilha da África (Conferência de Berlim)',
+          mission: 'Desmonte o discurso ideológico do <strong>darwinismo social</strong> e avalie o legado das <strong>fronteiras artificiais</strong>.',
+          docType: 'ATA DIPLOMÁTICA & ARTIGO COLONIAL',
+          docTitle: 'Conferência de Berlim — Partilha do Continente Africano (1884–1885)',
+          docSource: 'Chancelaria Imperial Alemã / Imprensa Europeia',
+          docIntro: 'Quatorze potências europeias e os EUA reuniram-se em Berlim para definir regras de ocupação da África. Examine os registros:',
+          docSignature: 'Berlim, Alemanha — Fevereiro de 1885',
+          excerpts: [
+            {
+              id: 'c1',
+              isTrue: true,
+              text: '“Sem nenhum representante africano à mesa, diplomatas traçam fronteiras retilíneas no mapa para dividir matérias-primas e mercados, separando povos e unindo grupos rivais.”',
+              pinLabel: 'Partilha artificial ignora etnias e culturas africanas',
+              impact: {
+                povo: { val: 14, mood: 'down', label: '↓ Povos Retalhados' },
+                economia: { val: 88, mood: 'up', label: '↑ Pilhagem Industrial' }
+              }
+            },
+            {
+              id: 'c2',
+              isTrue: true,
+              text: '“Artigos europeus invocam o ‘darwinismo social’ e a ‘missão civilizatória’ (fardo do homem branco) para justificar moralmente o domínio econômico e militar.”',
+              pinLabel: 'Darwinismo social legitima ideologicamente a exploração',
+              impact: {
+                estado: { val: 90, mood: 'up', label: '↑ Potências Europeias' },
+                elite: { val: 84, mood: 'up', label: '↑ Monopólios Capitais' }
+              }
+            },
+            {
+              id: 'd1',
+              isTrue: false,
+              text: '“A Conferência de Berlim reuniu lideranças dos reinos africanos para respeitar fielmente as fronteiras étnicas e linguísticas preexistentes.”',
+              rejectReason: 'Erro histórico grave! Nenhum líder africano foi convidado; as fronteiras foram traçadas “a régua e compasso” segundo interesses europeus.'
+            },
+            {
+              id: 'd2',
+              isTrue: false,
+              text: '“O Neocolonialismo do século XIX foi liderado por Portugal e Espanha em busca de especiarias orientais sob a lógica do Mercantilismo.”',
+              rejectReason: 'Pegadinha clássica de confusão entre séculos! Especiarias/Mercantilismo/Ibéricos = Colonialismo do séc. XVI. O Imperialismo do séc. XIX foi industrial, liderado por Inglaterra, França, Alemanha e Bélgica.'
+            }
+          ],
+          chain: [
+            { id: 's0', icon: 'factory', title: '2ª Revolução Industrial e Capital Financeiro', desc: 'Potências buscam matérias-primas (borracha, petróleo, minérios) e novos mercados.' },
+            { id: 's1', icon: 'globe', title: 'Conferência de Berlim e Darwinismo Social', desc: 'Europa partilha a África artificialmente sob a retórica racista da “missão civilizatória”.' },
+            { id: 's2', icon: 'flame', title: 'Desestruturação e Conflitos Duradouros', desc: 'Fronteiras impostas e pilhagem deixam tensões étnicas e econômicas até a contemporaneidade.' }
+          ],
+          paradoxHints: {
+            default: 'Paradoxo histórico! Os conflitos étnicos pós-coloniais não causaram a 2ª Revolução Industrial — primeiro o capitalismo industrial precisou de mercados/matérias-primas, depois veio Berlim (1884–85), deixando fronteiras artificiais.'
+          },
+          verdictQuestion: 'Qual análise crítica sobre o Imperialismo na África é central no ENEM?',
+          verdictOptions: [
+            { text: 'Expansão do capitalismo industrial que impôs fronteiras artificiais legitimadas pela ideologia racista do darwinismo social', correct: true },
+            { text: 'Cooperação científica desinteressada que desenvolveu autonomamente a indústria local africana', correct: false, trap: 'O discurso de “progresso/civilização” era apenas fachada ideológica para extrair recursos e submeter populações.' },
+            { text: 'Processo pacífico de integração cultural sem resistência armada dos povos africanos', correct: false, trap: 'Houve intensa resistência africana (como zulus, etíopes em Ádua e diversos reinos locais).' }
+          ],
+          synthesis: {
+            causa: '2ª Revolução Industrial (capitalismo monopolista-financeiro) demandando matérias-primas estratégicas, mercados consumidores e investimentos.',
+            consequencia: 'Partilha artificial da África (Conferência de Berlim), violência colonial (como no Congo Belga) e conflitos étnicos/instabilidade após as descolonizações.',
+            enem: 'Saiba diferenciar <strong>Colonialismo (séc. XVI · Mercantilismo · América)</strong> de <strong>Neocolonialismo/Imperialismo (séc. XIX · Industrial · África/Ásia)</strong> e reconhecer o <strong>etnocentrismo / darwinismo social</strong>.',
+            keywords: ['Conferência de Berlim', 'Fronteiras Artificiais', 'Darwinismo Social', 'Missão Civilizatória', '2ª Rev. Industrial']
+          }
+        },
+        {
+          id: 'en-5',
+          code: 'DOSSIÊ #ENEM-1988-CF',
+          era: 'Brasil Contemporâneo · Nova República (1988)',
+          title: 'Constituição de 1988 (“Constituição Cidadã”)',
+          mission: 'Identifique as conquistas de <strong>cidadania, voto universal e direitos sociais</strong> que marcam a Carta de 1988.',
+          docType: 'DIÁRIO DA ASSEMBLEIA CONSTITUINTE',
+          docTitle: 'Promulgação da Constituição da República — 5 de Outubro de 1988',
+          docSource: 'Congresso Nacional · Emendas Populares e Texto Promulgado',
+          docIntro: 'Após 21 anos de regime militar e meses de debates com milhares de assinaturas em emendas populares, analisa-se o texto promulgado:',
+          docSignature: 'Brasília, DF — 5 de Outubro de 1988',
+          excerpts: [
+            {
+              id: 'c1',
+              isTrue: true,
+              text: '“Promulgada com forte participação popular, a Carta restaura eleições diretas, extingue a censura prévia e amplia o voto universal (incluindo analfabetos e jovens de 16 anos).”',
+              pinLabel: 'Voto universal ampliado, fim da censura e participação civil',
+              impact: {
+                estado: { val: 84, mood: 'up', label: '↑ Estado Democrático' },
+                povo: { val: 88, mood: 'up', label: '↑ Cidadania Ampliada' }
+              }
+            },
+            {
+              id: 'c2',
+              isTrue: true,
+              text: '“A saúde torna-se direito de todos e dever do Estado (criação do SUS universal), e reconhecem-se direitos originários de povos indígenas e remanescentes de quilombos.”',
+              pinLabel: 'Direitos sociais (SUS) + povos indígenas e quilombolas',
+              impact: {
+                economia: { val: 64, mood: 'alert', label: '⚡ Orçamento Social' },
+                elite: { val: 58, mood: 'alert', label: '⚡ Limite Institucional' }
+              }
+            },
+            {
+              id: 'd1',
+              isTrue: false,
+              text: '“A Constituição de 1988 foi outorgada de forma imposta pelo alto comando militar, mantendo o voto censitário restrito a cidadãos de alta renda.”',
+              rejectReason: 'Duplo erro clássico! Ela foi PROMULGADA democraticamente (não outorgada) por Assembleia Constituinte eleita, e o voto censitário acabou ainda no século XIX.'
+            },
+            {
+              id: 'd2',
+              isTrue: false,
+              text: '“O novo texto restringiu o atendimento público de saúde apenas aos trabalhadores formais com carteira assinada, mantendo o modelo excludente do antigo INAMPS.”',
+              rejectReason: 'Pegadinha de prova! Foi exatamente o contrário: a CF/88 superou o modelo restrito do INAMPS ao criar o SUS, universal e gratuito para toda a população.'
+            }
+          ],
+          chain: [
+            { id: 's0', icon: 'people', title: 'Fim da Ditadura e Mobilização Social', desc: 'Movimentos sociais, sindicatos, indígenas e mulheres pressionam por democracia real.' },
+            { id: 's1', icon: 'scroll', title: 'Constituinte e Promulgação de 1988', desc: 'Emendas populares influenciam o texto democrático apelidado de “Constituição Cidadã”.' },
+            { id: 's2', icon: 'ballot', title: 'Direitos Sociais, SUS e Voto Universal', desc: 'Consolida-se o Estado Democrático de Direito com ampliação inédita de direitos civis e sociais.' }
+          ],
+          paradoxHints: {
+            default: 'Paradoxo histórico! O SUS e a Constituição Cidadã não causaram a mobilização contra a ditadura — primeiro veio o desgaste do regime militar e a pressão social, depois a Constituinte de 1988, consolidando os direitos sociais.'
+          },
+          verdictQuestion: 'Por que a Carta de 1988 ficou conhecida como “Constituição Cidadã”?',
+          verdictOptions: [
+            { text: 'Por ser promulgada democraticamente com participação popular, garantindo voto universal, direitos sociais (SUS) e reconhecimento de minorias', correct: true },
+            { text: 'Por abolir todos os impostos federais e extinguir os direitos trabalhistas criados no século XX', correct: false, trap: 'A CF/88 manteve e ampliou direitos trabalhistas (como licença-maternidade, 13º e seguro-desemprego).' },
+            { text: 'Por instaurar o sistema bipartidário obrigatório e proibir a organização de sindicatos livres', correct: false, trap: 'O bipartidarismo obrigatório era da Ditadura Militar; 1988 garantiu pluripartidarismo e liberdade sindical.' }
+          ],
+          synthesis: {
+            causa: 'Redemocratização pós-1985 e intensa atuação da sociedade civil (emendas populares, movimentos negros, indígenas, sanitaristas e feministas).',
+            consequencia: 'Consolidação do Estado Democrático de Direito: fim da censura, voto universal (incluindo analfabetos), criação do SUS e proteção a indígenas e quilombolas.',
+            enem: 'Atenção à diferença entre <strong>Constituição Promulgada</strong> (democrática: 1891, 1934, 1946, 1988) e <strong>Outorgada</strong> (imposta: 1824, 1937, 1967) — e ao caráter <strong>universal do SUS</strong>!',
+            keywords: ['Constituição Cidadã', 'Promulgada', 'SUS Universal', 'Voto Universal', 'Direitos Indígenas/Quilombolas']
+          }
+        }
+      ]
+    }
+  };
+
+  /* =========================================================================
+     4. APPLICATION STATE
+     ========================================================================= */
+  const RANKS = [
+    { minXp: 0, label: 'Aprendiz de Arquivo' },
+    { minXp: 150, label: 'Pesquisador' },
+    { minXp: 350, label: 'Inspetor Histórico' },
+    { minXp: 650, label: 'Curador-Chefe' },
+    { minXp: 1000, label: 'Mestre das Épocas' }
+  ];
+
+  const state = {
+    grade: '9ano',
+    caseIndex: 0,
+    xp: 0,
+    solvedCases: {}, // { caseId: { firstTryVerdict: bool, mistakes: number } }
+    // Current Case Runtime State
+    shuffledExcerpts: [],
+    foundTrueIds: new Set(),
+    clickedFalseIds: new Set(),
+    stage1Done: false,
+    shuffledCards: [],
+    slots: [null, null, null], // stores cardId
+    stage2Done: false,
+    shuffledVerdicts: [],
+    selectedVerdictIdx: null,
+    wrongVerdictIdxs: new Set(),
+    stage3Done: false,
+    mistakesThisCase: 0,
+    meters: null,
+    dragCardId: null,
+    dragFromSlot: null
+  };
+
+  /* =========================================================================
+     5. UTILITIES
+     ========================================================================= */
+  function shuffle(arr) {
+    const copy = arr.slice();
+    for (let i = copy.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [copy[i], copy[j]] = [copy[j], copy[i]];
+    }
+    return copy;
+  }
+
+  function getCurrentTrack() {
+    return TRACKS[state.grade];
+  }
+
+  function getCurrentCase() {
+    return TRACKS[state.grade].cases[state.caseIndex];
+  }
+
+  function getRank(xp) {
+    let current = RANKS[0].label;
+    for (const r of RANKS) {
+      if (xp >= r.minXp) current = r.label;
+    }
+    return current;
+  }
+
+  function isTrackComplete(gradeKey) {
+    return TRACKS[gradeKey].cases.every(c => Boolean(state.solvedCases[c.id]));
+  }
+
+  function defaultMeters() {
+    return {
+      estado: { name: 'Estado / Coroa', icon: 'crown', val: 50, mood: 'neutral', label: 'Estável' },
+      elite: { name: 'Elite Local', icon: 'elite', val: 50, mood: 'neutral', label: 'Estável' },
+      povo: { name: 'Povo / Trabalhadores', icon: 'people', val: 50, mood: 'neutral', label: 'Estável' },
+      economia: { name: 'Economia', icon: 'economy', val: 50, mood: 'neutral', label: 'Estável' }
+    };
+  }
+
+  /* =========================================================================
+     6. DOM REFERENCES
+     ========================================================================= */
+  const el = {
+    gradeBtns: document.querySelectorAll('.grade-btn'),
+    caseProgressText: document.getElementById('caseProgressText'),
+    caseDots: document.getElementById('caseDots'),
+    rankLabel: document.getElementById('rankLabel'),
+    xpLabel: document.getElementById('xpLabel'),
+    soundToggle: document.getElementById('soundToggle'),
+    soundIconOn: document.getElementById('soundIconOn'),
+    soundIconOff: document.getElementById('soundIconOff'),
+    flashQuickBtn: document.getElementById('flashQuickBtn'),
+
+    fileCode: document.getElementById('fileCode'),
+    eraTag: document.getElementById('eraTag'),
+    caseTitle: document.getElementById('caseTitle'),
+    caseMission: document.getElementById('caseMission'),
+    stepChip1: document.getElementById('stepChip1'),
+    stepChip2: document.getElementById('stepChip2'),
+    stepChip3: document.getElementById('stepChip3'),
+
+    documentSheet: document.getElementById('documentSheet'),
+    docTypeBadge: document.getElementById('docTypeBadge'),
+    docTitle: document.getElementById('docTitle'),
+    docSource: document.getElementById('docSource'),
+    docIntro: document.getElementById('docIntro'),
+    docSignature: document.getElementById('docSignature'),
+    clueCounterPill: document.getElementById('clueCounterPill'),
+    clueCounterText: document.getElementById('clueCounterText'),
+    excerptsGrid: document.getElementById('excerptsGrid'),
+    docFeedback: document.getElementById('docFeedback'),
+    docFeedbackText: document.getElementById('docFeedbackText'),
+
+    chainBoard: document.getElementById('chainBoard'),
+    chainStagePill: document.getElementById('chainStagePill'),
+    chainHint: document.getElementById('chainHint'),
+    clearSlotsBtn: document.getElementById('clearSlotsBtn'),
+    dominoSlotsRow: document.getElementById('dominoSlotsRow'),
+    slots: [document.getElementById('slot0'), document.getElementById('slot1'), document.getElementById('slot2')],
+    arrows: [document.getElementById('arrow0'), document.getElementById('arrow1')],
+    dominoTray: document.getElementById('dominoTray'),
+    chainFeedback: document.getElementById('chainFeedback'),
+
+    metersGrid: document.getElementById('metersGrid'),
+    meterSyncTag: document.getElementById('meterSyncTag'),
+    pinnedList: document.getElementById('pinnedList'),
+    pinnedCountLabel: document.getElementById('pinnedCountLabel'),
+
+    verdictBox: document.getElementById('verdictBox'),
+    verdictStatusTag: document.getElementById('verdictStatusTag'),
+    verdictQuestion: document.getElementById('verdictQuestion'),
+    verdictOptions: document.getElementById('verdictOptions'),
+    stampBtn: document.getElementById('stampBtn'),
+    verdictFeedback: document.getElementById('verdictFeedback'),
+    rubberStamp: document.getElementById('rubberStamp'),
+
+    synthesisCard: document.getElementById('synthesisCard'),
+    synCausa: document.getElementById('synCausa'),
+    synConseq: document.getElementById('synConseq'),
+    synEnem: document.getElementById('synEnem'),
+    synKeywords: document.getElementById('synKeywords'),
+    nextCaseBtn: document.getElementById('nextCaseBtn'),
+
+    modalBackdrop: document.getElementById('modalBackdrop'),
+    modalContent: document.getElementById('modalContent')
+  };
+
+  /* =========================================================================
+     7. LOAD & INITIALIZE A CASE
+     ========================================================================= */
+  function loadCase(gradeKey, index, playSound = true) {
+    state.grade = gradeKey;
+    state.caseIndex = index;
+    const c = getCurrentCase();
+
+    state.shuffledExcerpts = shuffle(c.excerpts);
+    state.foundTrueIds = new Set();
+    state.clickedFalseIds = new Set();
+    state.stage1Done = false;
+
+    // Guarantee shuffled domino cards aren't trivially in solved visual order
+    let cards = shuffle(c.chain);
+    if (cards[0].id === 's0' && cards[1].id === 's1' && cards[2].id === 's2') {
+      [cards[0], cards[2]] = [cards[2], cards[0]];
+    }
+    state.shuffledCards = cards;
+    state.slots = [null, null, null];
+    state.stage2Done = false;
+
+    state.shuffledVerdicts = shuffle(c.verdictOptions);
+    state.selectedVerdictIdx = null;
+    state.wrongVerdictIdxs = new Set();
+    state.stage3Done = false;
+    state.mistakesThisCase = 0;
+    state.meters = defaultMeters();
+
+    if (playSound) SFX.paperRustle();
+    renderAll();
+  }
+
+  function addXp(amount) {
+    state.xp += amount;
+    updateHeaderStats();
+  }
+
+  /* =========================================================================
+     8. RENDERING FUNCTIONS
+     ========================================================================= */
+  function renderAll() {
+    updateHeaderStats();
+    renderDeskHeader();
+    renderDocument();
+    renderMeters();
+    renderPinnedClues();
+    renderChain();
+    renderVerdict();
+    renderSynthesis();
+  }
+
+  function updateHeaderStats() {
+    // Grade buttons & completion checkmarks
+    el.gradeBtns.forEach(btn => {
+      const g = btn.dataset.grade;
+      btn.classList.toggle('active', g === state.grade);
+      const done = isTrackComplete(g);
+      btn.innerHTML = TRACKS[g].name + (done ? ` <span class="grade-check">✓</span>` : '');
+    });
+
+    // Case Progress
+    const track = getCurrentTrack();
+    el.caseProgressText.textContent = `Caso ${state.caseIndex + 1} de ${track.cases.length}`;
+    el.caseDots.innerHTML = '';
+    track.cases.forEach((c, idx) => {
+      const dot = document.createElement('button');
+      dot.className = 'case-dot';
+      if (idx === state.caseIndex) dot.classList.add('current');
+      if (state.solvedCases[c.id]) dot.classList.add('solved');
+      dot.title = `Caso ${idx + 1}: ${c.title}`;
+      dot.setAttribute('aria-label', `Ir para Caso ${idx + 1}`);
+      dot.addEventListener('click', () => loadCase(state.grade, idx));
+      el.caseDots.appendChild(dot);
+    });
+
+    el.rankLabel.textContent = getRank(state.xp);
+    el.xpLabel.textContent = `${state.xp} XP`;
+  }
+
+  function renderDeskHeader() {
+    const c = getCurrentCase();
+    el.fileCode.textContent = c.code;
+    el.eraTag.textContent = c.era;
+    el.caseTitle.textContent = c.title;
+    el.caseMission.innerHTML = c.mission;
+
+    // Step chips
+    el.stepChip1.className = 'step-chip ' + (state.stage1Done ? 'done' : 'active');
+    el.stepChip1.innerHTML = `<span class="num">${state.stage1Done ? '✓' : '1'}</span> Lupa`;
+
+    el.stepChip2.className = 'step-chip ' + (state.stage2Done ? 'done' : state.stage1Done ? 'active' : '');
+    el.stepChip2.innerHTML = `<span class="num">${state.stage2Done ? '✓' : '2'}</span> Causa→Efeito`;
+
+    el.stepChip3.className = 'step-chip ' + (state.stage3Done ? 'done' : state.stage2Done ? 'active' : '');
+    el.stepChip3.innerHTML = `<span class="num">${state.stage3Done ? '✓' : '3'}</span> Veredito`;
+  }
+
+  function renderDocument() {
+    const c = getCurrentCase();
+    el.docTypeBadge.textContent = c.docType;
+    el.docTitle.textContent = c.docTitle;
+    el.docSource.textContent = c.docSource;
+    el.docIntro.textContent = c.docIntro;
+    el.docSignature.textContent = c.docSignature;
+
+    const foundCount = state.foundTrueIds.size;
+    el.clueCounterText.textContent = `${foundCount} / 2 pistas reais`;
+    el.clueCounterPill.classList.toggle('complete', state.stage1Done);
+
+    const roman = ['TRECHO I', 'TRECHO II', 'TRECHO III', 'TRECHO IV'];
+    el.excerptsGrid.innerHTML = '';
+
+    state.shuffledExcerpts.forEach((ex, i) => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'excerpt-btn';
+      const isFoundTrue = state.foundTrueIds.has(ex.id);
+      const isClickedFalse = state.clickedFalseIds.has(ex.id);
+
+      if (isFoundTrue) {
+        btn.classList.add('found-true');
+        btn.disabled = true;
+      } else if (isClickedFalse) {
+        btn.classList.add('found-false');
+        btn.disabled = true;
+      } else if (state.stage1Done) {
+        btn.disabled = true;
+        btn.style.opacity = '0.55';
+        btn.style.cursor = 'default';
+      }
+
+      btn.innerHTML = `
+        <div class="excerpt-head">
+          <span class="excerpt-tag">${isFoundTrue ? '✓ PISTA REAL' : isClickedFalse ? '✕ DESCARTADO' : roman[i]}</span>
+          ${!isFoundTrue && !isClickedFalse && !state.stage1Done ? '<span class="excerpt-loupe">🔎 Inspecionar</span>' : ''}
+        </div>
+        <div class="excerpt-text">${ex.text}</div>
+        ${isFoundTrue ? `<div class="excerpt-pin-note">📌 ${ex.pinLabel}</div>` : ''}
+      `;
+
+      if (!btn.disabled) {
+        btn.addEventListener('click', () => handleExcerptClick(ex, btn));
+      }
+      el.excerptsGrid.appendChild(btn);
+    });
+
+    // Reset default info banner if fresh case
+    if (foundCount === 0 && state.clickedFalseIds.size === 0) {
+      setDocFeedback('info', '🔎', 'Clique nos <strong>2 trechos historicamente verdadeiros</strong> que comprovam o processo investigado. Cuidado com anacronismos e pegadinhas!');
+    }
+  }
+
+  function setDocFeedback(type, icon, html) {
+    el.docFeedback.className = `doc-feedback ${type}`;
+    el.docFeedback.innerHTML = `<span>${icon}</span><span>${html}</span>`;
+  }
+
+  function handleExcerptClick(ex, btnEl) {
+    if (state.stage1Done) return;
+
+    if (ex.isTrue) {
+      state.foundTrueIds.add(ex.id);
+      // Update live social impact meters
+      if (ex.impact) {
+        for (const [k, delta] of Object.entries(ex.impact)) {
+          if (state.meters[k]) {
+            state.meters[k] = { ...state.meters[k], ...delta };
+          }
+        }
+      }
+      SFX.cluePin();
+      addXp(25);
+
+      if (state.foundTrueIds.size === 2) {
+        state.stage1Done = true;
+        setDocFeedback('ok', '✅', '<strong>2 pistas reais pinadas!</strong> Os Medidores de Impacto Social foram atualizados. Agora monte a <strong>Etapa 2: Cadeia de Causa e Efeito</strong> abaixo!');
+      } else {
+        setDocFeedback('ok', '📌', `<strong>Pista confirmada:</strong> ${ex.pinLabel}. Falta encontrar mais <strong>1 pista verdadeira</strong> no documento.`);
+      }
+
+      renderDeskHeader();
+      renderDocument();
+      renderMeters();
+      renderPinnedClues();
+      renderChain();
+    } else {
+      state.clickedFalseIds.add(ex.id);
+      state.mistakesThisCase += 1;
+      SFX.wrongClue();
+      setDocFeedback('warn', '⚠️', `<strong>Trecho descartado!</strong> ${ex.rejectReason}`);
+      btnEl.classList.add('animate-shake');
+      setTimeout(() => renderDocument(), 260);
+    }
+  }
+
+  function renderMeters() {
+    el.metersGrid.innerHTML = '';
+    const count = state.foundTrueIds.size;
+    el.meterSyncTag.textContent = count === 0 ? 'Aguardando pistas' : count === 1 ? '1/2 pistas aplicadas' : 'Dados consolidados ✓';
+    el.meterSyncTag.style.color = count === 2 ? 'var(--emerald)' : 'var(--amber)';
+
+    Object.values(state.meters).forEach(m => {
+      const row = document.createElement('div');
+      row.className = 'meter-row';
+      row.innerHTML = `
+        <div class="meter-top">
+          <span class="meter-name">${ICONS[m.icon]} ${m.name}</span>
+          <span class="meter-status ${m.mood}">${m.label}</span>
+        </div>
+        <div class="meter-track">
+          <div class="meter-fill ${m.mood}" style="width:${m.val}%"></div>
+        </div>
+      `;
+      el.metersGrid.appendChild(row);
+    });
+  }
+
+  function renderPinnedClues() {
+    const c = getCurrentCase();
+    const pinned = c.excerpts.filter(e => e.isTrue && state.foundTrueIds.has(e.id));
+    el.pinnedCountLabel.textContent = `${pinned.length} / 2`;
+    el.pinnedList.innerHTML = '';
+
+    for (let i = 0; i < 2; i++) {
+      const item = document.createElement('div');
+      if (pinned[i]) {
+        item.className = 'pinned-slot pinned';
+        item.innerHTML = `<span>📌</span><span>${pinned[i].pinLabel}</span>`;
+      } else {
+        item.className = 'pinned-slot';
+        item.innerHTML = `<span>○</span><span>Pista ${i + 1}: clique em um trecho verdadeiro do documento</span>`;
+      }
+      el.pinnedList.appendChild(item);
+    }
+  }
+
+  /* =========================================================================
+     9. STAGE 2: CAUSE & EFFECT DOMINO CHAIN (CLICK + DRAG & DROP)
+     ========================================================================= */
+  function renderChain() {
+    const c = getCurrentCase();
+    const unlocked = state.stage1Done;
+
+    el.chainBoard.classList.toggle('locked', !unlocked);
+    el.chainBoard.classList.toggle('active-glow', unlocked && !state.stage2Done);
+    el.chainBoard.classList.toggle('solved-glow', state.stage2Done);
+
+    el.chainStagePill.className = 'stage-pill' + (state.stage2Done ? ' done' : '');
+    el.chainStagePill.textContent = state.stage2Done ? 'Etapa 2 ✓' : 'Etapa 2';
+
+    if (!unlocked) {
+      el.chainHint.textContent = 'Encontre as 2 pistas no documento acima para liberar a montagem causal.';
+    } else if (state.stage2Done) {
+      el.chainHint.textContent = 'Cadeia causal validada! Agora selecione e carimbe seu veredito no Dossiê à direita.';
+    } else {
+      el.chainHint.textContent = 'Clique ou arraste os 3 cartões para montar a ordem lógica (1. Causa → 2. Estopim → 3. Consequência).';
+    }
+
+    const anyFilled = state.slots.some(s => s !== null);
+    el.clearSlotsBtn.disabled = !unlocked || state.stage2Done || !anyFilled;
+
+    el.arrows.forEach(a => a.classList.toggle('lit', state.stage2Done));
+
+    const slotMeta = [
+      { title: '1. CAUSA', sub: 'Raiz' },
+      { title: '2. ESTOPIM / EFEITO', sub: 'Virada' },
+      { title: '3. CONSEQUÊNCIA', sub: 'Impacto' }
+    ];
+
+    // Render 3 Slots
+    el.slots.forEach((slotEl, idx) => {
+      const cardId = state.slots[idx];
+      slotEl.classList.remove('filled', 'slot-ok', 'slot-error', 'drag-over');
+      slotEl.innerHTML = '';
+
+      const lbl = document.createElement('div');
+      lbl.className = 'slot-label';
+      lbl.innerHTML = `<span>${slotMeta[idx].title}</span><span>${state.stage2Done ? '✓' : slotMeta[idx].sub}</span>`;
+      slotEl.appendChild(lbl);
+
+      if (cardId) {
+        slotEl.classList.add('filled');
+        if (state.stage2Done) slotEl.classList.add('slot-ok');
+        const cardData = c.chain.find(x => x.id === cardId);
+        const cardEl = buildDominoCard(cardData, true, idx);
+        slotEl.appendChild(cardEl);
+      } else {
+        const ph = document.createElement('div');
+        ph.className = 'slot-placeholder';
+        ph.textContent = unlocked ? 'Clique em um cartão ou arraste aqui' : 'Bloqueado';
+        slotEl.appendChild(ph);
+      }
+    });
+
+    // Render Tray (only unplaced cards)
+    el.dominoTray.innerHTML = '';
+    const placedSet = new Set(state.slots.filter(Boolean));
+    state.shuffledCards.forEach(cardData => {
+      if (!placedSet.has(cardData.id)) {
+        el.dominoTray.appendChild(buildDominoCard(cardData, false, null));
+      }
+    });
+
+    if (state.stage2Done) {
+      el.chainFeedback.className = 'chain-feedback success';
+      el.chainFeedback.innerHTML = `<span>⚡</span><span><strong>Cadeia histórica confirmada!</strong> Você conectou corretamente a causa estrutural ao estopim e às suas consequências.</span>`;
+    } else if (!anyFilled) {
+      el.chainFeedback.classList.add('hidden');
+    }
+  }
+
+  function buildDominoCard(cardData, inSlot, slotIdx) {
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'domino-card' + (inSlot ? ' in-slot' : '') + (state.stage2Done ? ' locked-card' : '');
+    btn.draggable = state.stage1Done && !state.stage2Done;
+    btn.innerHTML = `
+      <div class="domino-card-icon">${ICONS[cardData.icon] || ICONS.scroll}</div>
+      <div>
+        <div class="domino-card-title">${cardData.title}</div>
+        <div class="domino-card-desc">${cardData.desc}</div>
+      </div>
+    `;
+
+    if (state.stage1Done && !state.stage2Done) {
+      btn.addEventListener('click', () => {
+        if (inSlot) {
+          // Remove from slot back to tray
+          state.slots[slotIdx] = null;
+          el.chainFeedback.classList.add('hidden');
+          SFX.paperRustle();
+          renderChain();
+        } else {
+          // Place into first empty slot
+          const emptyIdx = state.slots.indexOf(null);
+          if (emptyIdx !== -1) {
+            placeCardInSlot(cardData.id, emptyIdx);
+          }
+        }
+      });
+
+      btn.addEventListener('dragstart', (e) => {
+        state.dragCardId = cardData.id;
+        state.dragFromSlot = inSlot ? slotIdx : null;
+        e.dataTransfer.effectAllowed = 'move';
+        e.dataTransfer.setData('text/plain', cardData.id);
+      });
+    }
+    return btn;
+  }
+
+  function setupSlotDropZones() {
+    el.slots.forEach((slotEl, idx) => {
+      slotEl.addEventListener('dragover', (e) => {
+        if (!state.stage1Done || state.stage2Done) return;
+        e.preventDefault();
+        slotEl.classList.add('drag-over');
+      });
+      slotEl.addEventListener('dragleave', () => {
+        slotEl.classList.remove('drag-over');
+      });
+      slotEl.addEventListener('drop', (e) => {
+        if (!state.stage1Done || state.stage2Done) return;
+        e.preventDefault();
+        slotEl.classList.remove('drag-over');
+        const cardId = state.dragCardId || e.dataTransfer.getData('text/plain');
+        if (!cardId) return;
+
+        // If dragged from another slot, swap cleanly
+        const existingInTarget = state.slots[idx];
+        if (state.dragFromSlot !== null) {
+          state.slots[state.dragFromSlot] = existingInTarget;
+        }
+        state.slots[idx] = cardId;
+        state.dragCardId = null;
+        state.dragFromSlot = null;
+        SFX.cardPlace();
+        renderChain();
+        if (state.slots.every(Boolean)) {
+          setTimeout(validateChain, 180);
+        }
+      });
+    });
+  }
+
+  function placeCardInSlot(cardId, slotIdx) {
+    state.slots[slotIdx] = cardId;
+    SFX.cardPlace();
+    renderChain();
+    if (state.slots.every(Boolean)) {
+      setTimeout(validateChain, 200);
+    }
+  }
+
+  function validateChain() {
+    const c = getCurrentCase();
+    const isCorrect = state.slots[0] === 's0' && state.slots[1] === 's1' && state.slots[2] === 's2';
+
+    if (isCorrect) {
+      state.stage2Done = true;
+      SFX.chainSuccess();
+      addXp(40);
+      renderDeskHeader();
+      renderChain();
+      renderVerdict();
+    } else {
+      state.mistakesThisCase += 1;
+      SFX.wrongClue();
+      // Highlight wrong slots & explain paradox
+      el.slots.forEach((slotEl, i) => {
+        const expected = `s${i}`;
+        if (state.slots[i] !== expected) {
+          slotEl.classList.add('slot-error');
+        }
+      });
+      el.dominoSlotsRow.classList.remove('animate-shake');
+      void el.dominoSlotsRow.offsetWidth;
+      el.dominoSlotsRow.classList.add('animate-shake');
+
+      const placedFirst = c.chain.find(x => x.id === state.slots[0]);
+      const placedLast = c.chain.find(x => x.id === state.slots[2]);
+      let msg = c.paradoxHints.default;
+      if (state.slots[0] === 's2') {
+        msg = `<strong>Paradoxo histórico!</strong> “${placedFirst.title}” é o desdobramento final, não a causa inicial. ${c.paradoxHints.default}`;
+      } else if (state.slots[2] === 's0') {
+        msg = `<strong>Inversão temporal!</strong> “${placedLast.title}” aconteceu no início do processo, não como consequência final. Clique nos cartões para reorganizar!`;
+      }
+
+      el.chainFeedback.className = 'chain-feedback paradox';
+      el.chainFeedback.innerHTML = `<span>⏳</span><span>${msg}</span>`;
+    }
+  }
+
+  /* =========================================================================
+     10. STAGE 3: VERDICT & RUBBER STAMP + SYNTHESIS DOSSIER
+     ========================================================================= */
+  function renderVerdict() {
+    const c = getCurrentCase();
+    const unlocked = state.stage1Done && state.stage2Done;
+
+    el.verdictBox.classList.toggle('locked', !unlocked);
+    el.verdictBox.classList.toggle('ready', unlocked && !state.stage3Done);
+    el.verdictStatusTag.textContent = state.stage3Done ? 'Carimbado ✓' : unlocked ? 'Pronto para carimbar' : 'Complete Etapas 1 e 2';
+    el.verdictStatusTag.style.color = state.stage3Done ? 'var(--emerald)' : unlocked ? 'var(--terracotta)' : 'var(--ink-muted)';
+
+    el.verdictQuestion.textContent = c.verdictQuestion;
+    el.verdictOptions.innerHTML = '';
+
+    state.shuffledVerdicts.forEach((opt, idx) => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'verdict-opt';
+      const isWrong = state.wrongVerdictIdxs.has(idx);
+      const isSelected = state.selectedVerdictIdx === idx;
+
+      if (state.stage3Done && opt.correct) {
+        btn.classList.add('correct-opt');
+      } else if (isWrong) {
+        btn.classList.add('wrong-opt');
+      } else if (isSelected) {
+        btn.classList.add('selected');
+      }
+
+      btn.disabled = !unlocked || state.stage3Done || isWrong;
+      btn.innerHTML = `
+        <span class="opt-radio"></span>
+        <span>${opt.text}</span>
+      `;
+
+      if (!btn.disabled) {
+        btn.addEventListener('click', () => {
+          state.selectedVerdictIdx = idx;
+          el.verdictFeedback.classList.add('hidden');
+          SFX.cardPlace();
+          renderVerdict();
+        });
+      }
+      el.verdictOptions.appendChild(btn);
+    });
+
+    el.stampBtn.disabled = !unlocked || state.stage3Done || state.selectedVerdictIdx === null;
+    el.stampBtn.classList.toggle('hidden', state.stage3Done);
+    el.rubberStamp.classList.toggle('hidden', !state.stage3Done);
+  }
+
+  function handleStampVerdict() {
+    if (state.selectedVerdictIdx === null || state.stage3Done) return;
+    const chosen = state.shuffledVerdicts[state.selectedVerdictIdx];
+
+    if (chosen.correct) {
+      state.stage3Done = true;
+      const c = getCurrentCase();
+      const alreadySolved = Boolean(state.solvedCases[c.id]);
+      if (!alreadySolved) {
+        const bonus = state.mistakesThisCase === 0 ? 60 : 40;
+        addXp(bonus);
+        state.solvedCases[c.id] = {
+          firstTryVerdict: state.wrongVerdictIdxs.size === 0,
+          mistakes: state.mistakesThisCase
+        };
+      }
+      el.verdictFeedback.classList.add('hidden');
+      SFX.stampSlam();
+      renderDeskHeader();
+      updateHeaderStats();
+      renderVerdict();
+      renderSynthesis();
+    } else {
+      state.wrongVerdictIdxs.add(state.selectedVerdictIdx);
+      state.selectedVerdictIdx = null;
+      state.mistakesThisCase += 1;
+      SFX.wrongClue();
+      el.verdictBox.classList.remove('animate-shake');
+      void el.verdictBox.offsetWidth;
+      el.verdictBox.classList.add('animate-shake');
+      el.verdictFeedback.classList.remove('hidden');
+      el.verdictFeedback.innerHTML = `<strong>Pegadinha de prova!</strong> ${chosen.trap}`;
+      renderVerdict();
+    }
+  }
+
+  function renderSynthesis() {
+    const c = getCurrentCase();
+    el.synthesisCard.classList.toggle('hidden', !state.stage3Done);
+    if (!state.stage3Done) return;
+
+    el.synCausa.textContent = c.synthesis.causa;
+    el.synConseq.textContent = c.synthesis.consequencia;
+    el.synEnem.innerHTML = c.synthesis.enem;
+    el.synKeywords.innerHTML = c.synthesis.keywords.map(k => `<span class="kw-pill"># ${k}</span>`).join('');
+
+    const track = getCurrentTrack();
+    const isLast = state.caseIndex === track.cases.length - 1;
+    const allDone = isTrackComplete(state.grade);
+
+    if (allDone) {
+      el.nextCaseBtn.textContent = '🏆 VER SELO FINAL DO INVESTIGADOR';
+    } else if (isLast) {
+      el.nextCaseBtn.textContent = 'IR PARA CASO PENDENTE →';
+    } else {
+      el.nextCaseBtn.textContent = `PRÓXIMO CASO (${state.caseIndex + 2}/${track.cases.length}) →`;
+    }
+  }
+
+  function handleNextCase() {
+    const track = getCurrentTrack();
+    if (isTrackComplete(state.grade)) {
+      openVictoryModal();
+      return;
+    }
+    // Go to next unsolved or next sequential
+    for (let offset = 1; offset <= track.cases.length; offset++) {
+      const nextIdx = (state.caseIndex + offset) % track.cases.length;
+      if (!state.solvedCases[track.cases[nextIdx].id]) {
+        loadCase(state.grade, nextIdx);
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        return;
+      }
+    }
+    loadCase(state.grade, (state.caseIndex + 1) % track.cases.length);
+  }
+
+  /* =========================================================================
+     11. VICTORY MODAL & MODO REVISÃO RÁPIDA (FLASH ENEM)
+     ========================================================================= */
+  function openVictoryModal() {
+    SFX.victoryFanfare();
+    const track = getCurrentTrack();
+    const nextTrack = TRACKS[track.nextGrade];
+    const masteredHtml = track.cases.map((c, idx) => {
+      const correctVerdict = c.verdictOptions.find(v => v.correct).text;
+      return `
+        <div class="mastered-item">
+          <div class="mastered-item-title">${idx + 1}. ${c.title}</div>
+          <div class="mastered-item-concept">✓ ${correctVerdict}</div>
+        </div>
+      `;
+    }).join('');
+
+    el.modalContent.innerHTML = `
+      <button class="modal-close" id="closeModalBtn" aria-label="Fechar">✕</button>
+      <div class="victory-top">
+        <svg class="victory-seal" viewBox="0 0 100 100" fill="none">
+          <circle cx="50" cy="50" r="45" fill="#B63A29" stroke="#801F12" stroke-width="3"/>
+          <circle cx="50" cy="50" r="37" fill="none" stroke="#F6D07A" stroke-width="2" stroke-dasharray="5 3"/>
+          <path d="M50 19L56.5 34.5L73 36L60.5 47L64.5 63.5L50 54.5L35.5 63.5L39.5 47L27 36L43.5 34.5L50 19Z" fill="#F8D98E" stroke="#9C6514" stroke-width="1.5"/>
+          <text x="50" y="78" text-anchor="middle" font-family="Courier New, monospace" font-weight="900" font-size="9.5" fill="#FFF4D4" letter-spacing="1">SELO ${track.name.toUpperCase()}</text>
+        </svg>
+        <div>
+          <div style="font-family:var(--font-mono);font-size:0.74rem;font-weight:800;color:var(--terracotta);letter-spacing:0.08em;">ARQUIVO DESVENDADO · 5 DE 5 CASOS</div>
+          <h2 class="victory-title">Selo ${track.name} Conquistado!</h2>
+          <p style="font-size:0.84rem;color:var(--ink-soft);margin-top:3px;">${track.subtitle}</p>
+          <div class="victory-stats">
+            <span class="stat-chip">🏅 Patente: ${getRank(state.xp)}</span>
+            <span class="stat-chip">⚡ ${state.xp} XP Total</span>
+          </div>
+        </div>
+      </div>
+
+      <div style="font-family:var(--font-mono);font-size:0.72rem;font-weight:800;color:var(--ink-soft);letter-spacing:0.07em;margin-bottom:8px;">CONCEITOS HISTÓRICOS DOMINADOS</div>
+      <div class="mastered-list">${masteredHtml}</div>
+
+      <div class="victory-actions">
+        <button class="btn-primary" id="switchNextGradeBtn">Avançar para ${nextTrack.name} →</button>
+        <button class="btn-secondary" id="startFlashBtn">⚡ Modo Revisão Rápida (Flash ENEM)</button>
+        <button class="btn-secondary" id="replayGradeBtn">↺ Rejogar ${track.name} (Embaralhado)</button>
+      </div>
+    `;
+
+    el.modalBackdrop.classList.remove('hidden');
+    document.getElementById('closeModalBtn').addEventListener('click', closeModal);
+    document.getElementById('switchNextGradeBtn').addEventListener('click', () => {
+      closeModal();
+      loadCase(track.nextGrade, 0);
+    });
+    document.getElementById('startFlashBtn').addEventListener('click', () => startFlashEnemMode());
+    document.getElementById('replayGradeBtn').addEventListener('click', () => {
+      track.cases.forEach(c => delete state.solvedCases[c.id]);
+      closeModal();
+      loadCase(state.grade, 0);
+    });
+  }
+
+  /* ---- FLASH ENEM QUICK REVIEW MODE ---- */
+  let flashTimer = null;
+
+  function startFlashEnemMode() {
+    clearInterval(flashTimer);
+    const track = getCurrentTrack();
+    const questions = shuffle(track.cases).map(c => {
+      const trueClue = shuffle(c.excerpts.filter(e => e.isTrue))[0];
+      return {
+        title: c.title,
+        era: c.era,
+        clue: trueClue.text,
+        keywords: c.synthesis.keywords,
+        options: shuffle(c.verdictOptions)
+      };
+    });
+
+    let qIdx = 0;
+    let score = 0;
+    let timeLeft = 60;
+
+    function renderFlashQuestion() {
+      if (qIdx >= questions.length || timeLeft <= 0) {
+        clearInterval(flashTimer);
+        SFX.victoryFanfare();
+        if (score >= 4) addXp(50);
+        el.modalContent.innerHTML = `
+          <button class="modal-close" id="closeModalBtn">✕</button>
+          <div style="text-align:center;padding:12px 6px;">
+            <div style="font-family:var(--font-mono);font-size:0.76rem;font-weight:800;color:var(--terracotta);letter-spacing:0.09em;">MODO REVISÃO RÁPIDA · FLASH ENEM</div>
+            <h2 class="victory-title" style="margin:6px 0;">Você acertou ${score} de ${questions.length}!</h2>
+            <p style="font-size:0.88rem;color:var(--ink-soft);margin-bottom:18px;">
+              ${score === questions.length ? 'Memória histórica impecável! +50 XP de bônus de revisão.' : 'Excelente treino de reconhecimento de conceitos e pegadinhas!'}
+            </p>
+            <div class="victory-actions">
+              <button class="btn-primary" id="retryFlashBtn">⚡ Nova Rodada Relâmpago</button>
+              <button class="btn-secondary" id="backToDeskBtn">Voltar à Mesa</button>
+            </div>
+          </div>
+        `;
+        document.getElementById('closeModalBtn').addEventListener('click', closeModal);
+        document.getElementById('retryFlashBtn').addEventListener('click', startFlashEnemMode);
+        document.getElementById('backToDeskBtn').addEventListener('click', closeModal);
+        return;
+      }
+
+      const q = questions[qIdx];
+      el.modalContent.innerHTML = `
+        <button class="modal-close" id="closeModalBtn">✕</button>
+        <div class="flash-header">
+          <div>
+            <div style="font-family:var(--font-mono);font-size:0.72rem;font-weight:800;color:var(--terracotta);">⚡ FLASH ENEM · ${track.name.toUpperCase()} (${qIdx + 1}/${questions.length})</div>
+            <div style="font-size:0.82rem;color:var(--ink-soft);font-weight:600;">${q.era} · Acertos: ${score}</div>
+          </div>
+          <div class="stat-chip" id="flashTimerChip">⏱ ${timeLeft}s</div>
+        </div>
+        <div class="flash-timer-bar"><div class="flash-timer-fill" id="flashTimerFill" style="width:${(timeLeft / 60) * 100}%"></div></div>
+        <div class="flash-clue-box">
+          <div style="font-family:var(--font-mono);font-size:0.68rem;color:var(--amber);font-weight:800;margin-bottom:6px;">TRECHO DE FONTE PRIMÁRIA:</div>
+          ${q.clue}
+        </div>
+        <div style="font-size:0.82rem;font-weight:700;margin-bottom:8px;">Qual interpretação histórica corresponde a esta fonte?</div>
+        <div class="flash-options" id="flashOpts"></div>
+      `;
+
+      document.getElementById('closeModalBtn').addEventListener('click', closeModal);
+      const optsWrap = document.getElementById('flashOpts');
+      q.options.forEach(opt => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'flash-opt';
+        b.textContent = opt.text;
+        b.addEventListener('click', () => {
+          optsWrap.querySelectorAll('button').forEach(x => { x.disabled = true; });
+          if (opt.correct) {
+            score += 1;
+            b.classList.add('ok');
+            SFX.cluePin();
+          } else {
+            b.classList.add('bad');
+            SFX.wrongClue();
+            // Highlight correct one
+            const idxOk = q.options.findIndex(o => o.correct);
+            if (idxOk !== -1) optsWrap.children[idxOk].classList.add('ok');
+          }
+          setTimeout(() => {
+            qIdx += 1;
+            renderFlashQuestion();
+          }, 750);
+        });
+        optsWrap.appendChild(b);
+      });
+    }
+
+    el.modalBackdrop.classList.remove('hidden');
+    renderFlashQuestion();
+
+    flashTimer = setInterval(() => {
+      timeLeft -= 1;
+      const chip = document.getElementById('flashTimerChip');
+      const fill = document.getElementById('flashTimerFill');
+      if (chip) chip.textContent = `⏱ ${timeLeft}s`;
+      if (fill) fill.style.width = `${Math.max(0, (timeLeft / 60) * 100)}%`;
+      if (timeLeft <= 0) {
+        clearInterval(flashTimer);
+        renderFlashQuestion();
+      }
+    }, 1000);
+  }
+
+  function closeModal() {
+    clearInterval(flashTimer);
+    el.modalBackdrop.classList.add('hidden');
+  }
+
+  /* =========================================================================
+     12. EVENT LISTENERS & BOOTSTRAP
+     ========================================================================= */
+  el.gradeBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      const targetGrade = btn.dataset.grade;
+      if (targetGrade === state.grade) return;
+      loadCase(targetGrade, 0);
+    });
+  });
+
+  el.clearSlotsBtn.addEventListener('click', () => {
+    if (!state.stage1Done || state.stage2Done) return;
+    state.slots = [null, null, null];
+    el.chainFeedback.classList.add('hidden');
+    SFX.paperRustle();
+    renderChain();
+  });
+
+  el.stampBtn.addEventListener('click', handleStampVerdict);
+  el.nextCaseBtn.addEventListener('click', handleNextCase);
+
+  el.soundToggle.addEventListener('click', () => {
+    const isMuted = SFX.toggleMute();
+    el.soundToggle.classList.toggle('muted', isMuted);
+    el.soundIconOn.classList.toggle('hidden', isMuted);
+    el.soundIconOff.classList.toggle('hidden', !isMuted);
+    if (!isMuted) SFX.cardPlace();
+  });
+
+  el.flashQuickBtn.addEventListener('click', () => {
+    SFX.paperRustle();
+    startFlashEnemMode();
+  });
+
+  el.modalBackdrop.addEventListener('click', (e) => {
+    if (e.target === el.modalBackdrop) closeModal();
+  });
+
+  setupSlotDropZones();
+  loadCase('9ano', 0, false);
+})();
+</script>
+</body>
+</html>
