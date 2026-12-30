@@ -1520,7 +1520,7 @@
   <nav class="grade-selector" aria-label="Selecionar Série">
     <button class="grade-pill active" data-grade="9ano">9º Ano</button>
     <button class="grade-pill" data-grade="1em">1º EM</button>
-    <button class="grade-pill" data-grade="enem">ENEM</button>
+    <button class="grade-pill" data-grade="enem">Avançado</button>
   </nav>
 
   <div class="mission-progress-bar">
@@ -1659,11 +1659,11 @@
     '1em': {
       label: '1º EM',
       next: 'enem',
-      nextLabel: 'Trilha ENEM',
+      nextLabel: 'Trilha Avançada',
       skills: ['Geometria Molecular & Polaridade', 'Neutralização Ácido + Base', 'Massa Molar e Mol (n = m/M)', 'Estequiometria Direta em Gramas', 'Concentração Molar (M = n/V)']
     },
     'enem': {
-      label: 'ENEM',
+      label: 'Avançado',
       next: null,
       nextLabel: null,
       skills: ['Reagente Limitante & Excesso', 'Rendimento Real de Reação', 'Diluição de Soluções (C₁V₁ = C₂V₂)', 'Escala Logarítmica de pH', 'Funções Orgânicas & Combustão']
@@ -2442,7 +2442,7 @@
           steps: [
             { t: 'Fórmula da Diluição (C₁·V₁ = C₂·V₂)', b: `${fmtNum(p.c1)} × ${p.v1} = ${fmtNum(p.c2)} × V₂` },
             { t: 'Volume Final da Solução (V₂)', b: `V₂ = (${fmtNum(p.c1)} × ${p.v1}) / ${fmtNum(p.c2)} = <strong>${v2} mL</strong>.` },
-            { t: 'Atenção ENEM! Água Adicionada', b: `V_água = V₂ − V₁ = ${v2} − ${p.v1} = <strong>${vWater} mL de H₂O</strong>.` }
+            { t: 'Atenção! Água Adicionada', b: `V_água = V₂ − V₁ = ${v2} − ${p.v1} = <strong>${vWater} mL de H₂O</strong>.` }
           ]
         };
       }
@@ -2619,7 +2619,7 @@
       const kBossE = [1, 2][Math.floor(v / 3) % 2];
       const bossEnem = [
         {
-          title: 'Chefão ENEM: Combustão do Etanol + Rendimento',
+          title: 'Chefão Avançado: Combustão do Etanol + Rendimento',
           fuel: 'C₂H₅OH', fuelName: 'Etanol', fuelM: 46, fuelGiven: 46 * kBossE,
           reactants: [{ formula: 'C₂H₅OH', atoms: { C: 2, H: 6, O: 1 }, mass: 46 }, { formula: 'O₂', atoms: { O: 2 }, mass: 32 }],
           products: [{ formula: 'CO₂', atoms: { C: 1, O: 2 }, mass: 44 }, { formula: 'H₂O', atoms: { H: 2, O: 1 }, mass: 18 }],
@@ -2628,7 +2628,7 @@
           masses: ['C', 'H', 'O']
         },
         {
-          title: 'Chefão ENEM: Combustão do Propano (Gás GLP) + Rendimento',
+          title: 'Chefão Avançado: Combustão do Propano (Gás GLP) + Rendimento',
           fuel: 'C₃H₈', fuelName: 'Propano', fuelM: 44, fuelGiven: 44 * kBossE,
           reactants: [{ formula: 'C₃H₈', atoms: { C: 3, H: 8 }, mass: 44 }, { formula: 'O₂', atoms: { O: 2 }, mass: 32 }],
           products: [{ formula: 'CO₂', atoms: { C: 1, O: 2 }, mass: 44 }, { formula: 'H₂O', atoms: { H: 2, O: 1 }, mass: 18 }],
@@ -2642,9 +2642,9 @@
       const eqStr = be.fuel === 'C₂H₅OH' ? '1 C₂H₅OH + 3 O₂ → 2 CO₂ + 3 H₂O' : '1 C₃H₈ + 5 O₂ → 3 CO₂ + 4 H₂O';
       return {
         id: 'en-6', grade, index, xp: 300, isBoss: true, type: 'balance_boss',
-        apparatus: 'CHEFÃO ENEM · COMBUSTÃO & RENDIMENTO', workbenchTitle: 'Balanceamento + Estequiometria + Rendimento Real',
+        apparatus: 'CHEFÃO AVANÇADO · COMBUSTÃO & RENDIMENTO', workbenchTitle: 'Balanceamento + Estequiometria + Rendimento Real',
         title: be.title,
-        prompt: `DESAFIO ENEM: 1) Balanceie a combustão completa do <strong>${be.fuelName} (${be.fuel})</strong>; 2) Queimando <strong>${be.fuelGiven} g de ${be.fuel}</strong> com rendimento de <strong>${yBoss}%</strong>, qual massa real de <strong>CO₂</strong> é emitida?`,
+        prompt: `DESAFIO FINAL: 1) Balanceie a combustão completa do <strong>${be.fuelName} (${be.fuel})</strong>; 2) Queimando <strong>${be.fuelGiven} g de ${be.fuel}</strong> com rendimento de <strong>${yBoss}%</strong>, qual massa real de <strong>CO₂</strong> é emitida?`,
         masses: be.masses,
         balanceConfig: {
           reactants: be.reactants, products: be.products, answer: be.answer,
@@ -4534,7 +4534,7 @@
         diag = `Diluição perfeita! Adicionando ${cfg.vWater} mL de água a ${cfg.v1} mL, o volume final chega a ${cfg.v2} mL e a concentração cai exatamente para ${fmtNum(cfg.c2)} mol/L!`;
       } else if (Math.abs(State.dilution.waterAdded - cfg.v2) <= 1) {
         ok = false;
-        diag = `Pegadinha clássica do ENEM! ${cfg.v2} mL é o VOLUME FINAL (V₂), mas você já tinha ${cfg.v1} mL no béquer. Subtraia: V_água = V₂ − V₁!`;
+        diag = `Atenção ao volume! ${cfg.v2} mL é o VOLUME FINAL (V₂), mas você já tinha ${cfg.v1} mL no béquer. Subtraia: V_água = V₂ − V₁!`;
       } else {
         ok = false;
         diag = `A concentração ainda não chegou em ${fmtNum(cfg.c2)} mol/L. Calcule V₂ por C₁V₁ = C₂V₂ e depois faça V_água = V₂ − V₁.`;
@@ -4589,7 +4589,7 @@
       };
     } else {
       advBtn.style.display = 'flex';
-      advBtn.textContent = '🔄 Praticar Chefão ENEM com Novos Valores';
+      advBtn.textContent = '🔄 Praticar Chefão Avançado com Novos Valores';
       advBtn.onclick = () => {
         document.getElementById('victory-modal').classList.add('hidden');
         loadMission('enem', 5, State.variant + 1);

@@ -1381,7 +1381,7 @@
     <nav class="grade-pills" aria-label="Selecionar trilha">
       <button class="grade-pill active" data-grade="grade9" id="pill-grade9">9º Ano</button>
       <button class="grade-pill" data-grade="em1" id="pill-em1">1º EM</button>
-      <button class="grade-pill" data-grade="enem" id="pill-enem">ENEM</button>
+      <button class="grade-pill" data-grade="enem" id="pill-enem">Avançado</button>
     </nav>
 
     <div class="phase-progress">
@@ -1659,7 +1659,7 @@
       ]
     },
     enem: {
-      name: 'ENEM',
+      name: 'Avançado',
       next: null,
       tagClass: 'enem',
       skills: [
@@ -2131,7 +2131,7 @@
       return {
         mode: 'enem',
         enemType: 'plans',
-        tag: 'ENEM · FASE 1',
+        tag: 'AVANÇADO · FASE 1',
         heading: 'Comparação de Planos (Interseção)',
         missionTitle: 'Quando os dois planos custam exatamente o mesmo?',
         missionText: `Uma operadora oferece dois planos de internet móvel: Plano A cobra R$ ${p.b1} fixos + R$ ${p.a1} por GB extra; Plano B cobra R$ ${p.b2} fixos + R$ ${p.a2} por GB extra. Mova o cursor no gráfico ou resolva f(x) = g(x) para achar a quantidade x de GB em que os custos se igualam.`,
@@ -2161,7 +2161,7 @@
       return {
         mode: 'enem',
         enemType: 'profit',
-        tag: 'ENEM · FASE 2',
+        tag: 'AVANÇADO · FASE 2',
         heading: 'Otimização de Lucro Máximo',
         missionTitle: 'Qual produção x maximiza o lucro da empresa?',
         missionText: `O lucro mensal (em milhares de reais) de uma fábrica brasileira é dado por L(x) = −${p.a}x² + ${p.b}x − ${p.c}, onde x é o número de lotes vendidos. Qual quantidade x de lotes gera o LUCRO MÁXIMO?`,
@@ -2190,7 +2190,7 @@
       return {
         mode: 'enem',
         enemType: 'fence',
-        tag: 'ENEM · FASE 3',
+        tag: 'AVANÇADO · FASE 3',
         heading: 'Área Máxima com Cerca (yᵥ)',
         missionTitle: 'Qual é a ÁREA MÁXIMA que a cerca consegue fechar?',
         missionText: `Um produtor rural dispõe de ${p.P} metros de cerca para fechar uma horta retangular aproveitando um muro já existente (cerca em apenas 3 lados: dois lados x e um lado paralelo ao muro). Arraste x para ver a horta mudar e calcule a ÁREA MÁXIMA (m²)!`,
@@ -2221,7 +2221,7 @@
       return {
         mode: 'enem',
         enemType: 'breakeven',
-        tag: 'ENEM · FASE 4',
+        tag: 'AVANÇADO · FASE 4',
         heading: 'Ponto de Equilíbrio (Receita vs Custo)',
         missionTitle: 'Quantas unidades zeram o prejuízo?',
         missionText: `Uma cafeteria artesanal tem custo fixo mensal de R$ ${p.cf} e gasta R$ ${p.cv} de ingredientes por bolo. Cada bolo é vendido por R$ ${p.price}. Quantos bolos (x) precisam ser vendidos no mês para a Receita igualar o Custo (ponto de equilíbrio)?`,
@@ -2253,7 +2253,7 @@
       return {
         mode: 'enem',
         enemType: 'drain',
-        tag: 'ENEM · FASE 5',
+        tag: 'AVANÇADO · FASE 5',
         heading: 'Taxa de Variação & Leitura de Gráfico',
         missionTitle: 'Em qual instante t o reservatório chegará a zero?',
         missionText: `Um reservatório de água esvazia a uma taxa linear constante. O sensor registrou ${p.v1} L após ${p.t1} h e ${p.v2} L após ${p.t2} h. Mantendo esse ritmo, em quantas horas (t) desde o início o reservatório ficará completamente vazio (V = 0)?`,
@@ -2270,7 +2270,7 @@
       };
     }
 
-    // Phase 6: Chefão ENEM — Lançamento Parabólico (Altura Máxima + Volta ao Solo)
+    // Phase 6: Chefão Avançado — Lançamento Parabólico (Altura Máxima + Volta ao Solo)
     const p = generateUnique(key, () => {
       const tv = pick([2, 3, 4, 5]);
       const b = 10 * tv; // h(t) = -5t² + bt
@@ -2281,9 +2281,9 @@
     return {
       mode: 'enem',
       enemType: 'projectile',
-      tag: 'ENEM · CHEFÃO',
+      tag: 'AVANÇADO · CHEFÃO',
       isBoss: true,
-      heading: 'Chefão ENEM: Trajetória Parabólica',
+      heading: 'Chefão Avançado: Trajetória Parabólica',
       missionTitle: 'Calcule a altura máxima e o tempo total de voo',
       missionText: `Um foguete estudantil é lançado verticalmente do solo seguindo h(t) = −5t² + ${p.b}t (altura h em metros, tempo t em segundos). Descubra a ALTURA MÁXIMA atingida e o instante t em que ele volta ao solo!`,
       formulaPill: `h(t) = −5t² + ${p.b}t`,
@@ -3656,7 +3656,7 @@
     const x = state.enem.probeVal;
 
     if (state.enem.revealAnswer) {
-      dom.cadernoSideTitle.textContent = '📓 Resolução ENEM em 3 Passos';
+      dom.cadernoSideTitle.textContent = '📓 Resolução em 3 Passos';
       dom.cadernoSideBody.innerHTML = lv.steps.map((st, idx) => `
         <div class="c-step ${idx === 2 ? 'step-green' : idx === 1 ? 'step-violet' : ''}">
           <div class="c-step-num">${st.title}</div>
@@ -3680,7 +3680,7 @@
       const L = -d.a * x * x + d.b * x - d.c;
       liveHTML = `
         <div class="c-step"><div class="c-step-num">Simulação em x = ${x} lotes</div><div class="c-step-math">L(${x}) = R$ ${L} mil</div></div>
-        <div class="c-step step-violet"><div class="c-step-num">Lembrete ENEM</div><div style="font-size:13px;">Para achar o <strong>x</strong> do ponto de máximo, use xᵥ = −b / (2a).</div></div>
+        <div class="c-step step-violet"><div class="c-step-num">Lembrete do Vértice</div><div style="font-size:13px;">Para achar o <strong>x</strong> do ponto de máximo, use xᵥ = −b / (2a).</div></div>
       `;
     } else if (lv.enemType === 'fence') {
       const ySide = d.P - 2 * x;
@@ -3745,11 +3745,11 @@
       if (prEl) { prEl.value = state.enem.probeVal; $('enem-probe-val').textContent = fmtNum(state.enem.probeVal); }
 
       renderEnemCadernoSide();
-      awardPhaseCompletion('Modelagem ENEM cravada! Confira a resolução completa em 3 passos no Caderno Inteligente.');
+      awardPhaseCompletion('Modelagem cravada! Confira a resolução completa em 3 passos no Caderno Inteligente.');
       return;
     }
 
-    // Specific ENEM Error Diagnosis
+    // Specific Error Diagnosis
     Sound.error();
     const u1 = vals[0];
     let head = '🔍 Quase lá! Revise o passo algébrico';
@@ -3771,7 +3771,7 @@
       }
     } else if (lv.enemType === 'profit') {
       if (Math.abs(u1 - d.yv) < 0.1) {
-        head = '⚠️ Clássica pegadinha do ENEM: xᵥ vs yᵥ!';
+        head = '⚠️ Atenção à coordenada do vértice: xᵥ vs yᵥ!';
         body = `Você calculou o <strong>lucro máximo yᵥ = R$ ${d.yv} mil</strong>, mas a pergunta pediu a <strong>quantidade xᵥ</strong> que gera esse lucro!`;
         wrongStep = `Respondeu yᵥ = ${d.yv} (lucro máximo)`;
         rightStep = `Calcule apenas xᵥ = −b / (2a) = −${d.b} / (2·(−${d.a}))`;

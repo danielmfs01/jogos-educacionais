@@ -3,22 +3,22 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Jogos Educacionais · Daniel Marlon</title>
+  <title>Atlas 3D &amp; Simuladores Interativos · Daniel Marlon</title>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
       font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background: #f4f7fb;
-      color: #0f172a;
+      background: radial-gradient(circle at top, #eef2f6 0%, #dfe3e6 100%);
+      color: #15191e;
       min-height: 100vh;
-      padding: 24px 16px 48px;
+      padding: 28px 16px 56px;
     }
-    .wrap { max-width: 900px; margin: 0 auto; }
-    header { text-align: center; margin-bottom: 28px; }
+    .wrap { max-width: 1120px; margin: 0 auto; }
+    header { text-align: center; margin-bottom: 32px; }
     .badge {
       display: inline-block;
-      background: #e0ecff;
-      color: #1d4ed8;
+      background: rgba(176, 31, 43, 0.10);
+      color: #b01f2b;
       font-size: 12px;
       font-weight: 700;
       letter-spacing: 0.05em;
@@ -27,98 +27,336 @@
       border-radius: 999px;
       margin-bottom: 12px;
     }
-    h1 { font-size: clamp(24px, 5vw, 34px); font-weight: 800; letter-spacing: -0.02em; margin-bottom: 8px; }
-    header p { color: #475569; font-size: 15px; max-width: 580px; margin: 0 auto; line-height: 1.5; }
+    h1 { font-size: clamp(26px, 4.5vw, 38px); font-weight: 800; letter-spacing: -0.025em; margin-bottom: 10px; }
+    header p { color: #475569; font-size: 15.5px; max-width: 680px; margin: 0 auto; line-height: 1.55; }
+    .section-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 34px 0 16px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid rgba(21, 25, 30, 0.10);
+    }
+    .section-head h2 { font-size: 21px; font-weight: 800; letter-spacing: -0.015em; }
+    .section-head span { font-size: 13px; color: #52606d; font-weight: 600; }
     .grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-      gap: 18px;
+      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+      gap: 16px;
     }
     .card {
-      background: #ffffff;
-      border: 1px solid #e2e8f0;
+      background: rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(21, 25, 30, 0.08);
       border-radius: 18px;
-      padding: 22px;
-      text-decoration: none;
+      padding: 20px;
       color: inherit;
       display: flex;
       flex-direction: column;
-      gap: 12px;
-      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.05);
+      gap: 10px;
+      box-shadow: 0 6px 20px rgba(15, 23, 42, 0.06);
       transition: transform 0.16s ease, box-shadow 0.16s ease;
     }
-    .card:hover { transform: translateY(-3px); box-shadow: 0 12px 24px rgba(15, 23, 42, 0.1); }
+    .card:hover { transform: translateY(-2px); box-shadow: 0 14px 28px rgba(15, 23, 42, 0.10); }
     .tag {
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      font-size: 12px;
+      font-size: 11.5px;
       font-weight: 700;
-      padding: 5px 11px;
+      padding: 4px 10px;
       border-radius: 999px;
       width: fit-content;
     }
+    .bio .tag { background: #fee2e2; color: #991b1b; }
+    .eco .tag { background: #dcfce7; color: #166534; }
+    .gen .tag { background: #ede9fe; color: #5b21b6; }
     .fis .tag { background: #dbeafe; color: #1d4ed8; }
     .mat .tag { background: #e0e7ff; color: #4338ca; }
     .qui .tag { background: #d1fae5; color: #047857; }
     .his .tag { background: #fef3c7; color: #b45309; }
-    .card h2 { font-size: 20px; font-weight: 800; letter-spacing: -0.01em; }
-    .card p { font-size: 14px; color: #475569; line-height: 1.5; flex: 1; }
-    .meta { font-size: 12px; color: #64748b; font-weight: 600; }
-    .btn {
+    .card h3 { font-size: 18px; font-weight: 800; letter-spacing: -0.015em; line-height: 1.25; }
+    .card p { font-size: 13.5px; color: #475569; line-height: 1.5; flex: 1; }
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
       margin-top: 6px;
+    }
+    .btn {
       display: inline-flex;
       justify-content: center;
       align-items: center;
-      padding: 12px 16px;
-      border-radius: 12px;
+      padding: 9px 13px;
+      border-radius: 11px;
       font-weight: 700;
-      font-size: 14px;
-      color: #ffffff;
+      font-size: 13px;
+      text-decoration: none;
+      transition: filter 0.14s ease, transform 0.12s ease;
     }
-    .fis .btn { background: #2563eb; }
-    .mat .btn { background: #4f46e5; }
-    .qui .btn { background: #059669; }
-    .his .btn { background: #b45309; }
+    .btn:hover { filter: brightness(0.95); }
+    .btn-primary { background: #b01f2b; color: #ffffff; flex: 1 1 auto; }
+    .btn-sub { background: rgba(21, 25, 30, 0.07); color: #15191e; }
+    .fis .btn-primary { background: #2563eb; }
+    .mat .btn-primary { background: #4f46e5; }
+    .qui .btn-primary { background: #059669; }
+    .his .btn-primary { background: #b45309; }
+    footer {
+      text-align: center;
+      margin-top: 44px;
+      font-size: 13px;
+      color: #64748b;
+    }
   </style>
 </head>
 <body>
   <div class="wrap">
     <header>
       <div class="badge">Daniel Marlon · Reforço Escolar</div>
-      <h1>4 Jogos Educacionais Interativos</h1>
-      <p>Escolha uma matéria para jogar em tela cheia no celular ou computador. Todos incluem seletor <strong>9º Ano · 1º EM · ENEM</strong> e resolução imediata estilo caderno.</p>
+      <h1>Atlas 3D &amp; Simuladores Interativos</h1>
+      <p>Modelos 3D interativos em tela cheia para celular e computador, calibrados por série escolar, com aulas passo a passo, laboratórios ao vivo e questões comentadas.</p>
     </header>
-    <div class="grid">
-      <a class="card fis" href="./fisica.html">
-        <span class="tag">🚀 Física · Cinemática</span>
-        <h2>IMPACTO EXATO: Resgate Balístico</h2>
-        <p>Modo Intuição → Modo 1 Tiro sem mira, vetores vx/vy em tempo real, Replay Raio-X no erro e 72 cenários paramétricos.</p>
-        <div class="meta">9º Ano · 1º EM · ENEM · 6 fases por série</div>
-        <span class="btn">Jogar Física →</span>
-      </a>
-      <a class="card mat" href="./matematica.html">
-        <span class="tag">⚖️ Matemática · Álgebra &amp; Funções</span>
-        <h2>EQUAÇÃO VIVA: Código da Balança</h2>
-        <p>Balança física espelhada no Caderno em tempo real, Tradutor de Problemas, Trilho de Funções e Otimização ENEM.</p>
-        <div class="meta">9º Ano · 1º EM · ENEM · 18 fases progressivas</div>
-        <span class="btn">Jogar Matemática →</span>
-      </a>
-      <a class="card qui" href="./quimica.html">
-        <span class="tag">⚗️ Química · Reações &amp; Estequiometria</span>
-        <h2>REATOR MESTRE: Forja Molecular</h2>
-        <p>Ímãs de valência reais, Balança de Lavoisier, Bandeja de Excesso/Limitante, pH logarítmico, Orgânica e Caderno de Estequiometria.</p>
-        <div class="meta">9º Ano · 1º EM · ENEM · 18 missões / 90 variantes</div>
-        <span class="btn">Jogar Química →</span>
-      </a>
-      <a class="card his" href="./historia.html">
-        <span class="tag">🔍 História · Fontes &amp; ENEM</span>
-        <h2>ARQUIVO PROIBIDO: Detetive das Épocas</h2>
-        <p>Lupa em fontes primárias, Dominó de Causa e Efeito, 4 medidores sociais ao vivo, carimbo de veredito e modo Flash ENEM.</p>
-        <div class="meta">9º Ano · 1º EM · ENEM · 15 casos completos</div>
-        <span class="btn">Jogar História →</span>
-      </a>
+
+    <div class="section-head">
+      <h2>Biologia · Atlas 3D Interativo (16 Simuladores)</h2>
+      <span>Calibrados por série · Ensino Fundamental e Ensino Médio</span>
     </div>
+    <div class="grid">
+      <div class="card bio">
+        <span class="tag">Fisiologia · Sentidos</span>
+        <h3>Olho Humano e Visão 3D</h3>
+        <p>Anatomia ocular em corte, refração com lentes côncava, convexa e cilíndrica, vergência, acomodação, retina, catarata, glaucoma e daltonismo.</p>
+        <div class="actions">
+          <a class="btn btn-primary" href="./olho-humano-3d.html">Abrir 3D</a>
+          <a class="btn btn-sub" href="./olho-humano-ef.html">EF</a>
+          <a class="btn btn-sub" href="./olho-humano-em.html">EM</a>
+        </div>
+      </div>
+
+      <div class="card bio">
+        <span class="tag">Fisiologia · Sentidos</span>
+        <h3>Orelha Humana, Audição e Equilíbrio 3D</h3>
+        <p>Orelha externa, média e interna, ossículos, tonotopia na cóclea, Órgão de Corti, tuba auditiva, canais semicirculares e otólitos.</p>
+        <div class="actions">
+          <a class="btn btn-primary" href="./audicao-3d.html">Abrir 3D</a>
+          <a class="btn btn-sub" href="./audicao-ef.html">EF</a>
+          <a class="btn btn-sub" href="./audicao-em.html">EM</a>
+        </div>
+      </div>
+
+      <div class="card bio">
+        <span class="tag">Fisiologia · Endócrino</span>
+        <h3>Ciclo Menstrual e Regulação Hormonal 3D</h3>
+        <p>Eixo hipotálamo-hipófise-ovário, curvas de FSH, LH, estrogênio e progesterona, feedback positivo/negativo, fecundação, hCG e contracepção.</p>
+        <div class="actions">
+          <a class="btn btn-primary" href="./ciclo-menstrual-3d.html">Abrir 3D</a>
+          <a class="btn btn-sub" href="./ciclo-menstrual-ef.html">EF</a>
+          <a class="btn btn-sub" href="./ciclo-menstrual-em.html">EM</a>
+        </div>
+      </div>
+
+      <div class="card bio">
+        <span class="tag">Histologia Animal</span>
+        <h3>Histologia Animal 3D: Os 4 Tecidos</h3>
+        <p>Microscópio 3D dos tecidos epitelial, conjuntivo, muscular e nervoso, contração do sarcômero (actina, miosina, Ca²⁺, ATP) e sinapse química.</p>
+        <div class="actions">
+          <a class="btn btn-primary" href="./histologia-3d.html">Abrir 3D</a>
+          <a class="btn btn-sub" href="./histologia-ef.html">EF</a>
+          <a class="btn btn-sub" href="./histologia-em.html">EM</a>
+        </div>
+      </div>
+
+      <div class="card eco">
+        <span class="tag">Bioenergética</span>
+        <h3>Fotossíntese e Quimiossíntese 3D</h3>
+        <p>Cloroplasto em corte, fase fotoquímica no tilacoide, ATP sintase, Ciclo de Calvin-Benson, C3/C4/CAM, fatores limitantes e bactérias quimiossintetizantes.</p>
+        <div class="actions">
+          <a class="btn btn-primary" href="./fotossintese-3d.html">Abrir 3D</a>
+          <a class="btn btn-sub" href="./fotossintese-1em.html">1º EM</a>
+          <a class="btn btn-sub" href="./fotossintese-2em.html">2º EM</a>
+          <a class="btn btn-sub" href="./fotossintese-3em.html">3º EM</a>
+        </div>
+      </div>
+
+      <div class="card bio">
+        <span class="tag">Bioquímica</span>
+        <h3>Enzimas e Cinética Enzimática 3D</h3>
+        <p>Encaixe induzido, energia de ativação (Ea), temperatura ótima e desnaturação 3D, pH ótimo, curva de Michaelis-Menten, inibidores e cofatores.</p>
+        <div class="actions">
+          <a class="btn btn-primary" href="./enzimas-3d.html">Abrir 3D</a>
+          <a class="btn btn-sub" href="./enzimas-1em.html">1º EM</a>
+          <a class="btn btn-sub" href="./enzimas-3em.html">3º EM</a>
+        </div>
+      </div>
+
+      <div class="card gen">
+        <span class="tag">Genética · Imuno-hematologia</span>
+        <h3>Sistema ABO, Fator Rh e Tipagem 3D</h3>
+        <p>Bancada de tipagem com aglutinação real, hemácias bicôncavas com antígenos A, B, D e H, transfusões, eritroblastose fetal, soro anti-Rh e efeito Bombaim.</p>
+        <div class="actions">
+          <a class="btn btn-primary" href="./abo-rh-3d.html">Abrir 3D</a>
+          <a class="btn btn-sub" href="./abo-rh-2em.html">2º EM</a>
+          <a class="btn btn-sub" href="./abo-rh-3em.html">3º EM</a>
+        </div>
+      </div>
+
+      <div class="card gen">
+        <span class="tag">Genética Clássica &amp; Populacional</span>
+        <h3>Genética, Heredogramas, Linkage e Hardy-Weinberg 3D</h3>
+        <p>1ª e 2ª Leis de Mendel, epistasia, heredogramas 3D interativos, herança sexual, crossing-over no quiasma, mapas gênicos e equilíbrio de Hardy-Weinberg.</p>
+        <div class="actions">
+          <a class="btn btn-primary" href="./genetica-3d.html">Abrir 3D</a>
+          <a class="btn btn-sub" href="./genetica-2em.html">2º EM</a>
+          <a class="btn btn-sub" href="./genetica-3em.html">3º EM</a>
+        </div>
+      </div>
+
+      <div class="card gen">
+        <span class="tag">Biotecnologia</span>
+        <h3>Biotecnologia e Engenharia Genética 3D</h3>
+        <p>DNA recombinante (EcoRI, ligase, plasmídeo e insulina em E. coli), eletroforese forense, PCR, edição gênica CRISPR-Cas9, clonagem e terapia gênica.</p>
+        <div class="actions">
+          <a class="btn btn-primary" href="./biotecnologia-3d.html">Abrir 3D</a>
+          <a class="btn btn-sub" href="./biotecnologia-ef.html">EF</a>
+          <a class="btn btn-sub" href="./biotecnologia-em.html">EM</a>
+        </div>
+      </div>
+
+      <div class="card bio">
+        <span class="tag">Microbiologia &amp; Saúde</span>
+        <h3>Vírus, Vacinação e Imunidade Coletiva 3D</h3>
+        <p>Vírus envelopado e bacteriófago T4, ação do sabão, ciclos lítico, lisogênico e retrovírus, vacina vs. soro, antibióticos e rede 3D de imunidade coletiva (R₀).</p>
+        <div class="actions">
+          <a class="btn btn-primary" href="./virus-vacinacao-3d.html">Abrir 3D</a>
+          <a class="btn btn-sub" href="./virus-vacinacao-ef.html">EF</a>
+          <a class="btn btn-sub" href="./virus-vacinacao-em.html">EM</a>
+        </div>
+      </div>
+
+      <div class="card eco">
+        <span class="tag">Botânica</span>
+        <h3>Botânica 3D: Evolução, Estômatos e Fitormônios</h3>
+        <p>Briófitas, pteridófitas, gimnospermas e angiospermas em 3D, abertura estomática ao vivo, dupla fecundação, 5 fitormônios e fotoperiodismo.</p>
+        <div class="actions">
+          <a class="btn btn-primary" href="./botanica-3d.html">Abrir 3D</a>
+          <a class="btn btn-sub" href="./botanica-ef.html">EF</a>
+          <a class="btn btn-sub" href="./botanica-em.html">EM</a>
+        </div>
+      </div>
+
+      <div class="card eco">
+        <span class="tag">Zoologia</span>
+        <h3>Zoologia Comparada e Filogenia Animal 3D</h3>
+        <p>Cladograma 3D dos 9 filos animais, evolução dos corações vertebrados (2, 3 e 4 cavidades), celoma, ecdise em artrópodes, ovo amniótico e fisiologia comparada.</p>
+        <div class="actions">
+          <a class="btn btn-primary" href="./zoologia-3d.html">Abrir 3D</a>
+          <a class="btn btn-sub" href="./zoologia-ef.html">EF</a>
+          <a class="btn btn-sub" href="./zoologia-em.html">EM</a>
+        </div>
+      </div>
+
+      <div class="card eco">
+        <span class="tag">Ecologia</span>
+        <h3>Cadeias, Teias, Pirâmides e Populações 3D</h3>
+        <p>Bioma em corte com fluxo de energia (10%), pirâmides ecológicas diretas e invertidas, magnificação trófica, decompositores e curvas populacionais J, S e PPL.</p>
+        <div class="actions">
+          <a class="btn btn-primary" href="./ecologia-teias-3d.html">Abrir 3D</a>
+          <a class="btn btn-sub" href="./ecologia-teias-ef.html">EF</a>
+          <a class="btn btn-sub" href="./ecologia-teias-em.html">EM</a>
+        </div>
+      </div>
+
+      <div class="card eco">
+        <span class="tag">Ecologia &amp; Impactos</span>
+        <h3>Sucessão Ecológica e Eutrofização 3D</h3>
+        <p>Lagoa em corte evoluindo da água limpa até floração, DBO e anóxia; sucessão primária e secundária de 0 a 200 anos com curvas PPB, R e PPL.</p>
+        <div class="actions">
+          <a class="btn btn-primary" href="./sucessao-eutrofizacao-3d.html">Abrir 3D</a>
+          <a class="btn btn-sub" href="./sucessao-eutrofizacao-ef.html">EF</a>
+          <a class="btn btn-sub" href="./sucessao-eutrofizacao-em.html">EM</a>
+        </div>
+      </div>
+
+      <div class="card gen">
+        <span class="tag">Evolução Biológica</span>
+        <h3>Evolução, Seleção Natural e Especiação 3D</h3>
+        <p>Melanismo industrial, especiação alopátrica, parapátrica e simpátrica, antibiograma de resistência bacteriana, órgãos homólogos/análogos/vestigiais e mimetismo.</p>
+        <div class="actions">
+          <a class="btn btn-primary" href="./evolucao-3d.html">Abrir 3D</a>
+          <a class="btn btn-sub" href="./evolucao-ef.html">EF</a>
+          <a class="btn btn-sub" href="./evolucao-em.html">EM</a>
+        </div>
+      </div>
+
+      <div class="card gen">
+        <span class="tag">Origem da Vida</span>
+        <h3>Origem da Vida 3D: Redi, Pasteur e Miller-Urey</h3>
+        <p>Frascos de Redi, Needham vs. Spallanzani, balão pescoço de cisne de Pasteur, aparelho de Miller-Urey, coacervados, Mundo de RNA e Grande Oxidação.</p>
+        <div class="actions">
+          <a class="btn btn-primary" href="./origem-vida-3d.html">Abrir 3D</a>
+          <a class="btn btn-sub" href="./origem-vida-ef.html">EF</a>
+          <a class="btn btn-sub" href="./origem-vida-em.html">EM</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="section-head">
+      <h2>Física, Matemática, Química e História (5 Simuladores)</h2>
+      <span>Resolução passo a passo estilo caderno · Calibrados por série</span>
+    </div>
+    <div class="grid">
+      <div class="card fis">
+        <span class="tag">Física · Eletricidade</span>
+        <h3>Simulador de Circuitos Elétricos</h3>
+        <p>Montagem interativa de circuitos em série, paralelo e mistos, Lei de Ohm, potência elétrica, multímetro ao vivo e 200 questões com resolução passo a passo.</p>
+        <div class="actions">
+          <a class="btn btn-primary" href="./circuitos-100x.html">Abrir Circuitos →</a>
+        </div>
+      </div>
+
+      <div class="card fis">
+        <span class="tag">Física · Cinemática</span>
+        <h3>Impacto Exato: Lançamentos e Queda Livre</h3>
+        <p>Vetores vx e vy em tempo real, Replay Raio-X no erro, 72 cenários paramétricos e seletor 9º Ano, 1º EM e Avançado.</p>
+        <div class="actions">
+          <a class="btn btn-primary" href="./fisica.html">Abrir Física →</a>
+        </div>
+      </div>
+
+      <div class="card mat">
+        <span class="tag">Matemática · Álgebra &amp; Funções</span>
+        <h3>Equação Viva: Código da Balança</h3>
+        <p>Balança física espelhada no Caderno em tempo real, Tradutor de Problemas, Trilho de Funções e Otimização de Máximos e Mínimos.</p>
+        <div class="actions">
+          <a class="btn btn-primary" href="./matematica.html">Abrir Matemática →</a>
+        </div>
+      </div>
+
+      <div class="card qui">
+        <span class="tag">Química · Reações &amp; Estequiometria</span>
+        <h3>Reator Mestre: Forja Molecular</h3>
+        <p>Ímãs de valência reais, Balança de Lavoisier, Bandeja de Excesso e Limitante, pH logarítmico, Orgânica e Caderno de Estequiometria.</p>
+        <div class="actions">
+          <a class="btn btn-primary" href="./quimica.html">Abrir Química →</a>
+        </div>
+      </div>
+
+      <div class="card his">
+        <span class="tag">História · Fontes &amp; Análise</span>
+        <h3>Arquivo Proibido: Detetive das Épocas</h3>
+        <p>Lupa em fontes primárias, Dominó de Causa e Efeito, 4 medidores sociais ao vivo, carimbo de veredito e modo Flash.</p>
+        <div class="actions">
+          <a class="btn btn-primary" href="./historia.html">Abrir História →</a>
+        </div>
+      </div>
+    </div>
+
+    <footer>
+      Reforço Daniel Marlon · Todos os simuladores funcionam 100% offline em navegador desktop e mobile.
+    </footer>
   </div>
 </body>
 </html>

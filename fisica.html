@@ -1209,7 +1209,7 @@
     <nav class="grade-pills" aria-label="Selecionar série">
       <button class="grade-btn active" data-grade="9ano">9º Ano</button>
       <button class="grade-btn" data-grade="1em">1º EM</button>
-      <button class="grade-btn" data-grade="enem">ENEM</button>
+      <button class="grade-btn" data-grade="enem">Avançado</button>
     </nav>
 
     <div class="progress-wrap">
@@ -1587,7 +1587,7 @@
     '1em': {
       name: '1º EM',
       nextGrade: 'enem',
-      nextLabel: 'Avançar para ENEM →',
+      nextLabel: 'Avançar para Avançado →',
       angleLocked: false,
       concepts: [
         'Decomposição vetorial: vx = v₀·cos(θ) e vy₀ = v₀·sen(θ)',
@@ -1597,7 +1597,7 @@
       ]
     },
     'enem': {
-      name: 'ENEM',
+      name: 'Avançado',
       nextGrade: null,
       nextLabel: 'Rejogar Desafio Aleatório',
       angleLocked: false,
@@ -1605,7 +1605,7 @@
         'Proporcionalidade quadrática: dobrar v₀ quadruplica o alcance (A ∝ v₀²)',
         'Composição de movimentos com vento horizontal constante (ax ≠ 0)',
         'Leitura ao vivo do gráfico linear vy(t) com inclinação −g',
-        'Interceptação cinemática de alvo móvel (barco em MRU)'
+        'Interceptação cinemática de alvo móvel (barco em MRU — velocidade constante)'
       ]
     }
   };
@@ -1660,7 +1660,7 @@
         concept: 'Raiz Exata · 4 Segundos de Queda',
         desc: 'Um desfiladeiro de 80 m exige cabeça fria. Descubra quantos segundos a cápsula leva para cair e acerte o heliponto no mar.',
         hint: 't = √(2 × 80 / 10) = √16 = 4 s. Agora divida a distância do heliponto por 4!',
-        goldTip: 'Memorize as alturas clássicas de prova com g = 10 m/s²: 5 m (1 s), 20 m (2 s), 45 m (3 s) e 80 m (4 s)!',
+        goldTip: 'Guarde estas alturas de referência com g = 10 m/s²: 5 m (1 s), 20 m (2 s), 45 m (3 s) e 80 m (4 s)!',
         variants: [
           { y0: 80, xTarget: 80, yPad: 0, solV0: 20, solAng: 0, initV0: 12 },
           { y0: 80, xTarget: 100, yPad: 0, solV0: 25, solAng: 0, initV0: 15 },
@@ -1789,10 +1789,10 @@
       {
         id: 1,
         title: 'Lei da Proporcionalidade (4×)',
-        concept: 'ENEM · Escala Quadrática A ∝ v₀²',
+        concept: 'Escala Quadrática A ∝ v₀²',
         desc: 'O arco cinza mostra um tiro de referência a 45°. O heliponto está EXATAMENTE 4× mais longe! Qual nova velocidade v₀ multiplica o alcance por 4?',
         hint: 'Como A = v₀²·sen(2θ)/g, o alcance varia com o QUADRADO da velocidade! Para 4× mais alcance, multiplique v_ref por √4 = 2!',
-        goldTip: 'Clássico do ENEM: dobrar v₀ (2×) quadruplica o alcance (4×) e quadruplica a altura máxima (4×)!',
+        goldTip: 'Regra de ouro: dobrar v₀ (2×) quadruplica o alcance (4×) e quadruplica a altura máxima (4×)!',
         variants: [
           { y0: 0, xTarget: 40, yPad: 0, refShot: { v0: 10, ang: 45, range: 10, mult: 4 }, solV0: 20, solAng: 45, initV0: 10, initAng: 45 },
           { y0: 0, xTarget: 90, yPad: 0, refShot: { v0: 15, ang: 45, range: 22.5, mult: 4 }, solV0: 30, solAng: 45, initV0: 15, initAng: 45 },
@@ -1803,7 +1803,7 @@
       {
         id: 2,
         title: 'Rajada de Vento Horizontal (ax)',
-        concept: 'ENEM · MUV nos Dois Eixos',
+        concept: 'MUV (Aceleração Constante) nos Dois Eixos',
         desc: 'Um vento constante acelera a cápsula na horizontal (ax ≠ 0)! Veja no gráfico vy(t) abaixo: o vento NÃO altera o tempo de voo vertical, só o alcance x(t)!',
         hint: 'O tempo de voo ainda é t = 2·vy₀ / g. Mas o alcance vira x = vx·t + ½·ax·t²!',
         goldTip: 'Independência dos movimentos (Galileu): vento puramente horizontal muda x(t), mas o gráfico vy(t) e o tempo de queda permanecem idênticos!',
@@ -1820,7 +1820,7 @@
         concept: 'Modo 1 Tiro · Razão Quadrática',
         desc: 'Mira DESLIGADA! Sem fazer contas longas: use apenas a razão entre o alcance de referência (a 45°) e a distância do alvo para cravar v₀ de primeira.',
         hint: 'Divida D_alvo por A_ref para achar o fator k (4×, 9× ou 16×). Multiplique v_ref por √k!',
-        goldTip: 'No ENEM, reconhecer k = D/A_ref e multiplicar v₀ por √k economiza 3 minutos de conta na prova!',
+        goldTip: 'Reconhecer a razão k = D/A_ref e multiplicar v₀ por √k resolve o cálculo em segundos, sem abrir equações longas!',
         variants: [
           { y0: 0, xTarget: 90, yPad: 0, refShot: { v0: 10, ang: 45, range: 10, mult: 9 }, solV0: 30, solAng: 45, initV0: 14, initAng: 45 },
           { y0: 0, xTarget: 160, yPad: 0, refShot: { v0: 10, ang: 45, range: 10, mult: 16 }, solV0: 40, solAng: 45, initV0: 18, initAng: 45 },
@@ -1831,7 +1831,7 @@
       {
         id: 4,
         title: 'Penhasco Assimétrico & Gráfico vy(t)',
-        concept: 'ENEM · Área do Gráfico vy(t)',
+        concept: 'Área do Gráfico vy(t)',
         desc: 'Lançamento de penhasco com muralha e mira desligada! Acompanhe no rodapé como |vy_final| supera vy₀ porque a descida é maior que a subida.',
         hint: 'Resolva y₀ + vy₀·t − 5t² = 0 com 53° ou 37° (v₀ = 25 m/s) para achar o tempo inteiro t e validar D = vx·t!',
         goldTip: 'No gráfico vy(t), a área positiva (acima de 0) é a altura subindo, e a área negativa é a queda total até o mar!',
@@ -1845,7 +1845,7 @@
       {
         id: 5,
         title: 'Interceptação: Barco em Movimento!',
-        concept: 'ENEM · Alvo Móvel em MRU',
+        concept: 'Alvo Móvel em MRU (Velocidade Constante)',
         desc: 'O heliponto está num barco de resgate navegando com velocidade constante! Calcule onde o barco estará no instante exato t_voo do pouso.',
         hint: 'Posição do barco: x_barco(t) = x₀ + v_barco·t. Igualando ao alcance da cápsula: vx·t = x₀ + v_barco·t!',
         goldTip: 'A interceptação perfeita acontece quando x_cápsula(t_voo) = x_barco(t_voo) — você dispara para o FUTURO do barco!',
@@ -1858,11 +1858,11 @@
       },
       {
         id: 6,
-        title: 'Tempestade ENEM: Desnível + Vento + Muralha',
-        concept: 'ENEM · Desafio Completo de Cinemática',
+        title: 'Tempestade Final: Desnível + Vento + Muralha',
+        concept: 'Desafio Completo de Cinemática',
         desc: 'A prova de fogo! Combine lançamento de penhasco, superação de muralha e aceleração do vento horizontal para salvar a expedição.',
         hint: '1) Ache t pela vertical: y₀ + vy₀·t − 5t² = 0. 2) Calcule x(t) = vx·t + ½·ax·t². Teste v₀ = 25 m/s em 53° ou 37°!',
-        goldTip: 'Decompor um problema complexo em Eixo Y (define o tempo) e Eixo X (define a posição) resolve qualquer questão do ENEM!',
+        goldTip: 'Decompor um problema complexo em Eixo Y (define o tempo) e Eixo X (define a posição) resolve qualquer lançamento balístico!',
         variants: [
           { y0: 25, xTarget: 50, yPad: 0, ax: -2, wall: { x: 26, h: 30 }, solV0: 25, solAng: 53, initV0: 20, initAng: 45 },
           { y0: 25, xTarget: 100, yPad: 0, ax: 2, wall: { x: 34, h: 30 }, solV0: 25, solAng: 53, initV0: 20, initAng: 45 },
